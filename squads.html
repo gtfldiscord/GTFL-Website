@@ -1,408 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GTFL | Squads</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;
-  background:
-    linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.88)),
-    url("background.jpg") center/cover fixed;
-  color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
-}
-header{
-  text-align:center;
-  padding:35px 15px 25px;
-}
-header img{width:105px;margin-bottom:12px}
-header h1{font-size:35px;letter-spacing:4px}
-header p{color:#9ca3af;margin-top:8px;letter-spacing:2px;font-size:12px}
-.back{
-  display:inline-block;
-  margin-top:20px;
-  color:#93c5fd;
-  text-decoration:none;
-  font-size:13px;
-}
-main{max-width:1100px;margin:auto;padding:15px}
-#status{text-align:center;color:#9ca3af;padding:20px}
-.clubs{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-}
-.club{
-  background:rgba(15,23,42,.92);
-  border:1px solid #29364b;
-  border-radius:13px;
-  padding:18px;
-  min-width:0;
-}
-.club-header{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding-bottom:14px;
-  border-bottom:1px solid #334155;
-  margin-bottom:15px;
-}
-.club-logo{
-  width:48px;height:48px;
-  object-fit:contain;
-}
-.club-header h2{font-size:19px}
-.group{margin-top:17px}
-.group h3{
-  color:#93c5fd;
-  font-size:12px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  padding-bottom:8px;
-  border-bottom:1px solid #263449;
-  margin-bottom:9px;
-}
-.player{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  width:100%;
-  padding:9px;
-  border:0;
-  border-radius:8px;
-  background:transparent;
-  color:white;
-  text-align:left;
-  cursor:pointer;
-}
-.player:hover{background:#1e293b}
-.avatar{
-  width:42px;height:42px;
-  border-radius:50%;
-  object-fit:cover;
-  background:#263449;
-  flex-shrink:0;
-}
-.player-name{font-size:14px;font-weight:bold}
-.player-sub{font-size:11px;color:#94a3b8;margin-top:4px}
-.empty{font-size:12px;color:#64748b;padding:7px}
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:rgba(0,0,0,.82);
-  padding:20px;
-  overflow-y:auto;
-  align-items:center;
-  justify-content:center;
-}
+body{background:#090d16;color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding:20px}
+main{max-width:1250px;margin:25px auto}
+header{text-align:center;margin-bottom:28px}
+header img{width:90px;height:90px;object-fit:contain}
+h1{color:#60a5fa;margin:12px 0 6px}
+.subtitle{color:#9ca3af}
+#status{color:#9ca3af;text-align:center;margin:20px}
+.club{background:#111827;border:1px solid #273449;border-radius:13px;padding:18px;margin-bottom:18px}
+.club h2{color:#60a5fa;margin-bottom:15px}
+.group{margin-top:15px}
+.group h3{color:#cbd5e1;font-size:14px;margin-bottom:10px}
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.player{background:#1f2937;border:1px solid #374151;border-radius:10px;padding:12px;display:flex;align-items:center;gap:11px;cursor:pointer;text-align:left;color:white;width:100%}
+.player:hover{border-color:#60a5fa;transform:translateY(-1px)}
+.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#374151;flex-shrink:0}
+.player-info{min-width:0}
+.player-name{font-weight:bold;overflow-wrap:anywhere}
+.player-role{font-size:12px;color:#9ca3af;margin-top:5px}
+.empty{color:#6b7280;font-size:13px}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}
 .modal.open{display:flex}
-.profile{
-  width:100%;
-  max-width:470px;
-  background:#111827;
-  border:1px solid #334155;
-  border-radius:15px;
-  padding:24px;
-  position:relative;
-  text-align:center;
-}
-.close{
-  position:absolute;
-  right:13px;top:12px;
-  background:#273449;
-  color:white;border:0;
-  border-radius:7px;
-  padding:8px 11px;
-  cursor:pointer;
-}
-.profile-avatar{
-  width:105px;height:105px;
-  border-radius:50%;
-  object-fit:cover;
-  background:#263449;
-  margin:12px auto;
-  display:block;
-}
-.profile h2{font-size:22px;margin-top:8px}
-.profile-role{color:#93c5fd;font-size:13px;margin-top:7px}
-.profile-club{color:#9ca3af;font-size:13px;margin-top:5px}
-.stats{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin:22px 0;
-}
-.stat{
-  background:#1e293b;
-  padding:15px;
-  border-radius:9px;
-}
-.stat strong{display:block;font-size:25px;color:#93c5fd}
-.stat span{font-size:11px;color:#9ca3af}
-.history{text-align:left;margin-top:15px}
-.history h3{font-size:13px;margin-bottom:10px;color:#93c5fd}
-.history-item{
-  padding:8px 0;
-  border-bottom:1px solid #263449;
-  font-size:13px;
-  color:#cbd5e1;
-}
-.links{display:flex;gap:10px;margin-top:18px}
-.links a{
-  flex:1;
-  padding:11px;
-  border-radius:8px;
-  background:#263449;
-  color:white;
-  text-decoration:none;
-  font-size:12px;
-}
-.links a:hover{background:#334155}
-.error{color:#fca5a5;text-align:center;padding:20px}
-@media(max-width:700px){
-  .clubs{grid-template-columns:1fr}
-  header h1{font-size:29px}
-}
+.profile{width:100%;max-width:440px;background:#111827;border:1px solid #374151;border-radius:15px;padding:22px;position:relative;max-height:90vh;overflow:auto}
+.close{position:absolute;right:13px;top:10px;background:#374151;border:0;color:white;border-radius:7px;padding:8px 11px;cursor:pointer}
+.profile-head{text-align:center;padding:15px 0}
+.profile-head img{width:100px;height:100px;border-radius:50%;object-fit:cover;background:#374151}
+.profile-head h2{margin-top:12px}
+.profile-head p{color:#9ca3af;margin-top:5px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.stat{background:#1f2937;padding:15px;border-radius:9px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#60a5fa}
+.stat span{font-size:12px;color:#9ca3af}
+.details{background:#1f2937;border-radius:9px;padding:13px;margin-top:10px}
+.details h3{font-size:14px;color:#60a5fa;margin-bottom:8px}
+.details p{font-size:13px;color:#d1d5db;margin:6px 0;overflow-wrap:anywhere}
+.links{display:flex;gap:9px;margin-top:15px}
+.links a{flex:1;text-align:center;text-decoration:none;background:#273449;color:white;padding:11px;border-radius:7px;font-size:13px}
+.links a:hover{background:#5865f2}
+.hidden{display:none!important}
+@media(max-width:500px){body{padding:10px}.players{grid-template-columns:1fr 1fr}.player{padding:9px}.avatar{width:40px;height:40px}}
 </style>
 </head>
-
 <body>
-<header>
-  <img src="logo.png" alt="GTFL">
-  <h1>GTFL SQUADS</h1>
-  <p>GLORY TOUCH FOOTBALL LEAGUE</p>
-  <a class="back" href="index.html">← VOLVER A LA WEB PRINCIPAL</a>
-</header>
-
 <main>
-  <div id="status">Cargando plantillas...</div>
-  <div class="clubs" id="clubs"></div>
+<header>
+<img src="logo.png" alt="GTFL" onerror="this.style.display='none'">
+<h1>GTFL | PLANTILLAS</h1>
+<p class="subtitle">Glory Touch Football League · Season 1</p>
+</header>
+<div id="status">Cargando plantillas...</div>
+<div id="clubs"></div>
 </main>
 
-<div class="modal" id="profileModal">
-  <div class="profile" id="profileContent"></div>
+<div class="modal" id="modal">
+<div class="profile">
+<button class="close" id="close">Cerrar</button>
+<div id="profileContent"></div>
+</div>
 </div>
 
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
 
-const supabase = createClient(
-  "https://jnnmdcczryxcktyineps.supabase.co",
-  "sb_publishable_RNyNyZwdHnLA58Lr6B8XGA_f0wk9yA0"
+const supabase=createClient(
+ "https://jnnmdcczryxcktyineps.supabase.co",
+ "sb_publishable_RNyNyZwdHnLA58Lr6B8XGA_f0wk9yA0"
 );
 
-const $ = id => document.getElementById(id);
-
-let data = {clubs:[],players:[]};
-
-function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
+const $=id=>document.getElementById(id);
+const safe=value=>String(value??"");
+const fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23374151'/%3E%3C/svg%3E";
 
 function avatarUrl(id){
-  if(!id) return "";
-  return `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${encodeURIComponent(id)}&size=150x150&format=Png&isCircular=true`;
+ if(!id)return fallback;
+ return "https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds="+
+ encodeURIComponent(String(id))+"&size=150x150&format=Png&isCircular=true";
 }
 
-function clubFor(id){
-  return data.clubs.find(c=>Number(c.id)===Number(id));
+function make(tag,cls,value){
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(value!==undefined)el.textContent=value;
+ return el;
 }
 
-function roleGroup(role){
-  const value=String(role||"Jugador").toLowerCase();
-  if(value==="manager") return "manager";
-  if(value==="am" || value.includes("assistant")) return "am";
-  return "player";
+function profile(player){
+ const content=$("profileContent");
+ content.replaceChildren();
+
+ const head=make("div","profile-head");
+ const img=document.createElement("img");
+ img.src=avatarUrl(player.robloxId);
+ img.onerror=()=>img.src=fallback;
+ head.append(img,make("h2","",player.name||"Jugador"));
+ head.append(make("p","",player.role||"Jugador"));
+ head.append(make("p","",player.clubName||"Sin club"));
+ content.append(head);
+
+ const stats=make("div","stats");
+ const goals=make("div","stat");
+ goals.append(make("strong","",player.goals??0),make("span","","GOLES"));
+ const assists=make("div","stat");
+ assists.append(make("strong","",player.assists??0),make("span","","ASISTENCIAS"));
+ stats.append(goals,assists);
+ content.append(stats);
+
+ const discord=make("div","details");
+ discord.append(make("h3","","DISCORD"));
+ discord.append(make("p","",player.discordName||player.discordUsername||"No vinculado"));
+ content.append(discord);
+
+ const roblox=make("div","details");
+ roblox.append(make("h3","","ROBLOX"));
+ roblox.append(make("p","","Usuario: "+(player.robloxUsername||"No registrado")));
+ roblox.append(make("p","","Nombre visible: "+(player.robloxDisplayName||"No registrado")));
+ content.append(roblox);
+
+ const history=make("div","details");
+ history.append(make("h3","","HISTORIAL DE CLUBES"));
+ const clubs=player.clubHistory||[];
+ if(!clubs.length)history.append(make("p","","Sin historial registrado."));
+ else clubs.forEach(c=>history.append(make("p","",c.name)));
+ content.append(history);
+
+ const links=make("div","links");
+ if(player.discordId){
+  const a=document.createElement("a");
+  a.href="https://discord.com/users/"+encodeURIComponent(player.discordId);
+  a.target="_blank";a.rel="noopener noreferrer";a.textContent="Discord";
+  links.append(a);
+ }
+ if(player.robloxId){
+  const a=document.createElement("a");
+  a.href="https://www.roblox.com/users/"+encodeURIComponent(player.robloxId)+"/profile";
+  a.target="_blank";a.rel="noopener noreferrer";a.textContent="Roblox";
+  links.append(a);
+ }
+ if(links.children.length)content.append(links);
+
+ $("modal").classList.add("open");
 }
 
-function renderPlayer(player){
-  const button=document.createElement("button");
-  button.className="player";
-  button.type="button";
+$("close").onclick=()=>$("modal").classList.remove("open");
+$("modal").addEventListener("click",e=>{
+ if(e.target===$("modal"))$("modal").classList.remove("open");
+});
 
-  const avatar=document.createElement("img");
-  avatar.className="avatar";
-  avatar.alt="";
-  avatar.src=avatarUrl(player.robloxId);
-  avatar.onerror=()=>{avatar.style.visibility="hidden"};
+function render(data){
+ const container=$("clubs");
+ container.replaceChildren();
 
-  const details=document.createElement("div");
-  const discord=player.discordName || player.discordUsername || "Discord no vinculado";
-  const roblox=player.robloxUsername || player.robloxDisplayName || "Roblox no vinculado";
+ data.clubs.forEach(club=>{
+  const section=make("section","club");
+  section.append(make("h2","",club.name));
 
-  details.innerHTML=`
-    <div class="player-name">${safe(discord)} (${safe(roblox)})</div>
-    <div class="player-sub">${safe(player.role || "Jugador")}</div>
-  `;
+  const players=data.players.filter(p=>Number(p.clubId)===Number(club.id));
+  const groups=[
+   {name:"Manager",items:players.filter(p=>p.role==="Manager")},
+   {name:"Assistant Manager",items:players.filter(p=>p.role==="AM")},
+   {name:"Jugadores",items:players.filter(p=>!["Manager","AM"].includes(p.role))}
+  ];
 
-  button.append(avatar,details);
-  button.addEventListener("click",()=>openProfile(player));
-  return button;
-}
+  groups.forEach(group=>{
+   const wrapper=make("div","group");
+   wrapper.append(make("h3","",group.name));
+   const grid=make("div","players");
 
-function renderGroup(container,title,players){
-  const section=document.createElement("section");
-  section.className="group";
+   if(!group.items.length)grid.append(make("p","empty","Sin jugadores."));
+   group.items.forEach(player=>{
+    const button=make("button","player");
+    button.type="button";
+    const img=document.createElement("img");
+    img.className="avatar";
+    img.src=avatarUrl(player.robloxId);
+    img.onerror=()=>img.src=fallback;
 
-  const heading=document.createElement("h3");
-  heading.textContent=title;
-  section.appendChild(heading);
+    const info=make("div","player-info");
+    info.append(make("div","player-name",player.name||"Jugador"));
+    info.append(make("div","player-role",player.role||"Jugador"));
+    button.append(img,info);
+    button.onclick=()=>profile(player);
+    grid.append(button);
+   });
 
-  if(!players.length){
-    const empty=document.createElement("div");
-    empty.className="empty";
-    empty.textContent="Sin integrantes registrados";
-    section.appendChild(empty);
-  }else{
-    players.forEach(p=>section.appendChild(renderPlayer(p)));
-  }
-
-  container.appendChild(section);
-}
-
-function renderClubs(){
-  const root=$("clubs");
-  root.replaceChildren();
-
-  data.clubs.forEach(club=>{
-    const players=data.players.filter(p=>
-      Number(p.clubId)===Number(club.id)
-    );
-
-    const managers=players.filter(p=>roleGroup(p.role)==="manager");
-    const assistants=players.filter(p=>roleGroup(p.role)==="am");
-    const squad=players.filter(p=>roleGroup(p.role)==="player");
-
-    const card=document.createElement("article");
-    card.className="club";
-
-    const clubHeader=document.createElement("div");
-    clubHeader.className="club-header";
-
-    if(club.logo){
-      const logo=document.createElement("img");
-      logo.className="club-logo";
-      logo.src=club.logo;
-      logo.alt="";
-      logo.onerror=()=>logo.remove();
-      clubHeader.appendChild(logo);
-    }
-
-    const title=document.createElement("h2");
-    title.textContent=club.name;
-    clubHeader.appendChild(title);
-    card.appendChild(clubHeader);
-
-    renderGroup(card,"Manager",managers);
-    renderGroup(card,"Assistant Manager",assistants);
-    renderGroup(card,"Players",squad);
-
-    root.appendChild(card);
+   wrapper.append(grid);
+   section.append(wrapper);
   });
+
+  container.append(section);
+ });
 }
 
-function openProfile(player){
-  const club=clubFor(player.clubId);
-  const avatar=avatarUrl(player.robloxId);
-  const history=player.clubHistory||[];
-
-  const historyHtml=history.length
-    ? history.map(item=>`
-        <div class="history-item">${safe(item.name)}</div>
-      `).join("")
-    : `<div class="history-item">Sin historial registrado</div>`;
-
-  const discordLink=player.discordId
-    ? `https://discord.com/users/${encodeURIComponent(player.discordId)}`
-    : "";
-
-  const robloxLink=player.robloxId
-    ? `https://www.roblox.com/users/${encodeURIComponent(player.robloxId)}/profile`
-    : "";
-
-  $("profileContent").innerHTML=`
-    <button class="close" id="closeProfile">✕</button>
-    ${avatar?`<img class="profile-avatar" src="${avatar}" onerror="this.style.display='none'" alt="">`:""}
-    <h2>${safe(player.discordName||player.discordUsername||player.name)}</h2>
-    <div class="profile-role">${safe(player.role||"Jugador")}</div>
-    <div class="profile-club">${safe(club?.name||"Sin club")}</div>
-
-    <div style="margin-top:8px;color:#9ca3af;font-size:12px">
-      Roblox: ${safe(player.robloxUsername||player.robloxDisplayName||"No vinculado")}
-    </div>
-
-    <div class="stats">
-      <div class="stat">
-        <strong>${Number(player.goals)||0}</strong>
-        <span>GOLES · SEASON 1</span>
-      </div>
-      <div class="stat">
-        <strong>${Number(player.assists)||0}</strong>
-        <span>ASISTENCIAS · SEASON 1</span>
-      </div>
-    </div>
-
-    <div class="history">
-      <h3>HISTORIAL DE CLUBES · SEASON 1</h3>
-      ${historyHtml}
-    </div>
-
-    <div class="links">
-      ${discordLink?`<a href="${discordLink}" target="_blank" rel="noopener">DISCORD</a>`:""}
-      ${robloxLink?`<a href="${robloxLink}" target="_blank" rel="noopener">ROBLOX</a>`:""}
-    </div>
-  `;
-
-  $("profileModal").classList.add("open");
-  $("closeProfile").addEventListener("click",closeProfile);
+async function load(){
+ try{
+  const {data,error}=await supabase.functions.invoke("gtfl-panel",{
+   body:{action:"public_squadsheets"}
+  });
+  if(error)throw new Error(error.message);
+  if(!data||data.error)throw new Error(data?.error||"No se pudieron cargar las plantillas.");
+  render(data);
+  $("status").textContent="";
+ }catch(error){
+  $("status").textContent="Error cargando plantillas: "+error.message;
+ }
 }
-
-function closeProfile(){
-  $("profileModal").classList.remove("open");
-}
-
-$("profileModal").addEventListener("click",event=>{
-  if(event.target===$("profileModal")) closeProfile();
-});
-
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape") closeProfile();
-});
-
-async function loadSquads(){
-  try{
-    const {data:result,error}=await supabase.functions.invoke(
-      "gtfl-panel",
-      {body:{action:"public_squadsheets"}}
-    );
-
-    if(error) throw error;
-    if(!result || result.error) throw new Error(result?.error||"No se pudieron cargar las plantillas.");
-
-    data=result;
-    $("status").remove();
-    renderClubs();
-  }catch(error){
-    console.error(error);
-    $("status").innerHTML=`
-      <div class="error">
-        No se pudieron cargar las plantillas.<br>
-        ${safe(error.message||"Comprueba la conexión con Supabase.")}
-      </div>
-    `;
-  }
-}
-
-loadSquads();
+load();
 </script>
 </body>
 </html>
