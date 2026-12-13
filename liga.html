@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GTFL | Competiciones</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:white;background:linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.88)),url("background.jpg") center center/cover fixed no-repeat}
@@ -69,6 +71,7 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 .pending-logo{width:110px;height:110px;object-fit:contain;margin-bottom:20px}
 .pending h2{font-size:22px;margin-bottom:10px}
 .pending p{font-size:13px;opacity:.5}
+
 @media(max-width:750px){
 .competitions{grid-template-columns:1fr}
 .stats-grid{grid-template-columns:1fr}
@@ -83,8 +86,10 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 }
 </style>
 </head>
+
 <body>
 <main class="page">
+
 <header class="header">
 <img src="logo.png" class="gtfl-logo" alt="GTFL">
 <h1 class="title">GLORY TOUCH FOOTBALL LEAGUE</h1>
@@ -96,6 +101,7 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 </div>
 
 <div class="competitions">
+
 <div class="competition active" onclick="selectCompetition('copa-gtfl',this)">
 <img src="copagtfl.png" class="competition-logo" alt="Copa GTFL">
 <div class="competition-name">COPA GTFL</div>
@@ -113,9 +119,11 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 <div class="competition-name">RECOPA GTFL</div>
 <div class="competition-status">PENDIENTE DE RIVALES</div>
 </div>
+
 </div>
 
 <div id="copa-gtfl" class="competition-content active">
+
 <nav class="tabs">
 <button class="tab active" onclick="showTab('copa-posiciones',this)">POSICIONES</button>
 <button class="tab" onclick="showTab('copa-fixtures',this)">FIXTURES</button>
@@ -125,7 +133,9 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 <section id="copa-posiciones" class="section active">
 <h2 class="section-title">POSICIONES</h2>
 <p class="section-description">Copa GTFL · Temporada 1</p>
+
 <div id="standings-status" class="status-message">Cargando clasificación...</div>
+
 <div class="table-container">
 <table>
 <thead>
@@ -145,9 +155,11 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 <section id="copa-fixtures" class="section">
 <h2 class="section-title">FIXTURES</h2>
 <p class="section-description">Copa GTFL · Temporada 1</p>
+
 <div style="text-align:center;margin-bottom:18px">
 <button class="refresh-button" onclick="loadLeague()">ACTUALIZAR RESULTADOS</button>
 </div>
+
 <div id="fixtures-status" class="status-message">Cargando partidos...</div>
 <div id="fixtures-container"></div>
 </section>
@@ -155,6 +167,7 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 <section id="copa-estadisticas" class="section">
 <h2 class="section-title">ESTADÍSTICAS</h2>
 <p class="section-description">Estadísticas de la Copa GTFL · Temporada 1</p>
+
 <div class="stats-grid">
 <div class="stat-card"><h3>GOLEADORES</h3><p id="scorers-stat">Cargando...</p></div>
 <div class="stat-card"><h3>ASISTENCIAS</h3><p id="assists-stat">Cargando...</p></div>
@@ -162,6 +175,7 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 <div class="stat-card"><h3>PORTERÍAS A CERO</h3><p id="clean-stat">Cargando...</p></div>
 </div>
 </section>
+
 </div>
 
 <div id="copa-devils" class="competition-content">
@@ -179,12 +193,15 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 <p>Pendiente de rivales</p>
 </div>
 </div>
-</main><script type="module">
+
+</main>
+
+<script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-/* CONEXIÓN AL PROYECTO SUPABASE NUEVO */
 const SUPABASE_URL = "https://jnnmdcczryxcktyineps.supabase.co";
 const SUPABASE_KEY = "sb_publishable_RNyNyZwdHnLA58Lr6B8XGA_f0wk9yA0";
+
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const clubLogos = {
@@ -246,34 +263,52 @@ const p=players.find(x=>Number(x.id)===Number(id));
 return p?.name||p?.roblox_display_name||"Jugador";
 }
 
+/* CARGAR DATOS DE SUPABASE */
 async function loadLeague(){
+
 setStatus("standings-status","Cargando clasificación...");
 setStatus("fixtures-status","Cargando partidos...");
 
 try{
-/* La tabla fixtures del proyecto nuevo usa jornada, no matchday_id. */
-const [clubRes,fixtureRes]=await Promise.all([
-supabase.from("clubs").select("id,name,short_name,logo").order("id"),
-supabase.from("fixtures").select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score").order("id")
+
+const [clubsResponse,fixtureRes]=await Promise.all([
+
+fetch(`${SUPABASE_URL}/rest/v1/clubs?select=id,name&order=id`,{
+headers:{
+apikey:SUPABASE_KEY
+}
+}),
+
+supabase.from("fixtures")
+.select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
+.order("id")
+
 ]);
 
-for(const r of [clubRes,fixtureRes]){
-if(r.error)throw r.error;
+if(!clubsResponse.ok){
+throw new Error("Error cargando clubes: "+await clubsResponse.text());
 }
 
-clubs=clubRes.data||[];
-setStatus("standings-status", "Clubes recibidos: "+clubs.length+" | Error: "+(clubRes.error?.message||"ninguno"));
-console.log("RESPUESTA SUPABASE:", clubRes);
-/* Mostramos solo los encuentros de Copa GTFL.
-   No consultamos match_reports desde la web pública porque esa tabla
-   está protegida por RLS; los resultados aprobados se reflejan en fixtures. */
+if(fixtureRes.error){
+throw fixtureRes.error;
+}
+
+clubs=await clubsResponse.json();
+
+if(!Array.isArray(clubs)){
+throw new Error("La respuesta de clubes no es válida.");
+}
+
+/* FILTRAR COPA GTFL */
 fixtures=(fixtureRes.data||[]).filter(f=>{
 const c=String(f.competition||"").toLowerCase();
 return c.includes("copa") && c.includes("gtfl");
 });
 
+/* RESULTADOS REGISTRADOS */
 reports=fixtures
-.filter(f=>!["scheduled","pending","programado","pendiente"].includes(String(f.status||"").toLowerCase()))
+.filter(f=>!["scheduled","pending","programado","pendiente"]
+.includes(String(f.status||"").toLowerCase()))
 .map(f=>({
 fixture_id:f.id,
 home_score:f.home_score,
@@ -282,14 +317,18 @@ fft_home:false,
 fft_away:false
 }));
 
-/* Las estadísticas son opcionales: si alguna tabla no está creada,
-   no impedimos que se carguen la tabla y los fixtures. */
+/* ESTADÍSTICAS OPCIONALES */
 events=[];
 players=[];
 
 const [eventRes,playerRes]=await Promise.all([
-supabase.from("match_events").select("id,fixture_id,event_type,minute,player_id,club_id,assist_player_id,stoppage_time,own_goal"),
-supabase.from("players").select("id,name,roblox_display_name,club_id,active")
+
+supabase.from("match_events")
+.select("id,fixture_id,event_type,minute,player_id,club_id,assist_player_id,stoppage_time,own_goal"),
+
+supabase.from("players")
+.select("id,name,roblox_display_name,club_id,active")
+
 ]);
 
 if(!eventRes.error)events=eventRes.data||[];
@@ -299,26 +338,38 @@ renderStandings();
 renderFixtures();
 renderStatistics();
 
-setStatus("standings-status","Clasificación oficial actualizada.","success");
-setStatus("fixtures-status","Resultados oficiales actualizados.","success");
+setStatus(
+"standings-status",
+`Clasificación actualizada. ${clubs.length} clubes cargados.`,
+"success"
+);
+
+setStatus(
+"fixtures-status",
+"Resultados oficiales actualizados.",
+"success"
+);
 
 }catch(error){
+
 console.error("Error cargando GTFL:",error);
 
 const msg=error?.message||"Error desconocido al conectar con Supabase.";
 
-setStatus("standings-status","No se pudo cargar la clasificación: "+msg,"error");
-setStatus("fixtures-status","No se pudieron cargar los partidos: "+msg,"error");
+setStatus("standings-status","Error: "+msg,"error");
+setStatus("fixtures-status","Error: "+msg,"error");
 
 document.getElementById("standings-body").innerHTML=
 '<tr><td colspan="10">No se pudieron cargar los datos.</td></tr>';
 
 document.getElementById("fixtures-container").innerHTML="";
+
 }
 }
 
-/* CLASIFICACIÓN CALCULADA CON LOS INFORMES APROBADOS */
+/* CLASIFICACIÓN */
 function renderStandings(){
+
 const body=document.getElementById("standings-body");
 
 if(!clubs.length){
@@ -341,6 +392,7 @@ sanctions:0
 }));
 
 fixtures.forEach(f=>{
+
 const r=getApprovedReport(f.id);
 if(!r)return;
 
@@ -384,6 +436,7 @@ if(r.fft_away===true){
 away.sanctions++;
 away.points--;
 }
+
 });
 
 const ranking=[...table.values()].sort((a,b)=>
@@ -395,6 +448,7 @@ a.club.name.localeCompare(b.club.name)
 );
 
 body.innerHTML=ranking.map((t,i)=>{
+
 const diff=t.gf-t.ga;
 
 return `<tr>
@@ -415,9 +469,14 @@ ${t.sanctions?`<span class="fft-count" title="Sanciones FFT">-${t.sanctions}</sp
 <td>${diff>0?"+":""}${diff}</td>
 <td class="points ${t.points<0?"negative-points":""}">${t.points}</td>
 </tr>`;
+
 }).join("");
-}/* FIXTURES AGRUPADOS POR JORNADA */
+
+}
+
+/* FIXTURES */
 function renderFixtures(){
+
 const container=document.getElementById("fixtures-container");
 
 if(!fixtures.length){
@@ -428,6 +487,7 @@ return;
 const grouped={};
 
 fixtures.forEach(f=>{
+
 const n=f.jornada??"Sin jornada";
 
 if(!grouped[n]){
@@ -443,6 +503,7 @@ grouped[n].date=f.match_date;
 }
 
 grouped[n].matches.push(f);
+
 });
 
 container.innerHTML=Object.values(grouped)
@@ -462,6 +523,7 @@ const r=getApprovedReport(f.id);
 let score='<div class="score unplayed">VS</div>';
 
 if(r){
+
 let fft="";
 
 if(r.fft_home&&r.fft_away)fft="FFT ambos equipos";
@@ -473,6 +535,7 @@ ${Number(r.home_score)} - ${Number(r.away_score)}
 <span class="result-label">RESULTADO OFICIAL</span>
 ${fft?`<span class="fft-label">${fft}</span>`:""}
 </div>`;
+
 }
 
 return `<div class="fixture">
@@ -496,9 +559,10 @@ ${matches}
 </div>`;
 
 }).join("");
+
 }
 
-/* ESTADÍSTICAS BÁSICAS A PARTIR DE match_events */
+/* ESTADÍSTICAS */
 function renderStatistics(){
 
 const approvedFixtureIds=new Set(
@@ -519,6 +583,7 @@ map.set(Number(id),(map.get(Number(id))||0)+1);
 }
 
 relevant.forEach(e=>{
+
 const type=String(e.event_type||"").toLowerCase();
 
 if(type==="goal"||type==="gol"){
@@ -532,9 +597,11 @@ type.includes("roja")
 ){
 add(cards,e.player_id);
 }
+
 });
 
 function ranking(map){
+
 return [...map.entries()]
 .sort((a,b)=>b[1]-a[1])
 .slice(0,10)
@@ -542,6 +609,7 @@ return [...map.entries()]
 `${i+1}. ${escapeHTML(playerName(id))}: ${n}`
 )
 .join(" | ")||"Todavía no hay datos registrados.";
+
 }
 
 document.getElementById("scorers-stat").textContent=ranking(goals);
@@ -552,6 +620,7 @@ document.getElementById("cards-stat").textContent=ranking(cards);
 const cleanMap=new Map();
 
 fixtures.forEach(f=>{
+
 const r=getApprovedReport(f.id);
 if(!r)return;
 
@@ -568,6 +637,7 @@ Number(f.away_club_id),
 (cleanMap.get(Number(f.away_club_id))||0)+1
 );
 }
+
 });
 
 const cleanText=[...cleanMap.entries()]
@@ -580,6 +650,7 @@ return `${i+1}. ${escapeHTML(c?.name||"Club")}: ${n}`;
 
 document.getElementById("clean-stat").textContent=
 cleanText||"Todavía no hay porterías a cero.";
+
 }
 
 /* CAMBIAR COMPETICIÓN */
@@ -593,6 +664,7 @@ document.querySelectorAll(".competition")
 
 document.getElementById(id).classList.add("active");
 button.classList.add("active");
+
 };
 
 /* CAMBIAR PESTAÑA */
@@ -608,6 +680,7 @@ parent.querySelectorAll(".tab")
 
 document.getElementById(id).classList.add("active");
 button.classList.add("active");
+
 };
 
 /* ACTUALIZAR MANUALMENTE */
