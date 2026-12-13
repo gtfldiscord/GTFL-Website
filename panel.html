@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTFL | Panel Privado</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -48,10 +47,8 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .event-title{font-weight:bold;color:#60a5fa}
 .hint{font-size:12px;color:#9ca3af}
 .fft-info{background:#111827;border:1px solid #374151;border-radius:8px;padding:12px;margin-top:10px}
-.fft-info strong{color:#fbbf24}
 .fft-choice{display:flex;align-items:center;gap:10px;background:#111827;border:1px solid #374151;padding:14px;border-radius:8px;margin-top:10px;cursor:pointer}
 .fft-choice input{width:auto;margin:0}
-.fft-choice span{color:#e5e7eb}
 .match-form{background:#111827;border:1px solid #374151;border-radius:9px;padding:15px;margin-top:14px}
 .mode-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .mode-buttons button{flex:1;min-width:150px}
@@ -59,1511 +56,313 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .fft-message label{display:block;color:#fbbf24;font-size:13px;font-weight:bold;margin-bottom:5px}
 .reverted-report{border:1px solid #92400e}
 .reverted-label{color:#fca5a5;font-weight:bold;margin-top:10px}
-@media(max-width:650px){
- body{padding:8px}
- .grid{grid-template-columns:1fr}
- header,.section{padding:14px}
-}
+@media(max-width:650px){body{padding:8px}.grid{grid-template-columns:1fr}header,.section{padding:14px}}
 </style>
 </head>
 <body>
 <main>
-
 <header>
-  <h1>GTFL</h1>
-  <h2>Panel privado</h2>
-  <p>Glory Touch Football League</p>
-  <button id="login">Iniciar sesión con Discord</button>
-  <div id="status">Comprobando sesión...</div>
+<h1>GTFL</h1>
+<h2>Panel privado</h2>
+<p>Glory Touch Football League</p>
+<button id="login">Iniciar sesión con Discord</button>
+<div id="status">Comprobando sesión...</div>
 </header>
 
 <section id="privatePanel" class="hidden">
-
 <header>
-  <h2>Acceso autorizado</h2>
-  <p id="identity"></p>
-  <p id="role"></p>
-  <button class="logout" id="logout">Cerrar sesión</button>
+<h2>Acceso autorizado</h2>
+<p id="identity"></p>
+<p id="role"></p>
+<button class="logout" id="logout">Cerrar sesión</button>
 </header>
 
 <div class="tabs">
-  <button id="matchesTab" class="active">Partidos</button>
-  <button id="reportsTab">Informes</button>
-  <button id="playersTab">Plantillas</button>
+<button id="matchesTab" class="active">Partidos</button>
+<button id="reportsTab">Informes</button>
+<button id="playersTab">Plantillas</button>
 </div>
 
 <section id="matchesArea" class="section">
-  <h2>Partidos de GTFL</h2>
-  <p>Reserva un partido y después selecciona qué tipo de informe quieres enviar.</p>
-  <div id="matches">Cargando partidos...</div>
+<h2>Partidos de GTFL</h2>
+<p>Reserva un partido y después selecciona qué tipo de informe quieres enviar.</p>
+<div id="matches">Cargando partidos...</div>
 </section>
 
 <section id="reportsArea" class="section hidden">
-  <h2>Informes de partidos</h2>
-  <p>Dirección puede revisar y aprobar los resultados.</p>
-  <div id="pendingReports"></div>
-
-  <h3>Informes aprobados</h3>
-  <div id="approvedReports"></div>
-
-  <h3>Informes revertidos</h3>
-  <p>Historial de resultados que Dirección ha revertido.</p>
-  <div id="revertedReports"></div>
+<h2>Informes de partidos</h2>
+<p>Dirección puede revisar y aprobar los resultados.</p>
+<div id="pendingReports"></div>
+<h3>Informes aprobados</h3>
+<div id="approvedReports"></div>
+<h3>Informes revertidos</h3>
+<p>Historial de resultados que Dirección ha revertido.</p>
+<div id="revertedReports"></div>
 </section>
 
 <section id="playersArea" class="section hidden">
-  <h2>Gestión de plantillas</h2>
-  <p>Dirección puede administrar los jugadores de cada club.</p>
-
-  <div class="grid">
-    <input id="newPlayerName" placeholder="Nombre del jugador">
-    <select id="newPlayerClub"></select>
-  </div>
-  <input id="newPlayerDiscord" placeholder="Discord ID del jugador (opcional)">
-  <button class="success" id="addPlayer">Añadir jugador</button>
-
-  <h3>Jugadores registrados</h3>
-  <div id="playersList"></div>
+<h2>Gestión de plantillas</h2>
+<p>Dirección puede administrar los jugadores de cada club.</p>
+<div class="grid">
+<input id="newPlayerName" placeholder="Nombre del jugador">
+<select id="newPlayerClub"></select>
+</div>
+<div class="grid">
+<select id="newPlayerRole">
+<option value="Jugador">Jugador</option>
+<option value="Manager">Manager</option>
+<option value="AM">Assistant Manager</option>
+</select>
+<input id="newPlayerDiscord" placeholder="Discord ID">
+</div>
+<div class="grid">
+<input id="newPlayerDiscordName" placeholder="Nombre visible de Discord">
+<input id="newPlayerDiscordUsername" placeholder="Usuario de Discord">
+</div>
+<div class="grid">
+<input id="newPlayerRobloxUsername" placeholder="Usuario de Roblox">
+<input id="newPlayerRobloxDisplay" placeholder="Nombre visible de Roblox">
+</div>
+<input id="newPlayerRobloxId" placeholder="Roblox User ID">
+<button class="success" id="addPlayer">Añadir jugador</button>
+<h3>Jugadores registrados</h3>
+<div id="playersList"></div>
 </section>
-
 </section>
 </main>
 
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+const supabase=createClient("https://jnnmdcczryxcktyineps.supabase.co","sb_publishable_RNyNyZwdHnLA58Lr6B8XGA_f0wk9yA0");
+const $=id=>document.getElementById(id);
+let currentUser=null,isReferee=false,canApprove=false,currentData=null;
 
-
-const supabase = createClient(
-  "https://jnnmdcczryxcktyineps.supabase.co",
-  "sb_publishable_RNyNyZwdHnLA58Lr6B8XGA_f0wk9yA0"
-);
-
-const $ = id => document.getElementById(id);
-
-let currentUser = null;
-let isReferee = false;
-let canApprove = false;
-let currentData = null;
-
-const CLUB_EMOJIS = {
-  "real madrid":"<:Madrid:1552397050241622116>",
-  "madrid":"<:Madrid:1552397050241622116>",
-  "fc barcelona":"<:Barcelona:1552387083497381939>",
-  "barcelona":"<:Barcelona:1552387083497381939>",
-  "barça":"<:Barcelona:1552387083497381939>",
-  "athletic club":"<:Athletic:1552386979868581958>",
-  "athletic":"<:Athletic:1552386979868581958>",
-  "athletic bilbao":"<:Athletic:1552386979868581958>",
-  "deportivo de la coruña":"<:Depor:1552396763518996531>",
-  "deportivo":"<:Depor:1552396763518996531>",
-  "depor":"<:Depor:1552396763518996531>",
-  "racing de santander":"<:RacingSantander:1552396880019718317>",
-  "racing santander":"<:RacingSantander:1552396880019718317>",
-  "ad ceuta":"<:Ceuta:1554491602267930776>",
-  "ceuta":"<:Ceuta:1554491602267930776>",
-  "real zaragoza":"<:Zaragoza:1552408649685667862>",
-  "zaragoza":"<:Zaragoza:1552408649685667862>",
-  "málaga fc":"<:Malaga:1552408770577956884>",
-  "málaga":"<:Malaga:1552408770577956884>",
-  "malaga":"<:Malaga:1552408770577956884>"
+const CLUB_EMOJIS={
+"real madrid":"<:Madrid:1552397050241622116>","madrid":"<:Madrid:1552397050241622116>",
+"fc barcelona":"<:Barcelona:1552387083497381939>","barcelona":"<:Barcelona:1552387083497381939>","barça":"<:Barcelona:1552387083497381939>",
+"athletic club":"<:Athletic:1552386979868581958>","athletic":"<:Athletic:1552386979868581958>","athletic bilbao":"<:Athletic:1552386979868581958>",
+"deportivo de la coruña":"<:Depor:1552396763518996531>","deportivo":"<:Depor:1552396763518996531>","depor":"<:Depor:1552396763518996531>",
+"racing de santander":"<:RacingSantander:1552396880019718317>","racing santander":"<:RacingSantander:1552396880019718317>",
+"ad ceuta":"<:Ceuta:1554491602267930776>","ceuta":"<:Ceuta:1554491602267930776>",
+"real zaragoza":"<:Zaragoza:1552408649685667862>","zaragoza":"<:Zaragoza:1552408649685667862>",
+"málaga fc":"<:Malaga:1552408770577956884>","málaga":"<:Malaga:1552408770577956884>","malaga":"<:Malaga:1552408770577956884>"
 };
-
-const EMOJI = {
-  league:"<:GTFLLeagueTrophy:1552393381274067054>",
-  referee:"<:Arbitro:1552394414876393544>",
-  yellow:"<:Amarilla:1552387656942493838>",
-  red:"<:Roja:1552387685698637865>",
-  journalist:"<:Narrador:1552387395696201738>",
-  ownGoal:"<:OG:1485395410905468968>"
+const EMOJI={
+league:"<:GTFLLeagueTrophy:1552393381274067054>",
+referee:"<:Arbitro:1552394414876393544>",
+yellow:"<:Amarilla:1552387656942493838>",
+red:"<:Roja:1552387685698637865>",
+journalist:"<:Narrador:1552387395696201738>",
+ownGoal:"<:OG:1485395410905468968>"
 };
+function normalizeName(n){return String(n||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
+function clubEmoji(n){return CLUB_EMOJIS[normalizeName(n)]||""}
+function button(label,action,cls=""){const b=document.createElement("button");b.textContent=label;b.className=cls;b.onclick=action;return b}
+function text(tag,value,cls=""){const el=document.createElement(tag);el.textContent=value??"";el.className=cls;return el}
+function makeSelect(options,placeholder){const s=document.createElement("select");const first=document.createElement("option");first.value="";first.textContent=placeholder;s.append(first);options.forEach(x=>{const o=document.createElement("option");o.value=x.value;o.textContent=x.label;s.append(o)});return s}
+function addField(parent,label,element){const w=document.createElement("div");w.className="field";w.append(text("label",label),element);parent.append(w);return w}
+async function callPanel(action,extra={}){const {data,error}=await supabase.functions.invoke("gtfl-panel",{body:{action,...extra}});if(error)throw new Error(data?.error||error.message||"Error de conexión.");if(!data||data.error)throw new Error(data?.error||"Error del panel.");return data}
+function latestReport(id){return currentData.reports.filter(r=>Number(r.fixture_id)===Number(id)).sort((a,b)=>Number(b.id)-Number(a.id))[0]}
+function clubName(id){return currentData.clubs.find(c=>Number(c.id)===Number(id))?.name||"Club desconocido"}
+function fixtureForReport(r){return currentData.fixtures.find(f=>Number(f.id)===Number(r.fixture_id))}
+function playerById(id){return currentData.players.find(p=>Number(p.id)===Number(id))}
+function playerOptionsForMatch(m){return currentData.players.filter(p=>p.active&&[Number(m.home_club_id),Number(m.away_club_id)].includes(Number(p.club_id))).map(p=>({value:p.id,label:p.name+" · "+clubName(p.club_id)}))}
+async function refresh(){try{$("status").textContent="Actualizando datos...";currentData=await callPanel("list");renderMatches();renderReports();renderPlayers();$("status").textContent=""}catch(e){$("status").textContent=e.message}}
 
-function normalizeName(name) {
-  return String(name || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
-    .trim();
-}
+function showTab(tab){["matchesArea","reportsArea","playersArea"].forEach(id=>$(id).classList.add("hidden"));["matchesTab","reportsTab","playersTab"].forEach(id=>$(id).classList.remove("active"));$(tab+"Area").classList.remove("hidden");$(tab+"Tab").classList.add("active")}
+$("matchesTab").onclick=()=>showTab("matches");$("reportsTab").onclick=()=>showTab("reports");$("playersTab").onclick=()=>showTab("players");
 
-function clubEmoji(name) {
-  return CLUB_EMOJIS[normalizeName(name)] || "";
-}
-
-function mention(id,name) {
-  return id ? `<@${id}>` : (name || "Jugador");
-}
-
-async function callPanel(action,extra={}) {
-  const {data,error} = await supabase.functions.invoke(
-    "gtfl-panel",
-    {body:{action,...extra}}
-  );
-
-  if(error) {
-    throw new Error(data?.error || error.message || "Error de conexión.");
+function createEventForm(match){
+ const container=document.createElement("div"),rows=document.createElement("div");
+ container.append(text("h3","Eventos del partido"),text("p","Registra goles y tarjetas. El marcador se calcula automáticamente."));
+ const add=button("Añadir evento",()=>{
+  const row=document.createElement("div");row.className="event-row";
+  const type=makeSelect([{value:"goal",label:"Gol"},{value:"yellow_card",label:"Tarjeta amarilla"},{value:"red_card",label:"Tarjeta roja"}],"Tipo de evento");
+  const club=makeSelect([{value:match.home_club_id,label:match.home_name},{value:match.away_club_id,label:match.away_name}],"Seleccionar equipo");
+  const player=makeSelect([],"Seleccionar jugador"),assist=makeSelect([],"Sin asistencia");
+  const minute=document.createElement("input");minute.type="number";minute.min="0";minute.max="150";minute.placeholder="Minuto";
+  const stoppage=document.createElement("input");stoppage.type="number";stoppage.min="0";stoppage.max="30";stoppage.placeholder="Descuento (opcional)";
+  const assistLabel=text("p","Asistencia (solo goles)");
+  const ownLabel=document.createElement("label");ownLabel.className="checkline";
+  const own=document.createElement("input");own.type="checkbox";ownLabel.append(own,document.createTextNode(" Gol en propia puerta"));
+  function updatePlayers(){const list=currentData.players.filter(p=>p.active&&Number(p.club_id)===Number(club.value));player.replaceChildren(new Option("Seleccionar jugador",""));assist.replaceChildren(new Option("Sin asistencia",""));list.forEach(p=>{player.add(new Option(p.name,p.id));assist.add(new Option(p.name,p.id))})}
+  function updateType(){const goal=type.value==="goal";assist.classList.toggle("hidden",!goal);assistLabel.classList.toggle("hidden",!goal);ownLabel.classList.toggle("hidden",!goal);if(!goal){assist.value="";own.checked=false}}
+  own.onchange=()=>{if(own.checked)assist.value="";assist.disabled=own.checked};
+  club.onchange=updatePlayers;type.onchange=updateType;
+  row.append(text("div","Nuevo evento","event-title"),type,club,player,minute,stoppage,assistLabel,assist,ownLabel,button("Eliminar evento",()=>row.remove()));
+  rows.append(row);
+ });
+ add.className="secondary";container.append(rows,add);
+ container.collectEvents=()=>{
+  const result=[];
+  for(const row of rows.children){
+   const f=row.querySelectorAll("select,input"),[type,club,player,minute,stoppage,assist,own]=f;
+   if(!type.value||!club.value||!player.value||minute.value==="")throw Error("Completa tipo, equipo, jugador y minuto de cada evento.");
+   if(own.checked&&type.value!=="goal")throw Error("Solo los goles pueden ser autogoles.");
+   if(own.checked&&assist.value)throw Error("Un autogol no puede tener asistencia.");
+   result.push({type:type.value,clubId:Number(club.value),playerId:Number(player.value),minute:Number(minute.value),stoppageTime:Number(stoppage.value||0),assistPlayerId:assist.value?Number(assist.value):null,ownGoal:own.checked});
   }
-
-  if(!data || data.error) {
-    throw new Error(data?.error || "Error del panel.");
-  }
-
-  return data;
+  return result;
+ };
+ return container;
 }
 
-function button(label,action,cls="") {
-  const b = document.createElement("button");
-  b.textContent = label;
-  b.className = cls;
-  b.addEventListener("click",action);
-  return b;
+function createReportMetadata(match){
+ const c=document.createElement("div");c.append(text("h3","Datos del acta"));
+ const ref=document.createElement("input");ref.placeholder="ID Discord del segundo árbitro (opcional)";addField(c,"Segundo árbitro",ref);
+ const stream=document.createElement("input");stream.placeholder="IDs Discord separados por comas";addField(c,"Streamers",stream);
+ const journalists=document.createElement("input");journalists.placeholder="IDs Discord separados por comas";addField(c,"Periodistas",journalists);
+ const options=playerOptionsForMatch(match);
+ const mvp=makeSelect(options,"Sin MVP"),p1=makeSelect(options,"Sin primer puesto"),p2=makeSelect(options,"Sin segundo puesto"),p3=makeSelect(options,"Sin tercer puesto");
+ addField(c,"MVP",mvp);addField(c,"Podio · 1.º",p1);addField(c,"Podio · 2.º",p2);addField(c,"Podio · 3.º",p3);
+ c.collectMetadata=()=>({secondRefereeDiscordId:ref.value.trim()||null,streamerDiscordIds:stream.value.trim(),journalistDiscordIds:journalists.value.trim(),mvpPlayerId:mvp.value?Number(mvp.value):null,podium1PlayerId:p1.value?Number(p1.value):null,podium2PlayerId:p2.value?Number(p2.value):null,podium3PlayerId:p3.value?Number(p3.value):null});
+ return c;
 }
 
-function text(tag,value,cls="") {
-  const el = document.createElement(tag);
-  el.textContent = value ?? "";
-  el.className = cls;
-  return el;
+function createFftForm(match){
+ const c=document.createElement("div");c.append(text("h3","Informe FFT"),text("p","Cada equipo sancionado pierde 1 punto cuando Dirección apruebe el informe."));
+ const home=document.createElement("input");home.type="checkbox";const away=document.createElement("input");away.type="checkbox";
+ const hl=document.createElement("label");hl.className="fft-choice";hl.append(home,document.createTextNode(match.home_name+" (Local)"));
+ const al=document.createElement("label");al.className="fft-choice";al.append(away,document.createTextNode(match.away_name+" (Visitante)"));
+ c.append(hl,al);
+ const info=make("div","fft-info");
+ const status=text("p","Selecciona el equipo infractor.","hint");
+ function update(){status.textContent=home.checked&&away.checked?"Ambos equipos: 0-0 y -1 punto cada uno.":home.checked?match.home_name+": 0-3 y -1 punto.":away.checked?match.away_name+": 3-0 y -1 punto.":"Selecciona el equipo infractor."}
+ home.onchange=update;away.onchange=update;info.append(status);c.append(info);
+ const box=make("div","fft-message");box.append(text("label","","Comunicado del árbitro"));
+ const message=document.createElement("textarea");message.maxLength=500;message.placeholder="Explica el motivo del FFT.";
+ const counter=text("p","0/500","hint");message.oninput=()=>counter.textContent=message.value.length+"/500";box.append(message,counter);c.append(box);
+ c.collectFft=()=>{if(!home.checked&&!away.checked)throw Error("Selecciona al menos un equipo infractor.");if(!message.value.trim())throw Error("Escribe el comunicado FFT.");return{fftHome:home.checked,fftAway:away.checked,fftMessage:message.value.trim()}};
+ return c;
 }
 
-function makeSelect(options,placeholder) {
-  const s = document.createElement("select");
-  const first = document.createElement("option");
-  first.value = "";
-  first.textContent = placeholder;
-  s.appendChild(first);
-
-  options.forEach(item => {
-    const option = document.createElement("option");
-    option.value = item.value;
-    option.textContent = item.label;
-    s.appendChild(option);
-  });
-
-  return s;
-}
-
-function addField(parent,label,element) {
-  const wrapper = document.createElement("div");
-  wrapper.className = "field";
-  const title = document.createElement("label");
-  title.textContent = label;
-  wrapper.append(title,element);
-  parent.appendChild(wrapper);
-  return wrapper;
-}
-
-function latestReport(fixtureId) {
-  return currentData.reports
-    .filter(r => Number(r.fixture_id) === Number(fixtureId))
-    .sort((a,b) => Number(b.id)-Number(a.id))[0];
-}
-
-function clubName(id) {
-  return currentData.clubs.find(
-    c => Number(c.id) === Number(id)
-  )?.name || "Club desconocido";
-}
-
-function fixtureForReport(report) {
-  return currentData.fixtures.find(
-    f => Number(f.id) === Number(report.fixture_id)
-  );
-}
-
-function playerById(id) {
-  return currentData.players.find(
-    p => Number(p.id) === Number(id)
-  );
-}
-
-function playerOptionsForMatch(match) {
-  return currentData.players
-    .filter(p =>
-      p.active &&
-      [Number(match.home_club_id),Number(match.away_club_id)]
-        .includes(Number(p.club_id))
-    )
-    .map(p => ({
-      value:p.id,
-      label:p.name+" · "+clubName(p.club_id)
+function renderMatches(){
+ const container=$("matches");container.replaceChildren();if(!currentData)return;
+ const days={};currentData.fixtures.forEach(m=>{const d=m.matchday??"Sin jornada";(days[d]??=[]).push(m)});
+ Object.keys(days).sort((a,b)=>Number(a)-Number(b)).forEach(day=>{
+  const section=make("section","jornada");section.append(text("h2","","Jornada "+day));
+  days[day].forEach(match=>{
+   const card=make("article","partido");
+   card.append(text("div","teams",match.home_name+" vs "+match.away_name),text("div","meta","Partido #"+match.id+(match.match_date?" · "+match.match_date:"")));
+   const report=latestReport(match.id);
+   if(report){card.append(text("div","state","Último informe: "+report.home_score+" - "+report.away_score+" · "+report.status+(report.is_reverted?" · REVERTIDO":"")));if(report.fft_home||report.fft_away)card.append(text("div","state","FFT: "+fftDescription(report,match)))}
+   const owner=match.locked_by_discord_id,actions=make("div","actions");
+   if(!owner&&isReferee)actions.append(button("Reservar partido",()=>perform("lock",{fixtureId:match.id})));
+   if(owner===currentUser&&isReferee){
+    card.append(text("div","state","Partido reservado por ti."));
+    const modes=make("div","mode-buttons"),form=make("div","");
+    modes.append(button("Partido normal",()=>{
+     form.replaceChildren();const events=createEventForm(match),metadata=createReportMetadata(match);
+     form.append(events,metadata,button("Enviar informe normal",async()=>{
+      try{const ev=events.collectEvents(),meta=metadata.collectMetadata();const selected=[meta.mvpPlayerId,meta.podium1PlayerId,meta.podium2PlayerId,meta.podium3PlayerId].filter(Boolean);if(new Set(selected).size!==selected.length)throw Error("No repitas jugadores en MVP y podio.");const r=await callPanel("submit",{fixtureId:match.id,mode:"normal",events:ev,...meta});alert("Informe enviado. Marcador: "+r.homeScore+" - "+r.awayScore);await refresh()}catch(e){alert(e.message)}
+     },"success"));
     }));
-}
-
-async function refresh() {
-  try {
-    $("status").textContent = "Actualizando datos...";
-    currentData = await callPanel("list");
-
-    renderMatches();
-    renderReports();
-    renderPlayers();
-
-    $("status").textContent = "";
-  } catch(error) {
-    $("status").textContent = error.message;
-  }
-}
-
-// ======================================
-// NAVEGACION
-// ======================================
-
-function showTab(tab) {
-  ["matchesArea","reportsArea","playersArea"].forEach(id => {
-    $(id).classList.add("hidden");
-  });
-
-  ["matchesTab","reportsTab","playersTab"].forEach(id => {
-    $(id).classList.remove("active");
-  });
-
-  $(tab+"Area").classList.remove("hidden");
-  $(tab+"Tab").classList.add("active");
-}
-
-$("matchesTab").onclick = () => showTab("matches");
-$("reportsTab").onclick = () => showTab("reports");
-$("playersTab").onclick = () => showTab("players");
-
-// ======================================
-// FORMULARIO DE EVENTOS NORMALES
-// ======================================
-
-function createEventForm(match) {
-  const container = document.createElement("div");
-  const rows = document.createElement("div");
-
-  container.appendChild(text("h3","Eventos del partido"));
-  container.appendChild(text(
-    "p",
-    "Registra los goles y las tarjetas. El marcador se calculará automáticamente."
-  ));
-
-  const addRow = button("Añadir evento",() => {
-    const row = document.createElement("div");
-    row.className = "event-row";
-
-    const type = makeSelect([
-      {value:"goal",label:"Gol"},
-      {value:"yellow_card",label:"Tarjeta amarilla"},
-      {value:"red_card",label:"Tarjeta roja"}
-    ],"Tipo de evento");
-
-    const club = makeSelect([
-      {value:match.home_club_id,label:match.home_name},
-      {value:match.away_club_id,label:match.away_name}
-    ],"Seleccionar equipo");
-
-    const player = makeSelect([],"Seleccionar jugador");
-    const assist = makeSelect([],"Sin asistencia");
-
-    const minute = document.createElement("input");
-    minute.type = "number";
-    minute.min = "0";
-    minute.max = "150";
-    minute.placeholder = "Minuto (ej. 90)";
-
-    const stoppage = document.createElement("input");
-    stoppage.type = "number";
-    stoppage.min = "0";
-    stoppage.max = "30";
-    stoppage.placeholder = "Descuento (ej. 4; dejar vacío si no hay)";
-
-    const assistLabel = text("p","Asistencia (solo para goles)");
-    const ownGoalLabel = document.createElement("label");
-    ownGoalLabel.className = "checkline";
-
-    const ownGoal = document.createElement("input");
-    ownGoal.type = "checkbox";
-
-    ownGoalLabel.append(ownGoal,document.createTextNode(" Gol en propia puerta"));
-
-    function updatePlayers() {
-      const players = currentData.players
-        .filter(p => p.active && Number(p.club_id) === Number(club.value))
-        .map(p => ({value:p.id,label:p.name}));
-
-      player.replaceChildren();
-      const p0 = document.createElement("option");
-      p0.value = "";
-      p0.textContent = "Seleccionar jugador";
-      player.appendChild(p0);
-
-      players.forEach(p => {
-        const o = document.createElement("option");
-        o.value = p.value;
-        o.textContent = p.label;
-        player.appendChild(o);
-      });
-
-      assist.replaceChildren();
-      const a0 = document.createElement("option");
-      a0.value = "";
-      a0.textContent = "Sin asistencia";
-      assist.appendChild(a0);
-
-      players.forEach(p => {
-        const o = document.createElement("option");
-        o.value = p.value;
-        o.textContent = p.label;
-        assist.appendChild(o);
-      });
-    }
-
-    function updateType() {
-      const goal = type.value === "goal";
-      assist.classList.toggle("hidden",!goal);
-      assistLabel.classList.toggle("hidden",!goal);
-      ownGoalLabel.classList.toggle("hidden",!goal);
-
-      if(!goal) {
-        assist.value = "";
-        ownGoal.checked = false;
-      }
-    }
-
-    ownGoal.addEventListener("change",() => {
-      if(ownGoal.checked) assist.value = "";
-      assist.disabled = ownGoal.checked;
-    });
-
-    club.addEventListener("change",updatePlayers);
-    type.addEventListener("change",updateType);
-
-    row.append(
-      text("div","Nuevo evento","event-title"),
-      type,
-      club,
-      player,
-      minute,
-      stoppage,
-      assistLabel,
-      assist,
-      ownGoalLabel
-    );
-
-    row.appendChild(button("Eliminar evento",() => row.remove()));
-    rows.appendChild(row);
-  });
-
-  addRow.className = "secondary";
-  container.append(rows,addRow);
-
-  container.collectEvents = () => {
-    const result = [];
-
-    for(const row of rows.children) {
-      const fields = row.querySelectorAll("select,input");
-
-      const type = fields[0];
-      const club = fields[1];
-      const player = fields[2];
-      const minute = fields[3];
-      const stoppage = fields[4];
-      const assist = fields[5];
-      const ownGoal = fields[6];
-
-      if(
-        !type.value ||
-        !club.value ||
-        !player.value ||
-        minute.value === ""
-      ) {
-        throw new Error("Completa tipo, equipo, jugador y minuto de cada evento.");
-      }
-
-      if(type.value !== "goal" && ownGoal.checked) {
-        throw new Error("Solo los goles pueden ser autogoles.");
-      }
-
-      if(ownGoal.checked && assist.value) {
-        throw new Error("Un autogol no puede tener asistencia.");
-      }
-
-      result.push({
-        type:type.value,
-        clubId:Number(club.value),
-        playerId:Number(player.value),
-        minute:Number(minute.value),
-        stoppageTime:Number(stoppage.value || 0),
-        assistPlayerId:ownGoal.checked || !assist.value
-          ? null
-          : Number(assist.value),
-        ownGoal:ownGoal.checked
-      });
-    }
-
-    return result;
-  };
-
-  return container;
-}
-
-// ======================================
-// DATOS DEL ACTA NORMAL
-// ======================================
-
-function createReportMetadata(match) {
-  const container = document.createElement("div");
-  container.appendChild(text("h3","Datos del acta"));
-
-  const secondRef = document.createElement("input");
-  secondRef.placeholder = "ID Discord del segundo árbitro (opcional)";
-  addField(container,"Segundo árbitro",secondRef);
-
-  const streamers = document.createElement("input");
-  streamers.placeholder = "IDs Discord separados por comas";
-  addField(container,"Streamers",streamers);
-
-  const journalists = document.createElement("input");
-  journalists.placeholder = "IDs Discord separados por comas";
-  addField(container,"Periodistas",journalists);
-
-  const options = playerOptionsForMatch(match);
-
-  const mvp = makeSelect(options,"Sin MVP seleccionado");
-  const first = makeSelect(options,"Sin primer puesto");
-  const second = makeSelect(options,"Sin segundo puesto");
-  const third = makeSelect(options,"Sin tercer puesto");
-
-  addField(container,"MVP del partido",mvp);
-  addField(container,"Podio · 1.º puesto",first);
-  addField(container,"Podio · 2.º puesto",second);
-  addField(container,"Podio · 3.º puesto",third);
-
-  container.collectMetadata = () => ({
-    secondRefereeDiscordId:secondRef.value.trim() || null,
-    streamerDiscordIds:streamers.value.trim(),
-    journalistDiscordIds:journalists.value.trim(),
-    mvpPlayerId:mvp.value ? Number(mvp.value) : null,
-    podium1PlayerId:first.value ? Number(first.value) : null,
-    podium2PlayerId:second.value ? Number(second.value) : null,
-    podium3PlayerId:third.value ? Number(third.value) : null
-  });
-
-  return container;
-}
-
-// ======================================
-// FORMULARIO FFT CON COMUNICADO
-// ======================================
-
-function createFftForm(match) {
-  const container = document.createElement("div");
-
-  container.appendChild(text("h3","Informe FFT"));
-  container.appendChild(text(
-    "p",
-    "Selecciona el equipo o los equipos que han cometido FFT. Cada equipo sancionado perderá 1 punto cuando Dirección apruebe el informe."
-  ));
-
-  const choices = document.createElement("div");
-
-  const homeLabel = document.createElement("label");
-  homeLabel.className = "fft-choice";
-
-  const homeInput = document.createElement("input");
-  homeInput.type = "checkbox";
-
-  const homeText = document.createElement("span");
-  homeText.textContent = match.home_name+" (Local)";
-
-  homeLabel.append(homeInput,homeText);
-
-  const awayLabel = document.createElement("label");
-  awayLabel.className = "fft-choice";
-
-  const awayInput = document.createElement("input");
-  awayInput.type = "checkbox";
-
-  const awayText = document.createElement("span");
-  awayText.textContent = match.away_name+" (Visitante)";
-
-  awayLabel.append(awayInput,awayText);
-
-  choices.append(homeLabel,awayLabel);
-  container.appendChild(choices);
-
-  const info = document.createElement("div");
-  info.className = "fft-info";
-
-  const status = text(
-    "p",
-    "Selecciona el equipo infractor.",
-    "hint"
-  );
-
-  function updateStatus() {
-    if(homeInput.checked && awayInput.checked) {
-      status.textContent =
-        "Ambos equipos: marcador 0-0. Cada uno pierde 1 punto si se aprueba.";
-    } else if(homeInput.checked) {
-      status.textContent =
-        match.home_name+": marcador 0-3. El local pierde 1 punto si se aprueba.";
-    } else if(awayInput.checked) {
-      status.textContent =
-        match.away_name+": marcador 3-0. El visitante pierde 1 punto si se aprueba.";
-    } else {
-      status.textContent = "Selecciona el equipo infractor.";
-    }
-  }
-
-  homeInput.addEventListener("change",updateStatus);
-  awayInput.addEventListener("change",updateStatus);
-
-  info.appendChild(status);
-  container.appendChild(info);
-
-  const messageBox = document.createElement("div");
-  messageBox.className = "fft-message";
-
-  const messageLabel = document.createElement("label");
-  messageLabel.textContent = "Comunicado del árbitro";
-
-  const message = document.createElement("textarea");
-  message.maxLength = 500;
-  message.placeholder =
-    "Ejemplo: FFT de Boca Juniors al no presentarse al partido.";
-
-  const counter = text("p","0/500","hint");
-
-  message.addEventListener("input",() => {
-    counter.textContent = message.value.length+"/500";
-  });
-
-  messageBox.append(messageLabel,message,counter);
-  container.appendChild(messageBox);
-
-  container.collectFft = () => {
-    if(!homeInput.checked && !awayInput.checked) {
-      throw new Error("Selecciona al menos un equipo infractor.");
-    }
-
-    const fftMessage = message.value.trim();
-
-    if(!fftMessage) {
-      throw new Error("Escribe el comunicado del informe FFT.");
-    }
-
-    if(fftMessage.length > 500) {
-      throw new Error("El comunicado no puede superar los 500 caracteres.");
-    }
-
-    return {
-      fftHome:homeInput.checked,
-      fftAway:awayInput.checked,
-      fftMessage
-    };
-  };
-
-  return container;
-}
-
-// ======================================
-// PARTIDOS
-// ======================================
-
-function renderMatches() {
-  const container = $("matches");
-  container.replaceChildren();
-
-  if(!currentData) return;
-
-  const days = {};
-
-  currentData.fixtures.forEach(match => {
-    const day = match.matchday ?? "Sin jornada";
-    if(!days[day]) days[day] = [];
-    days[day].push(match);
-  });
-
-  Object.keys(days).sort((a,b) => Number(a)-Number(b))
-    .forEach(day => {
-      const section = document.createElement("section");
-      section.className = "jornada";
-      section.appendChild(text("h2","Jornada "+day));
-
-      days[day].forEach(match => {
-        const card = document.createElement("article");
-        card.className = "partido";
-
-        card.appendChild(text(
-          "div",
-          match.home_name+" vs "+match.away_name,
-          "teams"
-        ));
-
-        card.appendChild(text(
-          "div",
-          "Partido #"+match.id+
-          (match.match_date ? " · "+match.match_date : ""),
-          "meta"
-        ));
-
-        const report = latestReport(match.id);
-
-        if(report) {
-          card.appendChild(text(
-            "div",
-            "Último informe: "+report.home_score+" - "+
-            report.away_score+" · "+report.status+
-            (report.is_reverted === true ? " · REVERTIDO" : ""),
-            "state"
-          ));
-
-          if(report.fft_home || report.fft_away) {
-            card.appendChild(text(
-              "div",
-              "FFT: "+fftDescription(report,match),
-              "state"
-            ));
-          }
-        }
-
-        const owner = match.locked_by_discord_id;
-        const actions = document.createElement("div");
-        actions.className = "actions";
-
-        if(!owner && isReferee) {
-          actions.appendChild(button("Reservar partido",async () => {
-            await perform("lock",{fixtureId:match.id});
-          }));
-        }
-
-        if(owner === currentUser && isReferee) {
-          card.appendChild(text("div","Partido reservado por ti.","state"));
-
-          const modeButtons = document.createElement("div");
-          modeButtons.className = "mode-buttons";
-
-          const formContainer = document.createElement("div");
-
-          modeButtons.appendChild(button(
-            "Partido normal",
-            () => {
-              formContainer.replaceChildren();
-
-              const eventForm = createEventForm(match);
-              const metadataForm = createReportMetadata(match);
-
-              const submit = button("Enviar informe normal",async () => {
-                try {
-                  const events = eventForm.collectEvents();
-                  const metadata = metadataForm.collectMetadata();
-
-                  const selected = [
-                    metadata.mvpPlayerId,
-                    metadata.podium1PlayerId,
-                    metadata.podium2PlayerId,
-                    metadata.podium3PlayerId
-                  ].filter(Boolean);
-
-                  if(new Set(selected).size !== selected.length) {
-                    throw new Error("No puedes repetir un jugador en el MVP y el podio.");
-                  }
-
-                  const result = await callPanel("submit",{
-                    fixtureId:match.id,
-                    mode:"normal",
-                    events,
-                    ...metadata,
-                    fftHome:false,
-                    fftAway:false,
-                    fftMessage:null
-                  });
-
-                  alert(
-                    "Informe enviado para revisión.\n"+
-                    "Marcador calculado: "+
-                    result.homeScore+" - "+result.awayScore
-                  );
-
-                  await refresh();
-                } catch(error) {
-                  alert(error.message);
-                }
-              },"success");
-
-              formContainer.append(
-                eventForm,
-                metadataForm,
-                submit
-              );
-            }
-          ));
-
-          modeButtons.appendChild(button(
-            "FFT",
-            () => {
-              formContainer.replaceChildren();
-
-              const fftForm = createFftForm(match);
-
-              const submit = button("Enviar informe FFT",async () => {
-                try {
-                  const fft = fftForm.collectFft();
-
-                  const expectedHomeScore =
-                    fft.fftHome && !fft.fftAway ? 0 :
-                    !fft.fftHome && fft.fftAway ? 3 : 0;
-
-                  const expectedAwayScore =
-                    fft.fftHome && !fft.fftAway ? 3 : 0;
-
-                  if(!confirm(
-                    "¿Enviar el informe FFT?\n\n"+
-                    "Local: "+(fft.fftHome ? "Infractor (-1 punto)" : "Sin sanción")+
-                    "\nVisitante: "+(fft.fftAway ? "Infractor (-1 punto)" : "Sin sanción")+
-                    "\nMarcador: "+expectedHomeScore+" - "+expectedAwayScore+
-                    "\n\nComunicado:\n"+fft.fftMessage+
-                    "\n\nEl informe quedará pendiente de aprobación."
-                  )) return;
-
-                  const result = await callPanel("submit",{
-                    fixtureId:match.id,
-                    mode:"fft",
-                    events:[],
-                    fftHome:fft.fftHome,
-                    fftAway:fft.fftAway,
-                    fftMessage:fft.fftMessage
-                  });
-
-                  alert(
-                    "Informe FFT enviado para revisión.\n"+
-                    "Marcador: "+result.homeScore+" - "+result.awayScore+
-                    "\nFFT local: "+(result.fftHome ? "Sí" : "No")+
-                    "\nFFT visitante: "+(result.fftAway ? "Sí" : "No")
-                  );
-
-                  await refresh();
-                } catch(error) {
-                  alert(error.message);
-                }
-              },"danger");
-
-              formContainer.append(fftForm,submit);
-            },
-            "danger"
-          ));
-
-          const formBox = document.createElement("div");
-          formBox.className = "match-form";
-          formBox.append(
-            text("h3","¿Qué informe vas a realizar?"),
-            text("p","Elige el tipo de acta para este partido.")
-          );
-          formBox.append(modeButtons,formContainer);
-
-          card.appendChild(formBox);
-        }
-
-        if(owner && owner !== currentUser) {
-          card.appendChild(text(
-            "div",
-            "Reservado por árbitro: "+owner,
-            "state"
-          ));
-        }
-
-        if(canApprove && owner) {
-          actions.appendChild(button("Desbloquear",async () => {
-            if(confirm("¿Desbloquear este partido?")) {
-              await perform("unlock",{fixtureId:match.id});
-            }
-          },"danger"));
-
-          const target = document.createElement("input");
-          target.placeholder = "ID Discord del árbitro";
-          target.style.maxWidth = "260px";
-          actions.appendChild(target);
-
-          actions.appendChild(button("Reasignar",async () => {
-            await perform("reassign",{
-              fixtureId:match.id,
-              targetDiscordId:target.value.trim()
-            });
-          },"secondary"));
-        }
-
-        card.appendChild(actions);
-        section.appendChild(card);
-      });
-
-      container.appendChild(section);
-    });
-}
-
-// ======================================
-// DESCRIPCION FFT
-// ======================================
-
-function fftDescription(report,fixture=null) {
-  const match = fixture || fixtureForReport(report);
-
-  const homeName = match?.home_name || "Local";
-  const awayName = match?.away_name || "Visitante";
-
-  if(report.fft_home && report.fft_away) {
-    return `${homeName} y ${awayName} (-1 punto para cada uno)`;
-  }
-
-  if(report.fft_home) {
-    return `${homeName} (local, -1 punto)`;
-  }
-
-  if(report.fft_away) {
-    return `${awayName} (visitante, -1 punto)`;
-  }
-
-  return "Ninguno";
-}
-
-// ======================================
-// CREAR ACTA PARA DISCORD
-// ======================================
-
-function discordUser(player) {
-  if(!player) return "Jugador desconocido";
-  return player.discord_id
-    ? `<@${player.discord_id}>`
-    : player.name;
-}
-
-function formatMinute(event) {
-  const minute = Number(event.minute);
-  const extra = Number(event.stoppage_time || 0);
-  return extra > 0 ? `${minute}+${extra}'` : `${minute}'`;
-}
-
-function makeActa(report) {
-  const fixture = fixtureForReport(report);
-
-  if(!fixture) {
-    throw new Error("No se encuentra el partido de este informe.");
-  }
-
-  const home = fixture.home_name;
-  const away = fixture.away_name;
-  const homeEmoji = clubEmoji(home);
-  const awayEmoji = clubEmoji(away);
-
-  const date = fixture.match_date
-    ? fixture.match_date.split("-").reverse().join("/")
-    : "Fecha no disponible";
-
-  const lines = [];
-
-  lines.push(`${EMOJI.league} | GTFL - Fecha ${fixture.matchday ?? "?"}`);
-  lines.push(`📅 FECHA: ${date}`);
-  lines.push("");
-
-  lines.push(`**${home} ${report.home_score} - ${report.away_score} ${away}**`);
-  lines.push("");
-
-  if(report.fft_home || report.fft_away) {
-    lines.push("**INFORME FFT**");
-    lines.push("Equipo infractor: "+fftDescription(report,fixture));
-    lines.push("");
-
-    if(report.fft_message) {
-      lines.push("**COMUNICADO DEL ÁRBITRO**");
-      lines.push(report.fft_message);
-      lines.push("");
-    }
-
-    lines.push(
-      `Marcador registrado: ${report.home_score} - ${report.away_score}`
-    );
-
-    if(report.status === "approved" && report.is_reverted !== true) {
-      lines.push("Informe FFT aprobado por Dirección.");
-      lines.push("La sanción correspondiente queda aplicada en la clasificación pública cuando esta procesa los FFT aprobados.");
-    } else if(report.is_reverted === true) {
-      lines.push("Este informe FFT ha sido revertido por Dirección. No debe contar en la clasificación.");
-    } else {
-      lines.push("Sanción pendiente de aprobación por Dirección.");
-    }
-
-    return lines.join("\n");
-  }
-
-  const refereeMentions = [
-    report.referee_discord_id,
-    report.second_referee_discord_id
-  ].filter(Boolean).map(id => `<@${id}>`);
-
-  lines.push(
-    `${EMOJI.referee} **REF:** ${refereeMentions.length ? refereeMentions.join(", ") : "N/A"}`
-  );
-
-  const streamerMentions = (report.streamer_discord_ids || [])
-    .map(id => `<@${id}>`);
-
-  const journalistMentions = (report.journalist_discord_ids || [])
-    .map(id => `<@${id}>`);
-
-  lines.push(
-    `📹 **STREAMERS:** ${streamerMentions.length ? streamerMentions.join(", ") : "N/A"}`
-  );
-
-  lines.push(
-    `${EMOJI.journalist} **PERIODISTAS:** ${journalistMentions.length ? journalistMentions.join(", ") : "N/A"}`
-  );
-
-  lines.push("");
-  lines.push(
-    `**${homeEmoji ? homeEmoji+" " : ""}${home} ${report.home_score} - ${report.away_score} ${away}${awayEmoji ? " "+awayEmoji : ""}**`
-  );
-
-  const events = currentData.events
-    .filter(e => Number(e.report_id) === Number(report.id))
-    .sort((a,b) =>
-      Number(a.minute)-Number(b.minute) ||
-      Number(a.stoppage_time || 0)-Number(b.stoppage_time || 0)
-    );
-
-  lines.push("");
-  lines.push("**EVENTOS DEL PARTIDO**");
-
-  if(!events.length) {
-    lines.push("Sin eventos registrados.");
-  }
-
-  events.forEach(event => {
-    const player = playerById(event.player_id);
-    const assist = playerById(event.assist_player_id);
-    const playerText = discordUser(player);
-    const minute = formatMinute(event);
-
-    if(event.event_type === "goal") {
-      if(event.own_goal) {
-        lines.push(
-          `**\`${minute}\`** ${EMOJI.ownGoal} ${playerText} (P.P.)`
-        );
-      } else {
-        lines.push(
-          `**\`${minute}\`** ⚽ ${playerText}`+
-          (assist ? ` 🍷 Asistencia: ${discordUser(assist)}` : "")
-        );
-      }
-    } else if(event.event_type === "yellow_card") {
-      lines.push(
-        `**\`${minute}\`** ${EMOJI.yellow} ${playerText}`
-      );
-    } else if(event.event_type === "red_card") {
-      lines.push(
-        `**\`${minute}\`** ${EMOJI.red} ${playerText}`
-      );
-    }
-  });
-
-  lines.push("");
-  lines.push("**MAN OF THE MATCH**");
-
-  const mvp = playerById(report.mvp_player_id);
-
-  if(mvp) {
-    lines.push(
-      `${clubEmoji(clubName(mvp.club_id))} | ${discordUser(mvp)}`
-    );
-  } else {
-    lines.push("N/A");
-  }
-
-  lines.push("");
-  lines.push("**MENCIONES:**");
-
-  const podium = [
-    {emoji:"🥇",id:report.podium_1_player_id},
-    {emoji:"🥈",id:report.podium_2_player_id},
-    {emoji:"🥉",id:report.podium_3_player_id}
-  ];
-
-  podium.forEach(item => {
-    const player = playerById(item.id);
-
-    lines.push(
-      player
-        ? `${item.emoji} | ${clubEmoji(clubName(player.club_id))} ${discordUser(player)}`
-        : `${item.emoji} | N/A`
-    );
-  });
-
-  return lines.join("\n");
-}
-
-// ======================================
-// INFORMES Y APROBACIONES
-// ======================================
-
-function formatRevertedDate(value) {
-  if(!value) return "Fecha no disponible";
-
-  const date = new Date(value);
-
-  if(Number.isNaN(date.getTime())) return "Fecha no disponible";
-
-  return date.toLocaleString("es-ES",{
-    dateStyle:"short",
-    timeStyle:"short"
-  });
-}
-
-function renderReports() {
-  const pendingContainer = $("pendingReports");
-  const approvedContainer = $("approvedReports");
-  const revertedContainer = $("revertedReports");
-
-  pendingContainer.replaceChildren();
-  approvedContainer.replaceChildren();
-  revertedContainer.replaceChildren();
-
-  if(!canApprove) {
-    pendingContainer.appendChild(text("p","No tienes permisos de dirección."));
-    approvedContainer.appendChild(text("p","No tienes permisos de dirección."));
-    revertedContainer.appendChild(text("p","No tienes permisos de dirección."));
-    return;
-  }
-
-  const reports = currentData.reports || [];
-
-  const pending = reports.filter(r => r.status === "pending");
-  const approved = reports.filter(
-    r => r.status === "approved" && r.is_reverted !== true
-  );
-  const reverted = reports.filter(
-    r => r.status === "approved" && r.is_reverted === true
-  );
-
-  if(!pending.length) {
-    pendingContainer.appendChild(text("p","No hay informes pendientes."));
-  }
-
-  pending.forEach(report => {
-    const card = document.createElement("div");
-    card.className = "report";
-
-    const fixture = fixtureForReport(report);
-    const title = fixture
-      ? fixture.home_name+" vs "+fixture.away_name
-      : "Partido #"+report.fixture_id;
-
-    card.appendChild(text(
-      "strong",
-      title+" · "+report.home_score+" - "+report.away_score
-    ));
-
-    card.appendChild(text(
-      "p",
-      "Árbitro: "+report.referee_discord_id
-    ));
-
-    card.appendChild(text(
-      "p",
-      report.fft_home || report.fft_away
-        ? "Tipo de informe: FFT"
-        : "Tipo de informe: Partido normal",
-      "state"
-    ));
-
-    if(report.fft_home || report.fft_away) {
-      card.appendChild(text(
-        "p",
-        "Equipo infractor: "+fftDescription(report,fixture),
-        "state"
-      ));
-
-      card.appendChild(text(
-        "p",
-        "Marcador FFT: "+report.home_score+" - "+report.away_score,
-        "state"
-      ));
-
-      if(report.fft_message) {
-        const message = document.createElement("div");
-        message.className = "fft-message";
-        message.appendChild(text("strong","COMUNICADO DEL ÁRBITRO"));
-        message.appendChild(text("p",report.fft_message));
-        card.appendChild(message);
-      }
-    }
-
-    const events = currentData.events.filter(
-      e => Number(e.report_id) === Number(report.id)
-    );
-
-    const details = document.createElement("div");
-    details.className = "report-events";
-
-    if(!report.fft_home && !report.fft_away) {
-      events.forEach(e => {
-        const player = playerById(e.player_id);
-        const assist = playerById(e.assist_player_id);
-
-        const labels = {
-          goal:e.own_goal ? "Autogol" : "Gol",
-          yellow_card:"Amarilla",
-          red_card:"Roja"
-        };
-
-        details.appendChild(text(
-          "p",
-          (labels[e.event_type] || e.event_type)+
-          " · "+(player?.name || e.player_name || "Jugador")+
-          " · "+formatMinute(e)+
-          (assist ? " · Asistencia: "+assist.name : "")
-        ));
-      });
-
-      if(events.length) card.appendChild(details);
-    }
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
-
-    actions.appendChild(button("Aprobar",async () => {
-      if(confirm(
-        report.fft_home || report.fft_away
-          ? "¿Aprobar este informe FFT? La clasificación pública deberá contar la sanción a partir de este informe aprobado."
-          : "¿Aprobar este resultado?"
-      )) {
-        await perform("review",{
-          reportId:report.id,
-          decision:"approved"
-        });
-      }
-    },"success"));
-
-    actions.appendChild(button("Rechazar",async () => {
-      if(confirm("¿Rechazar este informe?")) {
-        await perform("review",{
-          reportId:report.id,
-          decision:"rejected"
-        });
-      }
+    modes.append(button("FFT",()=>{
+     form.replaceChildren();const fft=createFftForm(match);
+     form.append(fft,button("Enviar informe FFT",async()=>{
+      try{const f=fft.collectFft();const hs=f.fftHome&&!f.fftAway?0:!f.fftHome&&f.fftAway?3:0,as=f.fftHome&&!f.fftAway?3:0;if(!confirm("Enviar FFT "+hs+"-"+as+" con el comunicado indicado?"))return;const r=await callPanel("submit",{fixtureId:match.id,mode:"fft",events:[],...f});alert("FFT enviado: "+r.homeScore+" - "+r.awayScore);await refresh()}catch(e){alert(e.message)}
+     },"danger"));
     },"danger"));
-
-    card.appendChild(actions);
-    pendingContainer.appendChild(card);
+    const box=make("div","match-form");box.append(text("h3","","¿Qué informe vas a realizar?"),modes,form);card.append(box);
+   }
+   if(owner&&owner!==currentUser)card.append(text("div","state","Reservado por árbitro: "+owner));
+   if(canApprove&&owner){actions.append(button("Desbloquear",()=>confirm("¿Desbloquear?")&&perform("unlock",{fixtureId:match.id}),"danger"));const target=document.createElement("input");target.placeholder="ID Discord del árbitro";target.style.maxWidth="260px";actions.append(target,button("Reasignar",()=>perform("reassign",{fixtureId:match.id,targetDiscordId:target.value.trim()}),"secondary"))}
+   card.append(actions);section.append(card);
   });
-
-  if(!approved.length) {
-    approvedContainer.appendChild(text("p","No hay informes aprobados activos."));
-  }
-
-  approved.forEach(report => {
-    const fixture = fixtureForReport(report);
-    const card = document.createElement("div");
-    card.className = "report";
-
-    card.appendChild(text(
-      "strong",
-      (fixture ? fixture.home_name+" vs "+fixture.away_name : "Partido #"+report.fixture_id)+
-      " · "+report.home_score+" - "+report.away_score
-    ));
-
-    card.appendChild(text(
-      "p",
-      "Informe aprobado · Partido #"+report.fixture_id
-    ));
-
-    card.appendChild(text(
-      "p",
-      report.fft_home || report.fft_away
-        ? "Informe FFT aprobado · "+fftDescription(report,fixture)
-        : "Partido normal aprobado",
-      "state"
-    ));
-
-    if((report.fft_home || report.fft_away) && report.fft_message) {
-      const message = document.createElement("div");
-      message.className = "fft-message";
-      message.appendChild(text("strong","COMUNICADO DEL ÁRBITRO"));
-      message.appendChild(text("p",report.fft_message));
-      card.appendChild(message);
-    }
-
-    card.appendChild(button("Copiar acta para Discord",async () => {
-      try {
-        const acta = makeActa(report);
-        await navigator.clipboard.writeText(acta);
-        alert("Acta copiada. Ya puedes pegarla en Discord.");
-      } catch(error) {
-        alert("No se pudo copiar el acta: "+error.message);
-      }
-    },"success"));
-
-    // REVERSIÓN: SOLO DIRECCIÓN
-    if(canApprove) {
-      card.appendChild(button("Revertir resultado",async () => {
-        const reason = prompt(
-          "Escribe el motivo obligatorio de la reversión:"
-        );
-
-        if(reason === null) return;
-
-        if(!reason.trim()) {
-          alert("Debes indicar un motivo para revertir el resultado.");
-          return;
-        }
-
-        if(reason.trim().length > 500) {
-          alert("El motivo no puede superar los 500 caracteres.");
-          return;
-        }
-
-        const confirmed = confirm(
-          "¿CONFIRMAS LA REVERSIÓN?\n\n"+
-          "Partido: "+(fixture
-            ? fixture.home_name+" vs "+fixture.away_name
-            : "Partido #"+report.fixture_id)+
-          "\nResultado: "+report.home_score+" - "+report.away_score+
-          "\n\nEl resultado dejará de contar como aprobado y el partido se desbloqueará.\n"+
-          "Si es FFT, su sanción también deberá dejar de contar.\n\n"+
-          "Motivo: "+reason.trim()
-        );
-
-        if(!confirmed) return;
-
-        await perform("revert",{
-          reportId:report.id,
-          reason:reason.trim()
-        });
-      },"danger"));
-    }
-
-    approvedContainer.appendChild(card);
-  });
-
-  // HISTORIAL DE RESULTADOS REVERTIDOS
-  if(!reverted.length) {
-    revertedContainer.appendChild(
-      text("p","Todavía no hay informes revertidos.")
-    );
-  }
-
-  reverted
-    .sort((a,b) =>
-      new Date(b.reverted_at || 0).getTime() -
-      new Date(a.reverted_at || 0).getTime()
-    )
-    .forEach(report => {
-      const fixture = fixtureForReport(report);
-      const card = document.createElement("div");
-      card.className = "report reverted-report";
-
-      card.appendChild(text(
-        "strong",
-        (fixture
-          ? fixture.home_name+" vs "+fixture.away_name
-          : "Partido #"+report.fixture_id)+
-        " · "+report.home_score+" - "+report.away_score
-      ));
-
-      card.appendChild(text(
-        "p",
-        "Resultado revertido · Partido #"+report.fixture_id,
-        "reverted-label"
-      ));
-
-      card.appendChild(text(
-        "p",
-        report.fft_home || report.fft_away
-          ? "Tipo: FFT · "+fftDescription(report,fixture)
-          : "Tipo: Partido normal",
-        "state"
-      ));
-
-      card.appendChild(text(
-        "p",
-        "Motivo: "+(report.revert_reason || "No especificado")
-      ));
-
-      card.appendChild(text(
-        "p",
-        "Revertido por Discord ID: "+
-        (report.reverted_by_discord_id || "No disponible")
-      ));
-
-      card.appendChild(text(
-        "p",
-        "Fecha: "+formatRevertedDate(report.reverted_at)
-      ));
-
-      revertedContainer.appendChild(card);
-    });
+  container.append(section);
+ });
 }
 
-// ======================================
-// GESTION DE PLANTILLAS
-// ======================================
+function fftDescription(r,f=fixtureForReport(r)){
+ const h=f?.home_name||"Local",a=f?.away_name||"Visitante";
+ return r.fft_home&&r.fft_away?`${h} y ${a} (-1 punto cada uno)`:r.fft_home?`${h} (-1 punto)`:r.fft_away?`${a} (-1 punto)`:"Ninguno";
+}
+function discordUser(p){return p?(p.discord_id?`<@${p.discord_id}>`:p.name):"Jugador desconocido"}
+function formatMinute(e){const m=Number(e.minute),x=Number(e.stoppage_time||0);return x>0?`${m}+${x}'`:`${m}'`}
+function makeActa(r){
+ const f=fixtureForReport(r);if(!f)throw Error("No se encuentra el partido.");
+ const lines=[`${EMOJI.league} | GTFL - Jornada ${f.matchday??"?"}`,`📅 FECHA: ${f.match_date?f.match_date.split("-").reverse().join("/"):"No disponible"}`,"",`**${f.home_name} ${r.home_score} - ${r.away_score} ${f.away_name}**`,""];
+ if(r.fft_home||r.fft_away){lines.push("**INFORME FFT**","Equipo infractor: "+fftDescription(r,f),"","**COMUNICADO DEL ÁRBITRO**",r.fft_message||"Sin comunicado","");lines.push(r.is_reverted?"Informe FFT revertido.":r.status==="approved"?"Informe FFT aprobado.":"Pendiente de aprobación.");return lines.join("\n")}
+ const refs=[r.referee_discord_id,r.second_referee_discord_id].filter(Boolean).map(x=>`<@${x}>`);
+ lines.push(`${EMOJI.referee} **REF:** ${refs.join(", ")||"N/A"}`);
+ lines.push(`📹 **STREAMERS:** ${(r.streamer_discord_ids||[]).map(x=>`<@${x}>`).join(", ")||"N/A"}`);
+ lines.push(`${EMOJI.journalist} **PERIODISTAS:** ${(r.journalist_discord_ids||[]).map(x=>`<@${x}>`).join(", ")||"N/A"}`,"");
+ lines.push(`**${clubEmoji(f.home_name)} ${f.home_name} ${r.home_score} - ${r.away_score} ${f.away_name} ${clubEmoji(f.away_name)}**`,"","**EVENTOS DEL PARTIDO**");
+ const events=currentData.events.filter(e=>Number(e.report_id)===Number(r.id)).sort((a,b)=>Number(a.minute)-Number(b.minute)||Number(a.stoppage_time||0)-Number(b.stoppage_time||0));
+ if(!events.length)lines.push("Sin eventos registrados.");
+ events.forEach(e=>{const p=playerById(e.player_id),a=playerById(e.assist_player_id),name=discordUser(p),min=formatMinute(e);if(e.event_type==="goal")lines.push(`**\`${min}\`** ${e.own_goal?EMOJI.ownGoal+" "+name+" (P.P.)":"⚽ "+name+(a?" · Asistencia: "+discordUser(a):"")}`);if(e.event_type==="yellow_card")lines.push(`**\`${min}\`** ${EMOJI.yellow} ${name}`);if(e.event_type==="red_card")lines.push(`**\`${min}\`** ${EMOJI.red} ${name}`)});
+ lines.push("","**MAN OF THE MATCH**");const mvp=playerById(r.mvp_player_id);lines.push(mvp?`${clubEmoji(clubName(mvp.club_id))} | ${discordUser(mvp)}`:"N/A","**MENCIONES:**");
+ [{e:"🥇",id:r.podium_1_player_id},{e:"🥈",id:r.podium_2_player_id},{e:"🥉",id:r.podium_3_player_id}].forEach(x=>{const p=playerById(x.id);lines.push(p?`${x.e} | ${clubEmoji(clubName(p.club_id))} ${discordUser(p)}`:`${x.e} | N/A`)});
+ return lines.join("\n");
+}
+function formatDate(v){if(!v)return"Fecha no disponible";const d=new Date(v);return Number.isNaN(d.getTime())?"Fecha no disponible":d.toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short"})}
 
-function renderPlayers() {
-  const clubSelect = $("newPlayerClub");
-  clubSelect.replaceChildren();
-
-  currentData.clubs.forEach(c => {
-    const option = document.createElement("option");
-    option.value = c.id;
-    option.textContent = c.name;
-    clubSelect.appendChild(option);
-  });
-
-  const list = $("playersList");
-  list.replaceChildren();
-
-  currentData.clubs.forEach(club => {
-    list.appendChild(text("h3",club.name));
-
-    const players = currentData.players.filter(
-      p => Number(p.club_id) === Number(club.id)
-    );
-
-    if(!players.length) {
-      list.appendChild(text("p","No hay jugadores registrados."));
-    }
-
-    players.forEach(player => {
-      const card = document.createElement("div");
-      card.className = "player-card";
-
-      card.appendChild(text(
-        "strong",
-        player.name+" · "+(player.active ? "Activo" : "Inactivo")
-      ));
-
-      const name = document.createElement("input");
-      name.value = player.name;
-      name.maxLength = 60;
-
-      const discord = document.createElement("input");
-      discord.placeholder = "Discord ID del jugador";
-      discord.value = player.discord_id || "";
-
-      const clubChoice = makeSelect(
-        currentData.clubs.map(c => ({
-          value:c.id,
-          label:c.name
-        })),
-        "Club"
-      );
-      clubChoice.value = player.club_id;
-
-      const actions = document.createElement("div");
-      actions.className = "actions";
-
-      if(player.active) {
-        actions.appendChild(button("Guardar cambios",async () => {
-          await perform("update_player",{
-            playerId:player.id,
-            name:name.value.trim(),
-            clubId:Number(clubChoice.value),
-            discordId:discord.value.trim()
-          });
-        }));
-
-        actions.appendChild(button("Desactivar",async () => {
-          if(confirm("¿Desactivar a "+player.name+"?")) {
-            await perform("delete_player",{playerId:player.id});
-          }
-        },"danger"));
-      }
-
-      card.append(name,discord,clubChoice,actions);
-      list.appendChild(card);
-    });
-  });
+function renderReports(){
+ const pendingC=$("pendingReports"),approvedC=$("approvedReports"),revertedC=$("revertedReports");[pendingC,approvedC,revertedC].forEach(x=>x.replaceChildren());
+ if(!canApprove){[pendingC,approvedC,revertedC].forEach(x=>x.append(text("p","","No tienes permisos de Dirección.")));return}
+ const reports=currentData.reports||[],pending=reports.filter(r=>r.status==="pending"),approved=reports.filter(r=>r.status==="approved"&&r.is_reverted!==true),reverted=reports.filter(r=>r.status==="approved"&&r.is_reverted===true);
+ if(!pending.length)pendingC.append(text("p","","No hay informes pendientes."));
+ pending.forEach(r=>{
+  const f=fixtureForReport(r),card=make("div","report");card.append(text("strong","",(f?f.home_name+" vs "+f.away_name:"Partido #"+r.fixture_id)+` · ${r.home_score} - ${r.away_score}`),text("p","","Árbitro: "+r.referee_discord_id),text("p","state",r.fft_home||r.fft_away?"Informe FFT":"Partido normal"));
+  if(r.fft_home||r.fft_away){card.append(text("p","state","Infractor: "+fftDescription(r,f)),text("p","","Comunicado: "+(r.fft_message||"Sin comunicado")))}
+  else currentData.events.filter(e=>Number(e.report_id)===Number(r.id)).forEach(e=>{const p=playerById(e.player_id),a=playerById(e.assist_player_id);card.append(text("p","report-events",`${e.event_type} · ${p?.name||"Jugador"} · ${formatMinute(e)}${a?" · Asistencia: "+a.name:""}`))});
+  card.append(button("Aprobar",()=>confirm("¿Aprobar informe?")&&perform("review",{reportId:r.id,decision:"approved"}),"success"),button("Rechazar",()=>confirm("¿Rechazar informe?")&&perform("review",{reportId:r.id,decision:"rejected"}),"danger"));pendingC.append(card);
+ });
+ if(!approved.length)approvedC.append(text("p","","No hay informes aprobados activos."));
+ approved.forEach(r=>{
+  const f=fixtureForReport(r),card=make("div","report");card.append(text("strong","",(f?f.home_name+" vs "+f.away_name:"Partido #"+r.fixture_id)+` · ${r.home_score} - ${r.away_score}`),text("p","state",r.fft_home||r.fft_away?"FFT aprobado · "+fftDescription(r,f):"Partido normal aprobado"));
+  card.append(button("Copiar acta para Discord",async()=>{try{await navigator.clipboard.writeText(makeActa(r));alert("Acta copiada.")}catch(e){alert("No se pudo copiar: "+e.message)}},"success"));
+  card.append(button("Revertir resultado",async()=>{const reason=prompt("Motivo obligatorio de la reversión:");if(reason===null)return;if(!reason.trim()||reason.trim().length>500){alert("Introduce un motivo de hasta 500 caracteres.");return}if(confirm("¿Confirmas la reversión?"))await perform("revert",{reportId:r.id,reason:reason.trim()})},"danger"));approvedC.append(card);
+ });
+ if(!reverted.length)revertedC.append(text("p","","Todavía no hay informes revertidos."));
+ reverted.sort((a,b)=>new Date(b.reverted_at||0)-new Date(a.reverted_at||0)).forEach(r=>{const f=fixtureForReport(r),card=make("div","report reverted-report");card.append(text("strong","",(f?f.home_name+" vs "+f.away_name:"Partido #"+r.fixture_id)+` · ${r.home_score} - ${r.away_score}`),text("p","reverted-label","Resultado revertido"),text("p","","Motivo: "+(r.revert_reason||"No especificado")),text("p","","Revertido por: "+(r.reverted_by_discord_id||"No disponible")),text("p","","Fecha: "+formatDate(r.reverted_at)));revertedC.append(card)});
 }
 
-$("addPlayer").onclick = async () => {
-  const name = $("newPlayerName").value.trim();
-  const clubId = Number($("newPlayerClub").value);
-  const discordId = $("newPlayerDiscord").value.trim();
-
-  if(!name || !clubId) {
-    alert("Introduce nombre y club.");
-    return;
-  }
-
-  await perform("add_player",{name,clubId,discordId});
-
-  $("newPlayerName").value = "";
-  $("newPlayerDiscord").value = "";
+function renderPlayers(){
+ const clubSelect=$("newPlayerClub");clubSelect.replaceChildren();currentData.clubs.forEach(c=>clubSelect.add(new Option(c.name,c.id)));
+ const list=$("playersList");list.replaceChildren();
+ currentData.clubs.forEach(club=>{
+  list.append(text("h3","",club.name));
+  const players=currentData.players.filter(p=>Number(p.club_id)===Number(club.id));
+  if(!players.length)list.append(text("p","","No hay jugadores registrados."));
+  players.forEach(p=>{
+   const card=make("div","player-card");
+   card.append(text("strong","",p.name+" · "+(p.active?"Activo":"Inactivo")));
+   const name=document.createElement("input");name.value=p.name||"";name.maxLength=60;
+   const clubChoice=makeSelect(currentData.clubs.map(c=>({value:c.id,label:c.name})),"Club");clubChoice.value=p.club_id;
+   const role=makeSelect([{value:"Manager",label:"Manager"},{value:"AM",label:"Assistant Manager"},{value:"Jugador",label:"Jugador"}],"Rol");role.value=p.player_role||"Jugador";
+   const discord=document.createElement("input");discord.placeholder="Discord ID";discord.value=p.discord_id||"";
+   const discordName=document.createElement("input");discordName.placeholder="Nombre visible Discord";discordName.value=p.discord_name||"";
+   const discordUsername=document.createElement("input");discordUsername.placeholder="Usuario Discord";discordUsername.value=p.discord_username||"";
+   const robloxUsername=document.createElement("input");robloxUsername.placeholder="Usuario Roblox";robloxUsername.value=p.roblox_username||p.roblox_name||"";
+   const robloxDisplay=document.createElement("input");robloxDisplay.placeholder="Nombre visible Roblox";robloxDisplay.value=p.roblox_display_name||"";
+   const robloxId=document.createElement("input");robloxId.placeholder="Roblox User ID";robloxId.value=p.roblox_id||"";
+   card.append(name,clubChoice,role,discord,discordName,discordUsername,robloxUsername,robloxDisplay,robloxId);
+   const actions=make("div","actions");
+   actions.append(button("Guardar cambios",()=>perform("update_player",{playerId:p.id,name:name.value.trim(),clubId:Number(clubChoice.value),playerRole:role.value,discordId:discord.value.trim(),discordName:discordName.value.trim(),discordUsername:discordUsername.value.trim(),robloxUsername:robloxUsername.value.trim(),robloxDisplayName:robloxDisplay.value.trim(),robloxId:robloxId.value.trim(),active:true}),"success"));
+   if(p.active)actions.append(button("Desactivar",()=>confirm("¿Desactivar a "+p.name+"?")&&perform("delete_player",{playerId:p.id}),"danger"));
+   else actions.append(button("Reactivar",()=>perform("update_player",{playerId:p.id,name:name.value.trim(),clubId:Number(clubChoice.value),playerRole:role.value,discordId:discord.value.trim(),discordName:discordName.value.trim(),discordUsername:discordUsername.value.trim(),robloxUsername:robloxUsername.value.trim(),robloxDisplayName:robloxDisplay.value.trim(),robloxId:robloxId.value.trim(),active:true}),"success"));
+   card.append(actions);list.append(card);
+  });
+ });
+}
+$("addPlayer").onclick=async()=>{
+ const name=$("newPlayerName").value.trim(),clubId=Number($("newPlayerClub").value);
+ if(!name||!clubId){alert("Introduce nombre y club.");return}
+ const robloxId=$("newPlayerRobloxId").value.trim();
+ if(robloxId&&!/^\d+$/.test(robloxId)){alert("El Roblox ID debe contener solo números.");return}
+ await perform("add_player",{name,clubId,playerRole:$("newPlayerRole").value,discordId:$("newPlayerDiscord").value.trim(),discordName:$("newPlayerDiscordName").value.trim(),discordUsername:$("newPlayerDiscordUsername").value.trim(),robloxUsername:$("newPlayerRobloxUsername").value.trim(),robloxDisplayName:$("newPlayerRobloxDisplay").value.trim(),robloxId});
+ ["newPlayerName","newPlayerDiscord","newPlayerDiscordName","newPlayerDiscordUsername","newPlayerRobloxUsername","newPlayerRobloxDisplay","newPlayerRobloxId"].forEach(id=>$(id).value="");
 };
-
-// ======================================
-// OPERACIONES
-// ======================================
-
-async function perform(action,extra) {
-  try {
-    $("status").textContent = "Procesando...";
-    const result = await callPanel(action,extra);
-    $("status").textContent = result.message || "Operación realizada.";
-    await refresh();
-  } catch(error) {
-    $("status").textContent = error.message;
-    alert(error.message);
-  }
+async function perform(action,extra){try{$("status").textContent="Procesando...";const r=await callPanel(action,extra);$("status").textContent=r.message||"Operación realizada.";await refresh()}catch(e){$("status").textContent=e.message;alert(e.message)}}
+$("login").onclick=async()=>{ $("status").textContent="Conectando con Discord...";const {error}=await supabase.auth.signInWithOAuth({provider:"discord",options:{redirectTo:window.location.href}});if(error)$("status").textContent=error.message};
+$("logout").onclick=async()=>{await supabase.auth.signOut();window.location.reload()};
+async function checkAccess(){
+ const {data,error}=await supabase.auth.getSession();
+ if(error||!data.session){$("login").classList.remove("hidden");$("status").textContent="Inicia sesión con Discord.";return}
+ $("login").classList.add("hidden");$("status").textContent="Comprobando permisos...";
+ try{const r=await callPanel("list");currentUser=r.discordId;isReferee=r.isReferee;canApprove=r.canApprove;$("identity").textContent="Discord ID: "+currentUser;$("role").textContent=canApprove?"Dirección autorizada":"Árbitro autorizado";$("privatePanel").classList.remove("hidden");if(!canApprove){$("reportsTab").classList.add("hidden");$("playersTab").classList.add("hidden")}await refresh()}catch(e){$("status").textContent=e.message}
 }
-
-// ======================================
-// DISCORD LOGIN
-// ======================================
-
-$("login").onclick = async () => {
-  $("status").textContent = "Conectando con Discord...";
-
-  const {error} = await supabase.auth.signInWithOAuth({
-    provider:"discord",
-    options:{redirectTo:window.location.href}
-  });
-
-  if(error) $("status").textContent = error.message;
-};
-
-$("logout").onclick = async () => {
-  await supabase.auth.signOut();
-  window.location.reload();
-};
-
-async function checkAccess() {
-  const {data,error} = await supabase.auth.getSession();
-
-  if(error || !data.session) {
-    $("login").classList.remove("hidden");
-    $("status").textContent = "Inicia sesión con Discord.";
-    return;
-  }
-
-  $("login").classList.add("hidden");
-  $("status").textContent = "Comprobando permisos...";
-
-  try {
-    const result = await callPanel("list");
-
-    currentUser = result.discordId;
-    isReferee = result.isReferee;
-    canApprove = result.canApprove;
-
-    $("identity").textContent = "Discord ID: "+currentUser;
-    $("role").textContent = canApprove
-      ? "Dirección autorizada"
-      : "Árbitro autorizado";
-
-    $("privatePanel").classList.remove("hidden");
-
-    if(!canApprove) {
-      $("reportsTab").classList.add("hidden");
-      $("playersTab").classList.add("hidden");
-    }
-
-    await refresh();
-  } catch(error) {
-    $("status").textContent = error.message;
-  }
-}
-
 checkAccess();
 </script>
 </body>
