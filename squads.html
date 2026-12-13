@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -203,6 +203,8 @@ const $ = id => document.getElementById(id);
 let data = {clubs:[],players:[]};
 
 const robloxCache = new Map();
+const avatarCache = new Map();
+let profileRenderToken = 0;
 
 function safe(value){
   return String(value ?? "").replace(/[&<>"']/g,c=>({
@@ -250,22 +252,53 @@ async function getRobloxId(username){
   }
 }
 
-// Genera la URL de la foto de Roblox.
-function avatarUrl(id){
+// Obtiene el ID de Roblox guardado o lo busca mediante el username.
+async function getPlayerRobloxId(player){
+  if(player.robloxId) return String(player.robloxId);
+
+  const username = player.robloxUsername || player.robloxDisplayName;
+  return await getRobloxId(username);
+}
+
+// Obtiene la URL real de la imagen desde la respuesta JSON de Roblox.
+async function getRobloxAvatarUrl(id){
   if(!id) return "";
 
-  return `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${encodeURIComponent(id)}&size=150x150&format=Png&isCircular=true`;
+  const cacheKey = String(id);
+
+  if(avatarCache.has(cacheKey)){
+    return avatarCache.get(cacheKey);
+  }
+
+  try{
+    const response = await fetch(
+      `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${encodeURIComponent(id)}&size=150x150&format=Png&isCircular=true`
+    );
+
+    if(!response.ok) return "";
+
+    const result = await response.json();
+    const imageUrl = result.data?.[0]?.imageUrl || "";
+
+    if(imageUrl) avatarCache.set(cacheKey,imageUrl);
+
+    return imageUrl;
+
+  }catch(error){
+    console.error("Error cargando avatar de Roblox:",id,error);
+    return "";
+  }
 }
 
 // Carga la foto de un jugador.
 async function loadRobloxAvatar(player,image){
-  const username = player.robloxUsername || player.robloxDisplayName;
-
-  const id = player.robloxId || await getRobloxId(username);
-
+  const id = await getPlayerRobloxId(player);
   if(!id) return;
 
-  image.src = avatarUrl(id);
+  const imageUrl = await getRobloxAvatarUrl(id);
+  if(!imageUrl) return;
+
+  image.src = imageUrl;
   image.style.visibility = "visible";
 }
 
@@ -294,7 +327,7 @@ function renderPlayer(player){
   const details=document.createElement("div");
 
   const discord=player.discordName || player.discordUsername || player.name || "";
-  const roblox=player.robloxUsername || player.robloxDisplayName || "";
+  const roblox=player.robloxUsername || "";
 
   const robloxDisplay=roblox
     ? (roblox.startsWith("@") ? roblox : "@"+roblox)
@@ -377,13 +410,14 @@ function renderClubs(){
   });
 }
 
-function openProfile(player){
+async function openProfile(player){
+  const token=++profileRenderToken;
   const club=clubFor(player.clubId);
   const history=player.clubHistory||[];
 
   const historyHtml=history.length
     ? history.map(item=>`
-        <div class="history-item">${safe(item.name)}</div>
+        <div class="history-item">${safe(item.clubName || item.name || "")}</div>
       `).join("")
     : `<div class="history-item">Sin historial registrado</div>`;
 
@@ -391,21 +425,20 @@ function openProfile(player){
     ? `https://discord.com/users/${encodeURIComponent(player.discordId)}`
     : "";
 
-  const robloxLink=player.robloxId
-    ? `https://www.roblox.com/users/${encodeURIComponent(player.robloxId)}/profile`
-    : "";
+  const discordName=player.discordName || player.discordUsername || player.name || "";
+  const robloxUsername=player.robloxUsername || "";
 
   $("profileContent").innerHTML=`
     <button class="close" id="closeProfile">✕</button>
 
     <img class="profile-avatar" id="profileAvatar" alt="" style="visibility:hidden">
 
-    <h2>${safe(player.discordName||player.discordUsername||player.name)}</h2>
+    <h2>${safe(discordName)}</h2>
     <div class="profile-role">${safe(player.role||"Jugador")}</div>
     <div class="profile-club">${safe(club?.name||"Sin club")}</div>
 
     <div style="margin-top:8px;color:#9ca3af;font-size:12px">
-      Roblox: ${safe(player.robloxUsername||player.robloxDisplayName||"")}
+      ${robloxUsername ? `Roblox: ${safe(robloxUsername)}` : ""}
     </div>
 
     <div class="stats">
@@ -424,9 +457,8 @@ function openProfile(player){
       ${historyHtml}
     </div>
 
-    <div class="links">
+    <div class="links" id="profileLinks">
       ${discordLink?`<a href="${discordLink}" target="_blank" rel="noopener">DISCORD</a>`:""}
-      ${robloxLink?`<a href="${robloxLink}" target="_blank" rel="noopener">ROBLOX</a>`:""}
     </div>
   `;
 
@@ -438,9 +470,25 @@ function openProfile(player){
   loadRobloxAvatar(player,profileImage);
 
   $("closeProfile").addEventListener("click",closeProfile);
+
+  // Añade el enlace de Roblox aunque el ID no estuviera guardado.
+  const robloxId=await getPlayerRobloxId(player);
+
+  if(token!==profileRenderToken || !$("profileModal").classList.contains("open")) return;
+
+  if(robloxId){
+    const links=$("profileLinks");
+    const link=document.createElement("a");
+    link.href=`https://www.roblox.com/users/${encodeURIComponent(robloxId)}/profile`;
+    link.target="_blank";
+    link.rel="noopener";
+    link.textContent="ROBLOX";
+    links.appendChild(link);
+  }
 }
 
 function closeProfile(){
+  profileRenderToken++;
   $("profileModal").classList.remove("open");
 }
 
@@ -503,3 +551,4 @@ loadSquads();
 </script>
 </body>
 </html>
+```
