@@ -373,8 +373,10 @@ $("profileModal").addEventListener("click",event=>{
   if(event.target===$("profileModal")) closeProfile();
 });
 
+
 document.addEventListener("keydown",event=>{
-  if(event.key==="Escape") closeProfile(); 
+  if(event.key==="Escape") closeProfile();
+});
 
 async function loadSquads(){
   try{
@@ -401,31 +403,6 @@ async function loadSquads(){
     $("status").textContent = data.clubs.length
       ? ""
       : "No hay clubes registrados.";
-
-  }catch(error){
-    console.error(error);
-
-    let message = error.message || "Comprueba la conexión con Supabase.";
-
-    if(error.context instanceof Response){
-      try{
-        const details = await error.context.clone().json();
-        message = details.error || details.message || message;
-      }catch{}
-    }
-
-    $("status").innerHTML = `
-      <div class="error">
-        No se pudieron cargar las plantillas.<br>
-        ${safe(message)}
-      </div>
-    `;
-  }
-}
-
-loadSquads();
-
-});
 
   }catch(error){
     console.error(error);
