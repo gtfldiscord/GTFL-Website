@@ -258,9 +258,21 @@ function findClub(id){
 return clubs.find(c=>Number(c.id)===Number(id))||null;
 }
 
+/* BUSCAR NOMBRE SIN DAR POR HECHO EL NOMBRE DE LAS COLUMNAS */
 function playerName(id){
-const p=players.find(x=>Number(x.id)===Number(id));
-return p?.name||p?.roblox_display_name||"Jugador";
+
+const p=players.find(x=>String(x.id)===String(id));
+
+if(!p)return "Jugador";
+
+return p.roblox_display_name||
+p.display_name||
+p.username||
+p.roblox_username||
+p.player_name||
+p.name||
+"Jugador";
+
 }
 
 /* CARGAR DATOS */
@@ -271,11 +283,14 @@ setStatus("fixtures-status","Cargando partidos...");
 
 try{
 
+/* CLUBES Y PARTIDOS */
 const [clubsRes,fixturesRes]=await Promise.all([
 
 supabase
-.from("players")
-.select("*")
+.from("clubs")
+.select("id,name")
+.order("id",{ascending:true}),
+
 supabase
 .from("fixtures")
 .select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
@@ -288,6 +303,7 @@ if(fixturesRes.error)throw fixturesRes.error;
 
 clubs=clubsRes.data||[];
 
+/* FILTRAR COPA GTFL */
 const copaFixtures=(fixturesRes.data||[]).filter(f=>{
 const competition=String(f.competition||"").trim().toLowerCase();
 return competition.includes("copa") && competition.includes("gtfl");
@@ -297,6 +313,7 @@ return competition.includes("copa") && competition.includes("gtfl");
 const uniqueFixtures=new Map();
 
 copaFixtures.forEach(f=>{
+
 const key=[
 f.jornada,
 f.home_club_id,
@@ -306,6 +323,7 @@ f.away_club_id
 if(!uniqueFixtures.has(key)){
 uniqueFixtures.set(key,f);
 }
+
 });
 
 fixtures=[...uniqueFixtures.values()];
@@ -318,20 +336,22 @@ const reportsRes=await supabase
 
 if(reportsRes.error)throw reportsRes.error;
 
-/* CONSERVAR SOLO EL ACTA MÁS RECIENTE DE CADA PARTIDO */
+/* CONSERVAR EL ACTA MÁS RECIENTE DE CADA PARTIDO */
 const latestReports=new Map();
 
 (reportsRes.data||[]).forEach(r=>{
+
 const key=String(r.fixture_id);
 
 if(!latestReports.has(key)){
 latestReports.set(key,r);
 }
+
 });
 
 reports=[...latestReports.values()];
 
-/* EVENTOS DE ACTAS APROBADAS */
+/* EVENTOS Y JUGADORES */
 const [eventRes,playerRes]=await Promise.all([
 
 supabase
@@ -340,7 +360,7 @@ supabase
 
 supabase
 .from("players")
-.select("id,name,roblox_display_name,club_id,active")
+.select("*")
 
 ]);
 
@@ -380,6 +400,11 @@ document.getElementById("standings-body").innerHTML=
 '<tr><td colspan="10">No se pudieron cargar los datos.</td></tr>';
 
 document.getElementById("fixtures-container").innerHTML="";
+
+document.getElementById("scorers-stat").textContent="No se pudieron cargar las estadísticas.";
+document.getElementById("assists-stat").textContent="No se pudieron cargar las estadísticas.";
+document.getElementById("cards-stat").textContent="No se pudieron cargar las estadísticas.";
+document.getElementById("clean-stat").textContent="No se pudieron cargar las estadísticas.";
 
 }
 }
@@ -433,18 +458,24 @@ away.ga+=r.fft_away?Math.max(hs,3):hs;
 
 /* RESULTADO Y PUNTOS */
 if(hs>as){
+
 home.won++;
 away.lost++;
 home.points+=3;
+
 }else if(hs<as){
+
 away.won++;
 home.lost++;
 away.points+=3;
+
 }else{
+
 home.drawn++;
 away.drawn++;
 home.points++;
 away.points++;
+
 }
 
 /* RESTAR UN PUNTO POR CADA FFT */
@@ -602,7 +633,7 @@ const cards=new Map();
 
 function add(map,id){
 if(id==null)return;
-map.set(Number(id),(map.get(Number(id))||0)+1);
+map.set(String(id),(map.get(String(id))||0)+1);
 }
 
 relevant.forEach(e=>{
