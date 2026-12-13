@@ -377,25 +377,22 @@ document.addEventListener("keydown",event=>{
   if(event.key==="Escape") closeProfile();
 });
 
-async function loadSquads(){
-  try{
-    const {data:result,error}=await supabase.functions.invoke(
-      "gtfl-panel",
-      {body:{action:"public_squadsheets"}}
-    );
-
-    if(error) throw error;
-    if(!result || result.error) throw new Error(result?.error||"No se pudieron cargar las plantillas.");
-
-    data=result;
-    $("status").remove();
-    renderClubs();
   }catch(error){
     console.error(error);
-    $("status").innerHTML=`
+
+    let message = error.message || "Comprueba la conexión con Supabase.";
+
+    if(error.context instanceof Response){
+      try{
+        const details = await error.context.clone().json();
+        message = details.error || details.message || message;
+      }catch{}
+    }
+
+    $("status").innerHTML = `
       <div class="error">
         No se pudieron cargar las plantillas.<br>
-        ${safe(error.message||"Comprueba la conexión con Supabase.")}
+        ${safe(message)}
       </div>
     `;
   }
