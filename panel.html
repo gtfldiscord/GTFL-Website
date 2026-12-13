@@ -431,7 +431,7 @@ function createEventForm(match) {
     function updatePlayers() {
       const players = currentData.players
         .filter(p => p.active && Number(p.club_id) === Number(club.value))
-        .map(p => ({value:p.id,label:p.name}));
+        .map(p => ({value:p.id,label:playerDisplayName(p)}));
 
       player.replaceChildren();
       const p0 = document.createElement("option");
