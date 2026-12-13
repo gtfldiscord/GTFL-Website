@@ -262,7 +262,7 @@ if(r.error)throw r.error;
 }
 
 clubs=clubRes.data||[];
-
+setStatus("standings-status", "Clubes recibidos: "+clubs.length+" | Error: "+(clubRes.error?.message||"ninguno"));
 /* Mostramos solo los encuentros de Copa GTFL.
    No consultamos match_reports desde la web pública porque esa tabla
    está protegida por RLS; los resultados aprobados se reflejan en fixtures. */
