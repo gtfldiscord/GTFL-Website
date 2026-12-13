@@ -62,6 +62,43 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
  body{padding:8px}
  .grid{grid-template-columns:1fr}
  header,.section{padding:14px}
+} .player-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #0b1220;
+  border: 1px solid #374151;
+  flex-shrink: 0;
+}
+
+.player-avatar-placeholder {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #374151;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.player-main {
+  min-width: 0;
+}
+
+.player-roblox {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 4px;
 }
 </style>
 </head>
