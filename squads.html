@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -212,7 +212,6 @@ function safe(value){
   }[c]));
 }
 
-// Busca automáticamente el ID de Roblox usando el nombre de usuario.
 async function getRobloxId(username){
   if(!username) return null;
 
@@ -252,7 +251,6 @@ async function getRobloxId(username){
   }
 }
 
-// Obtiene el ID de Roblox guardado o lo busca mediante el username.
 async function getPlayerRobloxId(player){
   if(player.robloxId) return String(player.robloxId);
 
@@ -260,7 +258,6 @@ async function getPlayerRobloxId(player){
   return await getRobloxId(username);
 }
 
-// Obtiene la URL real de la imagen desde la respuesta JSON de Roblox.
 async function getRobloxAvatarUrl(id){
   if(!id) return "";
 
@@ -290,16 +287,13 @@ async function getRobloxAvatarUrl(id){
   }
 }
 
-// Carga la foto de un jugador.
 async function loadRobloxAvatar(player,image){
-  // Primero utiliza la foto que ya proporciona index.ts.
   if(player.robloxAvatarUrl){
     image.src = player.robloxAvatarUrl;
     image.style.visibility = "visible";
     return;
   }
 
-  // Si Supabase no devuelve una foto, intenta buscarla.
   const id = await getPlayerRobloxId(player);
   if(!id) return;
 
@@ -335,16 +329,11 @@ function renderPlayer(player){
   const details=document.createElement("div");
 
   const discord=player.discordName || player.discordUsername || player.name || "";
-  const roblox=player.robloxUsername || "";
 
-  const robloxDisplay=roblox
-    ? (roblox.startsWith("@") ? roblox : "@"+roblox)
-    : "";
-
+  // El nombre de Discord ya contiene el usuario de Roblox entre paréntesis.
+  // Por eso no lo volvemos a añadir.
   details.innerHTML=`
-    <div class="player-name">
-      ${safe(discord)}${robloxDisplay ? ` (${safe(robloxDisplay)})` : ""}
-    </div>
+    <div class="player-name">${safe(discord)}</div>
     <div class="player-sub">${safe(player.role || "Jugador")}</div>
   `;
 
@@ -479,7 +468,6 @@ async function openProfile(player){
 
   $("closeProfile").addEventListener("click",closeProfile);
 
-  // Añade el enlace de Roblox aunque el ID no estuviera guardado.
   const robloxId=await getPlayerRobloxId(player);
 
   if(token!==profileRenderToken || !$("profileModal").classList.contains("open")) return;
@@ -559,4 +547,3 @@ loadSquads();
 </script>
 </body>
 </html>
-```
