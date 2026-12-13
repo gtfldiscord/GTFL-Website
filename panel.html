@@ -1477,10 +1477,27 @@ function renderPlayers() {
       const card = document.createElement("div");
       card.className = "player-card";
 
-      card.appendChild(text(
-        "strong",
-        player.name+" · "+(player.active ? "Activo" : "Inactivo")
-      ));
+      const identity = document.createElement("div");
+      identity.className = "player-identity";
+
+      identity.innerHTML = playerAvatar(player);
+
+      const main = document.createElement("div");
+      main.className = "player-main";
+
+      const title = document.createElement("strong");
+      title.textContent =
+        playerDisplayName(player) +
+        " · " +
+        (player.active ? "Activo" : "Inactivo");
+
+      const roblox = document.createElement("div");
+      roblox.className = "player-roblox";
+      roblox.textContent = "@" + playerDisplayName(player);
+
+      main.append(title,roblox);
+      identity.appendChild(main);
+      card.appendChild(identity);
 
       const name = document.createElement("input");
       name.value = player.name;
