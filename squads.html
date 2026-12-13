@@ -292,6 +292,14 @@ async function getRobloxAvatarUrl(id){
 
 // Carga la foto de un jugador.
 async function loadRobloxAvatar(player,image){
+  // Primero utiliza la foto que ya proporciona index.ts.
+  if(player.robloxAvatarUrl){
+    image.src = player.robloxAvatarUrl;
+    image.style.visibility = "visible";
+    return;
+  }
+
+  // Si Supabase no devuelve una foto, intenta buscarla.
   const id = await getPlayerRobloxId(player);
   if(!id) return;
 
