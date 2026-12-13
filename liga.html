@@ -251,7 +251,7 @@ el.className="status-message"+(type?" "+type:"");
 }
 
 function getApprovedReport(fixtureId){
-return reports.find(r=>Number(r.fixture_id)===Number(fixtureId))||null;
+return reports.find(r=>String(r.fixture_id)===String(fixtureId))||null;
 }
 
 function findClub(id){
@@ -263,35 +263,6 @@ const p=players.find(x=>Number(x.id)===Number(id));
 return p?.name||p?.roblox_display_name||"Jugador";
 }
 
-/* PETICIÓN REST A SUPABASE */
-async function restGet(table,query){
-
-const url =
-`${SUPABASE_URL}/rest/v1/${table}?${query}&apikey=${encodeURIComponent(SUPABASE_KEY)}`;
-
-const response = await fetch(url,{
-method:"GET",
-cache:"no-store",
-headers:{
-"apikey":SUPABASE_KEY,
-"Accept":"application/json"
-}
-});
-
-if(!response.ok){
-const errorText=await response.text();
-throw new Error(`Error cargando ${table}: ${errorText}`);
-}
-
-const data=await response.json();
-
-if(!Array.isArray(data)){
-throw new Error(`La respuesta de ${table} no es una lista válida.`);
-}
-
-return data;
-}
-
 /* CARGAR DATOS */
 async function loadLeague(){
 
@@ -300,71 +271,88 @@ setStatus("fixtures-status","Cargando partidos...");
 
 try{
 
-// CARGAR CLUBES Y PARTIDOS DIRECTAMENTE POR REST
-const [clubsData,fixturesData]=await Promise.all([
+const [clubsRes,fixturesRes]=await Promise.all([
 
-restGet("clubs","select=id,name&order=id.asc"),
+supabase
+.from("clubs")
+.select("id,name")
+.order("id",{ascending:true}),
 
-restGet(
-"fixtures",
-"select=id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score&order=id.asc"
-)
+supabase
+.from("fixtures")
+.select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
+.order("id",{ascending:true})
 
 ]);
 
-clubs=clubsData;
+if(clubsRes.error)throw clubsRes.error;
+if(fixturesRes.error)throw fixturesRes.error;
 
-// FILTRAR COPA GTFL
-const copaFixtures=fixturesData.filter(f=>{
+clubs=clubsRes.data||[];
+
+const copaFixtures=(fixturesRes.data||[]).filter(f=>{
 const competition=String(f.competition||"").trim().toLowerCase();
 return competition.includes("copa") && competition.includes("gtfl");
 });
-// EVITAR PARTIDOS REPETIDOS EN LA MISMA JORNADA
-const uniqueFixtures = new Map();
 
-copaFixtures.forEach(f => {
-  const key = [
-    f.jornada,
-    f.home_club_id,
-    f.away_club_id
-  ].join("-");
+/* EVITAR PARTIDOS REPETIDOS */
+const uniqueFixtures=new Map();
 
-  if (!uniqueFixtures.has(key)) {
-    uniqueFixtures.set(key, f);
-  }
+copaFixtures.forEach(f=>{
+const key=[
+f.jornada,
+f.home_club_id,
+f.away_club_id
+].join("-");
+
+if(!uniqueFixtures.has(key)){
+uniqueFixtures.set(key,f);
+}
 });
 
-fixtures = [...uniqueFixtures.values()];
-// RESULTADOS REGISTRADOS
-reports=fixtures
-.filter(f=>!["scheduled","pending","programado","pendiente"]
-.includes(String(f.status||"").trim().toLowerCase()))
-.map(f=>({
-fixture_id:f.id,
-home_score:f.home_score,
-away_score:f.away_score,
-fft_home:false,
-fft_away:false
-}));
+fixtures=[...uniqueFixtures.values()];
 
-// ESTADÍSTICAS OPCIONALES
-events=[];
-players=[];
+/* ACTAS APROBADAS Y NO REVERTIDAS */
+const reportsRes=await supabase
+.from("public_approved_match_reports")
+.select("id,fixture_id,home_score,away_score,fft_home,fft_away")
+.order("id",{ascending:false});
 
+if(reportsRes.error)throw reportsRes.error;
+
+/* CONSERVAR SOLO EL ACTA MÁS RECIENTE DE CADA PARTIDO */
+const latestReports=new Map();
+
+(reportsRes.data||[]).forEach(r=>{
+const key=String(r.fixture_id);
+
+if(!latestReports.has(key)){
+latestReports.set(key,r);
+}
+});
+
+reports=[...latestReports.values()];
+
+/* EVENTOS DE ACTAS APROBADAS */
 const [eventRes,playerRes]=await Promise.all([
 
-supabase.from("match_events")
-.select("id,fixture_id,event_type,minute,player_id,club_id,assist_player_id,stoppage_time,own_goal"),
+supabase
+.from("public_approved_match_events")
+.select("id,report_id,fixture_id,event_type,minute,player_id,club_id,assist_player_id,stoppage_time,own_goal"),
 
-supabase.from("players")
+supabase
+.from("players")
 .select("id,name,roblox_display_name,club_id,active")
 
 ]);
 
-if(!eventRes.error)events=eventRes.data||[];
-if(!playerRes.error)players=playerRes.data||[];
+if(eventRes.error)throw eventRes.error;
+if(playerRes.error)throw playerRes.error;
 
-// MOSTRAR INFORMACIÓN
+events=eventRes.data||[];
+players=playerRes.data||[];
+
+/* ACTUALIZAR LA PÁGINA */
 renderStandings();
 renderFixtures();
 renderStatistics();
@@ -432,17 +420,20 @@ const away=table.get(Number(f.away_club_id));
 
 if(!home||!away)return;
 
-const hs=Number(r.home_score||0);
-const as=Number(r.away_score||0);
+const hs=Number(r.home_score??0);
+const as=Number(r.away_score??0);
 
 home.played++;
 away.played++;
 
 home.gf+=hs;
-home.ga+=as;
 away.gf+=as;
-away.ga+=hs;
 
+/* LOS EQUIPOS SANCIONADOS RECIBEN 3 GOLES EN CONTRA */
+home.ga+=r.fft_home?Math.max(as,3):as;
+away.ga+=r.fft_away?Math.max(hs,3):hs;
+
+/* RESULTADO Y PUNTOS */
 if(hs>as){
 home.won++;
 away.lost++;
@@ -458,6 +449,7 @@ home.points++;
 away.points++;
 }
 
+/* RESTAR UN PUNTO POR CADA FFT */
 if(r.fft_home===true){
 home.sanctions++;
 home.points--;
@@ -596,12 +588,14 @@ ${matches}
 /* ESTADÍSTICAS */
 function renderStatistics(){
 
-const approvedFixtureIds=new Set(
-reports.map(r=>Number(r.fixture_id))
+/* SOLO CONTAR EVENTOS DE LAS ACTAS QUE SE ESTÁN MOSTRANDO */
+const approvedReportIds=new Set(
+reports.map(r=>String(r.id))
 );
 
 const relevant=events.filter(e=>
-approvedFixtureIds.has(Number(e.fixture_id))
+e.report_id!=null &&
+approvedReportIds.has(String(e.report_id))
 );
 
 const goals=new Map();
@@ -618,15 +612,20 @@ relevant.forEach(e=>{
 const type=String(e.event_type||"").toLowerCase();
 
 if(type==="goal"||type==="gol"){
+
 if(e.own_goal!==true)add(goals,e.player_id);
+
 if(e.assist_player_id)add(assists,e.assist_player_id);
+
 }else if(
 type.includes("yellow")||
 type.includes("amarilla")||
 type.includes("red")||
 type.includes("roja")
 ){
+
 add(cards,e.player_id);
+
 }
 
 });
@@ -655,18 +654,23 @@ fixtures.forEach(f=>{
 const r=getApprovedReport(f.id);
 if(!r)return;
 
-if(Number(r.away_score)===0){
+/* EL EQUIPO SANCIONADO NO PUEDE CONSEGUIR PORTERÍA A CERO */
+if(!r.fft_home&&Number(r.away_score)===0){
+
 cleanMap.set(
 Number(f.home_club_id),
 (cleanMap.get(Number(f.home_club_id))||0)+1
 );
+
 }
 
-if(Number(r.home_score)===0){
+if(!r.fft_away&&Number(r.home_score)===0){
+
 cleanMap.set(
 Number(f.away_club_id),
 (cleanMap.get(Number(f.away_club_id))||0)+1
 );
+
 }
 
 });
