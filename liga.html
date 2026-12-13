@@ -319,16 +319,22 @@ const copaFixtures=fixturesData.filter(f=>{
 const competition=String(f.competition||"").trim().toLowerCase();
 return competition.includes("copa") && competition.includes("gtfl");
 });
+// EVITAR PARTIDOS REPETIDOS EN LA MISMA JORNADA
+const uniqueFixtures = new Map();
 
-// EVITAR REPETIR PARTIDOS CON EL MISMO ID
-const uniqueFixtures=new Map();
+copaFixtures.forEach(f => {
+  const key = [
+    f.jornada,
+    f.home_club_id,
+    f.away_club_id
+  ].join("-");
 
-copaFixtures.forEach(f=>{
-uniqueFixtures.set(Number(f.id),f);
+  if (!uniqueFixtures.has(key)) {
+    uniqueFixtures.set(key, f);
+  }
 });
 
-fixtures=[...uniqueFixtures.values()];
-
+fixtures = [...uniqueFixtures.values()];
 // RESULTADOS REGISTRADOS
 reports=fixtures
 .filter(f=>!["scheduled","pending","programado","pendiente"]
