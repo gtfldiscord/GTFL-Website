@@ -311,7 +311,21 @@ function playerById(id) {
     p => Number(p.id) === Number(id)
   );
 }
+function playerDisplayName(player) {
+  return player.roblox_username ||
+    player.roblox_username_display ||
+    player.roblox_name ||
+    player.name ||
+    "Jugador";
+}
 
+function playerAvatar(player) {
+  if (player.roblox_avatar_url) {
+    return `<img class="player-avatar" src="${player.roblox_avatar_url}" alt="" onerror="this.style.display='none'">`;
+  }
+
+  return `<div class="player-avatar-placeholder">?</div>`;
+}
 function playerOptionsForMatch(match) {
   return currentData.players
     .filter(p =>
