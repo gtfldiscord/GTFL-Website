@@ -271,42 +271,42 @@ setStatus("fixtures-status","Cargando partidos...");
 
 try{
 
-const [clubsResponse,fixtureRes]=await Promise.all([
+// CARGAR CLUBES DIRECTAMENTE DESDE REST
+const clubsUrl =
+`${SUPABASE_URL}/rest/v1/clubs?select=id%2Cname&order=id&apikey=${encodeURIComponent(SUPABASE_KEY)}`;
 
-fetch(`${SUPABASE_URL}/rest/v1/clubs?select=id,name&order=id`,{
-headers:{
-apikey:SUPABASE_KEY
-}
-}),
-
-supabase.from("fixtures")
-.select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
-.order("id")
-
-]);
+const clubsResponse = await fetch(clubsUrl, {
+method: "GET",
+cache: "no-store"
+});
 
 if(!clubsResponse.ok){
 throw new Error("Error cargando clubes: "+await clubsResponse.text());
 }
 
+clubs = await clubsResponse.json();
+
+if(!Array.isArray(clubs) || clubs.length === 0){
+throw new Error("Supabase ha devuelto 0 clubes. Comprueba la respuesta de la API.");
+}
+
+// CARGAR PARTIDOS
+const fixtureRes = await supabase
+.from("fixtures")
+.select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
+.order("id");
+
 if(fixtureRes.error){
 throw fixtureRes.error;
 }
 
-clubs=await clubsResponse.json();
-
-if(!Array.isArray(clubs)){
-throw new Error("La respuesta de clubes no es válida.");
-}
-
-/* FILTRAR COPA GTFL */
-fixtures=(fixtureRes.data||[]).filter(f=>{
+fixtures = (fixtureRes.data || []).filter(f=>{
 const c=String(f.competition||"").toLowerCase();
 return c.includes("copa") && c.includes("gtfl");
 });
 
-/* RESULTADOS REGISTRADOS */
-reports=fixtures
+// RESULTADOS REGISTRADOS
+reports = fixtures
 .filter(f=>!["scheduled","pending","programado","pendiente"]
 .includes(String(f.status||"").toLowerCase()))
 .map(f=>({
@@ -317,7 +317,7 @@ fft_home:false,
 fft_away:false
 }));
 
-/* ESTADÍSTICAS OPCIONALES */
+// ESTADÍSTICAS OPCIONALES
 events=[];
 players=[];
 
