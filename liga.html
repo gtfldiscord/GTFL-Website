@@ -133,7 +133,6 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 <section id="copa-posiciones" class="section active">
 <h2 class="section-title">POSICIONES</h2>
 <p class="section-description">Copa GTFL · Temporada 1</p>
-
 <div id="standings-status" class="status-message">Cargando clasificación...</div>
 
 <div class="table-container">
@@ -155,11 +154,9 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 <section id="copa-fixtures" class="section">
 <h2 class="section-title">FIXTURES</h2>
 <p class="section-description">Copa GTFL · Temporada 1</p>
-
 <div style="text-align:center;margin-bottom:18px">
 <button class="refresh-button" onclick="loadLeague()">ACTUALIZAR RESULTADOS</button>
 </div>
-
 <div id="fixtures-status" class="status-message">Cargando partidos...</div>
 <div id="fixtures-container"></div>
 </section>
@@ -167,7 +164,6 @@ tbody tr:hover{background:rgba(255,255,255,.05)}
 <section id="copa-estadisticas" class="section">
 <h2 class="section-title">ESTADÍSTICAS</h2>
 <p class="section-description">Estadísticas de la Copa GTFL · Temporada 1</p>
-
 <div class="stats-grid">
 <div class="stat-card"><h3>GOLEADORES</h3><p id="scorers-stat">Cargando...</p></div>
 <div class="stat-card"><h3>ASISTENCIAS</h3><p id="assists-stat">Cargando...</p></div>
@@ -225,11 +221,7 @@ let players = [];
 
 function escapeHTML(value){
 return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
 }[char]));
 }
 
@@ -255,14 +247,11 @@ return reports.find(r=>String(r.fixture_id)===String(fixtureId))||null;
 }
 
 function findClub(id){
-return clubs.find(c=>Number(c.id)===Number(id))||null;
+return clubs.find(c=>String(c.id)===String(id))||null;
 }
 
-/* BUSCAR NOMBRE SIN DAR POR HECHO EL NOMBRE DE LAS COLUMNAS */
 function playerName(id){
-
 const p=players.find(x=>String(x.id)===String(id));
-
 if(!p)return "Jugador";
 
 return p.roblox_display_name||
@@ -272,7 +261,21 @@ p.roblox_username||
 p.player_name||
 p.name||
 "Jugador";
+}
 
+/* RESULTADO OFICIAL, INCLUYENDO FFT */
+function getOfficialScore(report){
+const homeFFT=report.fft_home===true;
+const awayFFT=report.fft_away===true;
+
+if(homeFFT&&awayFFT)return {home:0,away:0};
+if(homeFFT)return {home:0,away:3};
+if(awayFFT)return {home:3,away:0};
+
+return {
+home:Number(report.home_score??0),
+away:Number(report.away_score??0)
+};
 }
 
 /* CARGAR DATOS */
@@ -283,19 +286,11 @@ setStatus("fixtures-status","Cargando partidos...");
 
 try{
 
-/* CLUBES Y PARTIDOS */
 const [clubsRes,fixturesRes]=await Promise.all([
-
-supabase
-.from("clubs")
-.select("id,name")
-.order("id",{ascending:true}),
-
-supabase
-.from("fixtures")
+supabase.from("clubs").select("id,name").order("id",{ascending:true}),
+supabase.from("fixtures")
 .select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
 .order("id",{ascending:true})
-
 ]);
 
 if(clubsRes.error)throw clubsRes.error;
@@ -303,32 +298,22 @@ if(fixturesRes.error)throw fixturesRes.error;
 
 clubs=clubsRes.data||[];
 
-/* FILTRAR COPA GTFL */
 const copaFixtures=(fixturesRes.data||[]).filter(f=>{
 const competition=String(f.competition||"").trim().toLowerCase();
-return competition.includes("copa") && competition.includes("gtfl");
+return competition.includes("copa")&&competition.includes("gtfl");
 });
 
-/* EVITAR PARTIDOS REPETIDOS */
+/* ELIMINAR DUPLICADOS */
 const uniqueFixtures=new Map();
 
 copaFixtures.forEach(f=>{
-
-const key=[
-f.jornada,
-f.home_club_id,
-f.away_club_id
-].join("-");
-
-if(!uniqueFixtures.has(key)){
-uniqueFixtures.set(key,f);
-}
-
+const key=[f.jornada,f.home_club_id,f.away_club_id].join("-");
+if(!uniqueFixtures.has(key))uniqueFixtures.set(key,f);
 });
 
 fixtures=[...uniqueFixtures.values()];
 
-/* ACTAS APROBADAS Y NO REVERTIDAS */
+/* ACTAS APROBADAS */
 const reportsRes=await supabase
 .from("public_approved_match_reports")
 .select("id,fixture_id,home_score,away_score,fft_home,fft_away")
@@ -336,56 +321,37 @@ const reportsRes=await supabase
 
 if(reportsRes.error)throw reportsRes.error;
 
-/* CONSERVAR EL ACTA MÁS RECIENTE DE CADA PARTIDO */
 const latestReports=new Map();
 
 (reportsRes.data||[]).forEach(r=>{
-
 const key=String(r.fixture_id);
-
-if(!latestReports.has(key)){
-latestReports.set(key,r);
-}
-
+if(!latestReports.has(key))latestReports.set(key,r);
 });
 
 reports=[...latestReports.values()];
 
 /* EVENTOS Y JUGADORES */
 const [eventRes,playerRes]=await Promise.all([
-
-supabase
-.from("public_approved_match_events")
+supabase.from("public_approved_match_events")
 .select("id,report_id,fixture_id,event_type,minute,player_id,club_id,assist_player_id,stoppage_time,own_goal"),
-
-supabase
-.from("players")
-.select("*")
-
+supabase.from("players").select("*")
 ]);
 
-if(eventRes.error)throw eventRes.error;
-if(playerRes.error)throw playerRes.error;
+/* LAS ESTADÍSTICAS NO DEBEN BLOQUEAR LA CLASIFICACIÓN */
+events=eventRes.error?[]:(eventRes.data||[]);
+players=playerRes.error?[]:(playerRes.data||[]);
 
-events=eventRes.data||[];
-players=playerRes.data||[];
-
-/* ACTUALIZAR LA PÁGINA */
 renderStandings();
 renderFixtures();
 renderStatistics();
 
-setStatus(
-"standings-status",
+setStatus("standings-status",
 `Clasificación actualizada. ${clubs.length} clubes cargados.`,
-"success"
-);
+"success");
 
-setStatus(
-"fixtures-status",
+setStatus("fixtures-status",
 `${fixtures.length} partidos de Copa GTFL cargados.`,
-"success"
-);
+"success");
 
 }catch(error){
 
@@ -405,7 +371,6 @@ document.getElementById("scorers-stat").textContent="No se pudieron cargar las e
 document.getElementById("assists-stat").textContent="No se pudieron cargar las estadísticas.";
 document.getElementById("cards-stat").textContent="No se pudieron cargar las estadísticas.";
 document.getElementById("clean-stat").textContent="No se pudieron cargar las estadísticas.";
-
 }
 }
 
@@ -421,7 +386,7 @@ return;
 
 const table=new Map();
 
-clubs.forEach(c=>table.set(Number(c.id),{
+clubs.forEach(c=>table.set(String(c.id),{
 club:c,
 played:0,
 won:0,
@@ -438,13 +403,14 @@ fixtures.forEach(f=>{
 const r=getApprovedReport(f.id);
 if(!r)return;
 
-const home=table.get(Number(f.home_club_id));
-const away=table.get(Number(f.away_club_id));
+const home=table.get(String(f.home_club_id));
+const away=table.get(String(f.away_club_id));
 
 if(!home||!away)return;
 
-const hs=Number(r.home_score??0);
-const as=Number(r.away_score??0);
+const score=getOfficialScore(r);
+const hs=score.home;
+const as=score.away;
 
 home.played++;
 away.played++;
@@ -452,33 +418,42 @@ away.played++;
 home.gf+=hs;
 away.gf+=as;
 
-/* LOS EQUIPOS SANCIONADOS RECIBEN 3 GOLES EN CONTRA */
-home.ga+=r.fft_home?Math.max(as,3):as;
-away.ga+=r.fft_away?Math.max(hs,3):hs;
+/* 3 GOLES EN CONTRA PARA CADA EQUIPO SANCIONADO */
+home.ga+=r.fft_home===true?3:as;
+away.ga+=r.fft_away===true?3:hs;
 
-/* RESULTADO Y PUNTOS */
+/* DOBLE FFT: AMBOS PIERDEN Y NO SUMAN PUNTOS DE EMPATE */
+if(r.fft_home===true&&r.fft_away===true){
+
+home.lost++;
+away.lost++;
+
+home.sanctions++;
+away.sanctions++;
+
+home.points--;
+away.points--;
+
+}else{
+
 if(hs>as){
-
 home.won++;
 away.lost++;
 home.points+=3;
 
 }else if(hs<as){
-
 away.won++;
 home.lost++;
 away.points+=3;
 
 }else{
-
 home.drawn++;
 away.drawn++;
 home.points++;
 away.points++;
-
 }
 
-/* RESTAR UN PUNTO POR CADA FFT */
+/* RESTAR UN PUNTO AL SANCIONADO */
 if(r.fft_home===true){
 home.sanctions++;
 home.points--;
@@ -487,6 +462,8 @@ home.points--;
 if(r.fft_away===true){
 away.sanctions++;
 away.points--;
+}
+
 }
 
 });
@@ -543,11 +520,7 @@ fixtures.forEach(f=>{
 const n=f.jornada??"Sin jornada";
 
 if(!grouped[n]){
-grouped[n]={
-number:n,
-date:f.match_date,
-matches:[]
-};
+grouped[n]={number:n,date:f.match_date,matches:[]};
 }
 
 if(!grouped[n].date&&f.match_date){
@@ -576,6 +549,8 @@ let score='<div class="score unplayed">VS</div>';
 
 if(r){
 
+const official=getOfficialScore(r);
+
 let fft="";
 
 if(r.fft_home&&r.fft_away)fft="FFT ambos equipos";
@@ -583,7 +558,7 @@ else if(r.fft_home)fft="FFT equipo local";
 else if(r.fft_away)fft="FFT equipo visitante";
 
 score=`<div class="score">
-${Number(r.home_score)} - ${Number(r.away_score)}
+${official.home} - ${official.away}
 <span class="result-label">RESULTADO OFICIAL</span>
 ${fft?`<span class="fft-label">${fft}</span>`:""}
 </div>`;
@@ -617,14 +592,10 @@ ${matches}
 /* ESTADÍSTICAS */
 function renderStatistics(){
 
-/* SOLO CONTAR EVENTOS DE LAS ACTAS QUE SE ESTÁN MOSTRANDO */
-const approvedReportIds=new Set(
-reports.map(r=>String(r.id))
-);
+const approvedReportIds=new Set(reports.map(r=>String(r.id)));
 
 const relevant=events.filter(e=>
-e.report_id!=null &&
-approvedReportIds.has(String(e.report_id))
+e.report_id!=null&&approvedReportIds.has(String(e.report_id))
 );
 
 const goals=new Map();
@@ -643,7 +614,6 @@ const type=String(e.event_type||"").toLowerCase();
 if(type==="goal"||type==="gol"){
 
 if(e.own_goal!==true)add(goals,e.player_id);
-
 if(e.assist_player_id)add(assists,e.assist_player_id);
 
 }else if(
@@ -660,15 +630,11 @@ add(cards,e.player_id);
 });
 
 function ranking(map){
-
 return [...map.entries()]
 .sort((a,b)=>b[1]-a[1])
 .slice(0,10)
-.map(([id,n],i)=>
-`${i+1}. ${escapeHTML(playerName(id))}: ${n}`
-)
+.map(([id,n],i)=>`${i+1}. ${escapeHTML(playerName(id))}: ${n}`)
 .join(" | ")||"Todavía no hay datos registrados.";
-
 }
 
 document.getElementById("scorers-stat").textContent=ranking(goals);
@@ -683,23 +649,21 @@ fixtures.forEach(f=>{
 const r=getApprovedReport(f.id);
 if(!r)return;
 
+const score=getOfficialScore(r);
+
 /* EL EQUIPO SANCIONADO NO PUEDE CONSEGUIR PORTERÍA A CERO */
-if(!r.fft_home&&Number(r.away_score)===0){
-
+if(!r.fft_home&&score.away===0){
 cleanMap.set(
-Number(f.home_club_id),
-(cleanMap.get(Number(f.home_club_id))||0)+1
+String(f.home_club_id),
+(cleanMap.get(String(f.home_club_id))||0)+1
 );
-
 }
 
-if(!r.fft_away&&Number(r.home_score)===0){
-
+if(!r.fft_away&&score.home===0){
 cleanMap.set(
-Number(f.away_club_id),
-(cleanMap.get(Number(f.away_club_id))||0)+1
+String(f.away_club_id),
+(cleanMap.get(String(f.away_club_id))||0)+1
 );
-
 }
 
 });
