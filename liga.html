@@ -263,7 +263,36 @@ const p=players.find(x=>Number(x.id)===Number(id));
 return p?.name||p?.roblox_display_name||"Jugador";
 }
 
-/* CARGAR DATOS DE SUPABASE */
+/* PETICIÓN REST A SUPABASE */
+async function restGet(table,query){
+
+const url =
+`${SUPABASE_URL}/rest/v1/${table}?${query}&apikey=${encodeURIComponent(SUPABASE_KEY)}`;
+
+const response = await fetch(url,{
+method:"GET",
+cache:"no-store",
+headers:{
+"apikey":SUPABASE_KEY,
+"Accept":"application/json"
+}
+});
+
+if(!response.ok){
+const errorText=await response.text();
+throw new Error(`Error cargando ${table}: ${errorText}`);
+}
+
+const data=await response.json();
+
+if(!Array.isArray(data)){
+throw new Error(`La respuesta de ${table} no es una lista válida.`);
+}
+
+return data;
+}
+
+/* CARGAR DATOS */
 async function loadLeague(){
 
 setStatus("standings-status","Cargando clasificación...");
@@ -271,44 +300,39 @@ setStatus("fixtures-status","Cargando partidos...");
 
 try{
 
-// CARGAR CLUBES DIRECTAMENTE DESDE REST
-const clubsUrl =
-`${SUPABASE_URL}/rest/v1/clubs?select=id%2Cname&order=id&apikey=${encodeURIComponent(SUPABASE_KEY)}`;
+// CARGAR CLUBES Y PARTIDOS DIRECTAMENTE POR REST
+const [clubsData,fixturesData]=await Promise.all([
 
-const clubsResponse = await fetch(clubsUrl, {
-method: "GET",
-cache: "no-store"
+restGet("clubs","select=id,name&order=id.asc"),
+
+restGet(
+"fixtures",
+"select=id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score&order=id.asc"
+)
+
+]);
+
+clubs=clubsData;
+
+// FILTRAR COPA GTFL
+const copaFixtures=fixturesData.filter(f=>{
+const competition=String(f.competition||"").trim().toLowerCase();
+return competition.includes("copa") && competition.includes("gtfl");
 });
 
-if(!clubsResponse.ok){
-throw new Error("Error cargando clubes: "+await clubsResponse.text());
-}
+// EVITAR REPETIR PARTIDOS CON EL MISMO ID
+const uniqueFixtures=new Map();
 
-clubs = await clubsResponse.json();
-
-if(!Array.isArray(clubs) || clubs.length === 0){
-throw new Error("Supabase ha devuelto 0 clubes. Comprueba la respuesta de la API.");
-}
-
-// CARGAR PARTIDOS
-const fixtureRes = await supabase
-.from("fixtures")
-.select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
-.order("id");
-
-if(fixtureRes.error){
-throw fixtureRes.error;
-}
-
-fixtures = (fixtureRes.data || []).filter(f=>{
-const c=String(f.competition||"").toLowerCase();
-return c.includes("copa") && c.includes("gtfl");
+copaFixtures.forEach(f=>{
+uniqueFixtures.set(Number(f.id),f);
 });
+
+fixtures=[...uniqueFixtures.values()];
 
 // RESULTADOS REGISTRADOS
-reports = fixtures
+reports=fixtures
 .filter(f=>!["scheduled","pending","programado","pendiente"]
-.includes(String(f.status||"").toLowerCase()))
+.includes(String(f.status||"").trim().toLowerCase()))
 .map(f=>({
 fixture_id:f.id,
 home_score:f.home_score,
@@ -334,6 +358,7 @@ supabase.from("players")
 if(!eventRes.error)events=eventRes.data||[];
 if(!playerRes.error)players=playerRes.data||[];
 
+// MOSTRAR INFORMACIÓN
 renderStandings();
 renderFixtures();
 renderStatistics();
@@ -346,7 +371,7 @@ setStatus(
 
 setStatus(
 "fixtures-status",
-"Resultados oficiales actualizados.",
+`${fixtures.length} partidos de Copa GTFL cargados.`,
 "success"
 );
 
