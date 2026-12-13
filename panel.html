@@ -335,7 +335,7 @@ function playerOptionsForMatch(match) {
     )
     .map(p => ({
       value:p.id,
-      label:p.name+" · "+clubName(p.club_id)
+      label:playerDisplayName(p) + " · " + clubName(p.club_id)
     }));
 }
 
