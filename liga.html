@@ -274,10 +274,8 @@ try{
 const [clubsRes,fixturesRes]=await Promise.all([
 
 supabase
-.from("clubs")
-.select("id,name")
-.order("id",{ascending:true}),
-
+.from("players")
+.select("*")
 supabase
 .from("fixtures")
 .select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
