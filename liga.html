@@ -55,6 +55,11 @@ body {
     letter-spacing: 2px;
     color: #8295bd;
 }
+.header > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
 
 /* NAVEGACIÓN */
 
@@ -125,6 +130,12 @@ body {
     margin: 0;
 }
 
+.competition-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
 .competition-name {
     font-size: 13px;
     font-weight: 800;
@@ -132,7 +143,7 @@ body {
 }
 
 .competition-status {
-    margin-top: 7px;
+    margin-top: 0;
     font-size: 9px;
     letter-spacing: .8px;
     color: #8fa4ca;
@@ -492,11 +503,12 @@ tbody tr:hover {
 <main class="page">
 
 <header class="header">
-<img src="logo.png" class="gtfl-logo" alt="GTFL">
-<h1 class="title">GLORY TOUCH FOOTBALL LEAGUE</h1>
-<p class="subtitle">TEMPORADA 1</p>
+    <img src="logo.png" class="gtfl-logo" alt="GTFL">
+    <div>
+        <h1 class="title">GLORY TOUCH FOOTBALL LEAGUE</h1>
+        <p class="subtitle">TEMPORADA 1</p>
+    </div>
 </header>
-
 <div class="top-nav">
 <a href="index.html" class="back">← VOLVER</a>
 </div>
@@ -505,14 +517,16 @@ tbody tr:hover {
 
 <div class="competition active" onclick="selectCompetition('copa-gtfl',this)">
 <img src="copagtfl.png" class="competition-logo" alt="Copa GTFL">
+<div class="competition-info">
 <div class="competition-name">COPA GTFL</div>
 <div class="competition-status">TEMPORADA 1</div>
 </div>
 
 <div class="competition" onclick="selectCompetition('copa-devils',this)">
 <img src="copadevils.png" class="competition-logo" alt="Copa Devils">
-<div class="competition-name">COPA DEVILS</div>
-<div class="competition-status">PENDIENTE DE SORTEO</div>
+<div class="competition-info">
+<div class="competition-name">RECOPA GTFL</div>
+<div class="competition-status">PENDIENTE DE RIVALES</div>
 </div>
 
 <div class="competition" onclick="selectCompetition('recopa-gtfl',this)">
