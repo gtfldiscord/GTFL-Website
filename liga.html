@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -19,73 +18,91 @@ body {
     background: #080f20;
 }
 
+/* NAVEGACIÓN PRINCIPAL GTFL */
+
+.main-header {
+    width: 100%;
+    min-height: 60px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #070d20;
+    border-bottom: 1px solid #263858;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 27px;
+    height: 60px;
+}
+
+.main-nav a {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    color: #dce5f5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #ffffff;
+}
+
+.main-nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #78aaff;
+}
+
+.discord-button {
+    padding: 12px 17px;
+    border: 1px solid #8794b2;
+    border-radius: 3px;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.discord-button:hover {
+    background: #172746;
+}
+
+/* PÁGINA */
+
 .page {
     width: 100%;
     max-width: 1250px;
     margin: auto;
     padding: 30px 25px 60px;
-}
-
-/* CABECERA */
-
-.header {
-    text-align: left;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.gtfl-logo {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-    margin: 0;
-}
-
-.title {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.subtitle {
-    margin-top: 6px;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #8295bd;
-}
-.header > div {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-/* NAVEGACIÓN */
-
-.top-nav {
-    display: flex;
-    justify-content: flex-start;
-    margin-bottom: 35px;
-}
-
-.back,
-.refresh-button {
-    color: #dce7ff;
-    text-decoration: none;
-    padding: 10px 17px;
-    border: 1px solid #26385d;
-    border-radius: 5px;
-    background: #111d37;
-    font-size: 11px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.back:hover,
-.refresh-button:hover {
-    background: #1c3158;
 }
 
 /* COMPETICIONES */
@@ -100,7 +117,6 @@ body {
 .competition {
     min-height: 115px;
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: flex-start;
     gap: 15px;
@@ -127,7 +143,7 @@ body {
     width: 65px;
     height: 65px;
     object-fit: contain;
-    margin: 0;
+    flex-shrink: 0;
 }
 
 .competition-info {
@@ -143,7 +159,6 @@ body {
 }
 
 .competition-status {
-    margin-top: 0;
     font-size: 9px;
     letter-spacing: .8px;
     color: #8fa4ca;
@@ -190,7 +205,6 @@ body {
 .tab.active {
     color: #78aaff;
     border-bottom-color: #78aaff;
-    background: transparent;
 }
 
 /* SECCIONES */
@@ -236,6 +250,23 @@ body {
 
 .status-message.success {
     color: #9be5b0;
+}
+
+.refresh-button {
+    color: #dce7ff;
+    text-decoration: none;
+    padding: 10px 17px;
+    border: 1px solid #26385d;
+    border-radius: 5px;
+    background: #111d37;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.refresh-button:hover {
+    background: #1c3158;
 }
 
 /* CLASIFICACIÓN */
@@ -455,185 +486,7 @@ tbody tr:hover {
     color: #8295bd;
 }
 
-/* MÓVIL */
-
-@media(max-width:750px) {
-    .competitions {
-        grid-template-columns: 1fr;
-    }
-
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .section {
-        padding: 15px;
-    }
-
-    .fixture {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .team.home,
-    .team.away {
-        justify-content: center;
-        text-align: center;
-    }
-}
-
-@media(max-width:600px) {
-    .page {
-        padding: 20px 12px 40px;
-    }
-
-    .title {
-        font-size: 18px;
-    }
-
-      .gtfl-logo {
-        width: 55px;
-        height: 55px;
-    }
-}
-/* =================================
-   NAVEGACIÓN PRINCIPAL GTFL - ATF
-================================= */
-
-.main-header {
-    width: 100%;
-    min-height: 60px;
-    padding: 0 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    background: #070d20;
-    border-bottom: 1px solid #263858;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.brand img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-}
-
-.main-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 27px;
-    height: 60px;
-}
-
-.main-nav a {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    position: relative;
-    color: #dce5f5;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
-    transition: .2s;
-}
-
-.main-nav a:hover {
-    color: #ffffff;
-}
-
-.main-nav a.active {
-    color: #ffffff;
-}
-
-.main-nav a.active::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: #78aaff;
-}
-
-.discord-button {
-    padding: 12px 17px;
-    border: 1px solid #8794b2;
-    border-radius: 3px;
-    color: white;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-    transition: .2s;
-}
-
-.discord-button:hover {
-    background: #172746;
-}
-
-.page {
-    max-width: 1250px;
-    padding-top: 30px;
-}
-
-/* NAVEGACIÓN EN MÓVIL */
-
-@media(max-width: 950px) {
-    .main-header {
-        flex-wrap: wrap;
-        justify-content: center;
-        padding: 10px 15px;
-        gap: 12px;
-    }
-
-    .main-nav {
-        order: 3;
-        width: 100%;
-        height: auto;
-        overflow-x: auto;
-        justify-content: flex-start;
-        gap: 22px;
-    }
-
-    .main-nav a {
-        min-height: 42px;
-    }
-
-    .discord-button {
-        margin-left: auto;
-    }
-}
-
-@media(max-width: 500px) {
-    .brand img {
-        width: 40px;
-        height: 40px;
-    }
-
-    .main-nav {
-        gap: 19px;
-    }
-
-    .main-nav a {
-        font-size: 11px;
-    }
-
-    .discord-button {
-        font-size: 9px;
-        padding: 10px;
-    }
-}
-/* =================================
-   COPA DEVILS
-================================= */
+/* COPA DEVILS */
 
 .devils-header {
     display: flex;
@@ -759,7 +612,35 @@ tbody tr:hover {
     letter-spacing: .5px;
 }
 
-@media(max-width: 850px) {
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+    .main-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px 15px;
+        gap: 12px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        height: auto;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 22px;
+    }
+
+    .main-nav a {
+        min-height: 42px;
+    }
+
+    .discord-button {
+        margin-left: auto;
+    }
+}
+
+@media(max-width:850px) {
     .devils-bracket {
         grid-template-columns: 1fr;
     }
@@ -768,10 +649,62 @@ tbody tr:hover {
         width: 100%;
     }
 }
+
+@media(max-width:750px) {
+    .competitions {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 15px;
+    }
+
+    .fixture {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .team.home,
+    .team.away {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media(max-width:500px) {
+    .brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .main-nav {
+        gap: 19px;
+    }
+
+    .main-nav a {
+        font-size: 11px;
+    }
+
+    .discord-button {
+        font-size: 9px;
+        padding: 10px;
+    }
+}
+
+@media(max-width:600px) {
+    .page {
+        padding: 20px 12px 40px;
+    }
+}
 </style>
 </head>
 
 <body>
+
 <header class="main-header">
     <a href="index.html" class="brand">
         <img src="logo.png" alt="GTFL">
@@ -779,145 +712,172 @@ tbody tr:hover {
 
     <nav class="main-nav">
         <a href="index.html">INICIO</a>
+        <a href="noticias.html">NOTICIAS</a>
         <a href="liga.html" class="active">LIGA</a>
         <a href="squadsheets.html">SQUADSHEETS</a>
-        <a href="palmares.html">PALMARÉS</a>
         <a href="reglamento.html">REGLAMENTO</a>
-        <a href="matchpitch.html">MATCH PITCH</a>
     </nav>
 
     <a href="https://discord.gg/dz94xTadxc"
        class="discord-button"
-       target="_blank">
+       target="_blank"
+       rel="noopener noreferrer">
         NUESTRO DISCORD
     </a>
 </header>
 
 <main class="page">
 
-<div class="competitions">
+    <div class="competitions">
 
-    <div class="competition active"
-         onclick="selectCompetition('copa-gtfl',this)">
-        <img src="copagtfl.png" class="competition-logo" alt="Copa GTFL">
-        <div class="competition-info">
-            <div class="competition-name">COPA GTFL</div>
-            <div class="competition-status">TEMPORADA 1</div>
-        </div>
-    </div>
-
-    <div class="competition"
-         onclick="selectCompetition('copa-devils',this)">
-        <img src="copadevils.png" class="competition-logo" alt="Copa Devils">
-        <div class="competition-info">
-            <div class="competition-name">COPA DEVILS</div>
-            <div class="competition-status">TEMPORADA 1</div>
-        </div>
-    </div>
-
-    <div class="competition"
-         onclick="selectCompetition('recopa-gtfl',this)">
-        <img src="recopagtfl.png" class="competition-logo" alt="Recopa GTFL">
-        <div class="competition-info">
-            <div class="competition-name">RECOPA GTFL</div>
-            <div class="competition-status">PENDIENTE DE RIVALES</div>
-        </div>
-    </div>
-
-</div>
-
-<nav class="tabs">
-<button class="tab active" onclick="showTab('copa-posiciones',this)">POSICIONES</button>
-<button class="tab" onclick="showTab('copa-fixtures',this)">FIXTURES</button>
-<button class="tab" onclick="showTab('copa-estadisticas',this)">ESTADÍSTICAS</button>
-</nav>
-
-<section id="copa-posiciones" class="section active">
-<h2 class="section-title">POSICIONES</h2>
-<p class="section-description">Copa GTFL · Temporada 1</p>
-<div id="standings-status" class="status-message">Cargando clasificación...</div>
-
-<div class="table-container">
-<table>
-<thead>
-<tr>
-<th>#</th><th>CLUB</th><th>PJ</th><th>G</th>
-<th>E</th><th>P</th><th>GF</th><th>GC</th>
-<th>DG</th><th>PTS</th>
-</tr>
-</thead>
-<tbody id="standings-body">
-<tr><td colspan="10">Cargando...</td></tr>
-</tbody>
-</table>
-</div>
-</section>
-
-<section id="copa-fixtures" class="section">
-<h2 class="section-title">FIXTURES</h2>
-<p class="section-description">Copa GTFL · Temporada 1</p>
-<div style="text-align:center;margin-bottom:18px">
-<button class="refresh-button" onclick="loadLeague()">ACTUALIZAR RESULTADOS</button>
-</div>
-<div id="fixtures-status" class="status-message">Cargando partidos...</div>
-<div id="fixtures-container"></div>
-</section>
-
-<section id="copa-estadisticas" class="section">
-<h2 class="section-title">ESTADÍSTICAS</h2>
-<p class="section-description">Estadísticas de la Copa GTFL · Temporada 1</p>
-<div class="stats-grid">
-<div class="stat-card"><h3>GOLEADORES</h3><p id="scorers-stat">Cargando...</p></div>
-<div class="stat-card"><h3>ASISTENCIAS</h3><p id="assists-stat">Cargando...</p></div>
-<div class="stat-card"><h3>TARJETAS</h3><p id="cards-stat">Cargando...</p></div>
-<div class="stat-card"><h3>PORTERÍAS A CERO</h3><p id="clean-stat">Cargando...</p></div>
-</div>
-</section>
-
-</div>
-
-<div id="copa-devils" class="competition-content">
-
-    <div class="devils-header">
-        <img src="copadevils.png" alt="Copa Devils">
-        <div>
-            <h2>COPA DEVILS</h2>
-            <p>TEMPORADA 1 · FASE ELIMINATORIA</p>
-        </div>
-    </div>
-
-    <div id="devils-status" class="status-message">
-        Cargando eliminatorias...
-    </div>
-
-    <div class="devils-bracket">
-
-        <div class="devils-round">
-            <h3>CUARTOS DE FINAL</h3>
-            <div id="devils-quarterfinals"></div>
+        <div class="competition active"
+             onclick="selectCompetition('copa-gtfl',this)">
+            <img src="copagtfl.png" class="competition-logo" alt="Copa GTFL">
+            <div class="competition-info">
+                <div class="competition-name">COPA GTFL</div>
+                <div class="competition-status">TEMPORADA 1</div>
+            </div>
         </div>
 
-        <div class="devils-round">
-            <h3>SEMIFINALES</h3>
-            <div id="devils-semifinals"></div>
+        <div class="competition"
+             onclick="selectCompetition('copa-devils',this)">
+            <img src="copadevils.png" class="competition-logo" alt="Copa Devils">
+            <div class="competition-info">
+                <div class="competition-name">COPA DEVILS</div>
+                <div class="competition-status">TEMPORADA 1</div>
+            </div>
         </div>
 
-        <div class="devils-round">
-            <h3>FINAL</h3>
-            <div id="devils-final"></div>
+        <div class="competition"
+             onclick="selectCompetition('recopa-gtfl',this)">
+            <img src="recopagtfl.png" class="competition-logo" alt="Recopa GTFL">
+            <div class="competition-info">
+                <div class="competition-name">RECOPA GTFL</div>
+                <div class="competition-status">PENDIENTE DE RIVALES</div>
+            </div>
         </div>
 
     </div>
 
-</div>
+    <div id="copa-gtfl" class="competition-content active">
 
-<div id="recopa-gtfl" class="competition-content">
-<div class="pending">
-<img src="recopagtfl.png" class="pending-logo" alt="Recopa GTFL">
-<h2>RECOPA GTFL</h2>
-<p>Pendiente de rivales</p>
-</div>
-</div>
+        <nav class="tabs">
+            <button class="tab active" onclick="showTab('copa-posiciones',this)">POSICIONES</button>
+            <button class="tab" onclick="showTab('copa-fixtures',this)">FIXTURES</button>
+            <button class="tab" onclick="showTab('copa-estadisticas',this)">ESTADÍSTICAS</button>
+        </nav>
+
+        <section id="copa-posiciones" class="section active">
+            <h2 class="section-title">POSICIONES</h2>
+            <p class="section-description">Copa GTFL · Temporada 1</p>
+            <div id="standings-status" class="status-message">Cargando clasificación...</div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>CLUB</th>
+                            <th>PJ</th>
+                            <th>G</th>
+                            <th>E</th>
+                            <th>P</th>
+                            <th>GF</th>
+                            <th>GC</th>
+                            <th>DG</th>
+                            <th>PTS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standings-body">
+                        <tr><td colspan="10">Cargando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="copa-fixtures" class="section">
+            <h2 class="section-title">FIXTURES</h2>
+            <p class="section-description">Copa GTFL · Temporada 1</p>
+
+            <div style="text-align:center;margin-bottom:18px">
+                <button class="refresh-button" onclick="loadLeague()">ACTUALIZAR RESULTADOS</button>
+            </div>
+
+            <div id="fixtures-status" class="status-message">Cargando partidos...</div>
+            <div id="fixtures-container"></div>
+        </section>
+
+        <section id="copa-estadisticas" class="section">
+            <h2 class="section-title">ESTADÍSTICAS</h2>
+            <p class="section-description">Estadísticas de la Copa GTFL · Temporada 1</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>GOLEADORES</h3>
+                    <p id="scorers-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>ASISTENCIAS</h3>
+                    <p id="assists-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>TARJETAS</h3>
+                    <p id="cards-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>PORTERÍAS A CERO</h3>
+                    <p id="clean-stat">Cargando...</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="copa-devils" class="competition-content">
+
+        <div class="devils-header">
+            <img src="copadevils.png" alt="Copa Devils">
+            <div>
+                <h2>COPA DEVILS</h2>
+                <p>TEMPORADA 1 · FASE ELIMINATORIA</p>
+            </div>
+        </div>
+
+        <div id="devils-status" class="status-message">
+            Cargando eliminatorias...
+        </div>
+
+        <div class="devils-bracket">
+
+            <div class="devils-round">
+                <h3>CUARTOS DE FINAL</h3>
+                <div id="devils-quarterfinals"></div>
+            </div>
+
+            <div class="devils-round">
+                <h3>SEMIFINALES</h3>
+                <div id="devils-semifinals"></div>
+            </div>
+
+            <div class="devils-round">
+                <h3>FINAL</h3>
+                <div id="devils-final"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="recopa-gtfl" class="competition-content">
+        <div class="pending">
+            <img src="recopagtfl.png" class="pending-logo" alt="Recopa GTFL">
+            <h2>RECOPA GTFL</h2>
+            <p>Pendiente de rivales</p>
+        </div>
+    </div>
 
 </main>
 
@@ -930,16 +890,16 @@ const SUPABASE_KEY = "sb_publishable_RNyNyZwdHnLA58Lr6B8XGA_f0wk9yA0";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const clubLogos = {
-"AD Ceuta":"ceuta.png",
-"Athletic Club":"athletic.png",
-"FC Barcelona":"barcelona.png",
-"Málaga FC":"malaga.png",
-"Málaga CF":"malaga.png",
-"Real Madrid":"madrid.png",
-"Real Zaragoza":"zaragoza.png",
-"Deportivo de La Coruña":"depor.png",
-"RC Deportivo":"depor.png",
-"Racing de Santander":"racing.png"
+    "AD Ceuta": "ceuta.png",
+    "Athletic Club": "athletic.png",
+    "FC Barcelona": "barcelona.png",
+    "Málaga FC": "malaga.png",
+    "Málaga CF": "malaga.png",
+    "Real Madrid": "madrid.png",
+    "Real Zaragoza": "zaragoza.png",
+    "Deportivo de La Coruña": "depor.png",
+    "RC Deportivo": "depor.png",
+    "Racing de Santander": "racing.png"
 };
 
 let clubs = [];
@@ -948,470 +908,521 @@ let reports = [];
 let events = [];
 let players = [];
 
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-}[char]));
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    }[char]));
 }
 
-function logoForClub(name){
-return clubLogos[name]||"logo.png";
+function logoForClub(name) {
+    return clubLogos[name] || "logo.png";
 }
 
-function formatDate(date){
-if(!date)return "Fecha pendiente";
-const p=String(date).split("-");
-return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:escapeHTML(date);
+function formatDate(date) {
+    if (!date) return "Fecha pendiente";
+
+    const p = String(date).split("-");
+
+    return p.length === 3
+        ? `${p[2]}/${p[1]}/${p[0]}`
+        : escapeHTML(date);
 }
 
-function setStatus(id,message,type=""){
-const el=document.getElementById(id);
-if(!el)return;
-el.textContent=message;
-el.className="status-message"+(type?" "+type:"");
+function setStatus(id, message, type = "") {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    el.textContent = message;
+    el.className = "status-message" + (type ? " " + type : "");
 }
 
-function getApprovedReport(fixtureId){
-return reports.find(r=>String(r.fixture_id)===String(fixtureId))||null;
+function getApprovedReport(fixtureId) {
+    return reports.find(r =>
+        String(r.fixture_id) === String(fixtureId)
+    ) || null;
 }
 
-function findClub(id){
-return clubs.find(c=>String(c.id)===String(id))||null;
+function findClub(id) {
+    return clubs.find(c =>
+        String(c.id) === String(id)
+    ) || null;
 }
 
-function playerName(id){
-const p=players.find(x=>String(x.id)===String(id));
-if(!p)return "Jugador";
+function playerName(id) {
+    const p = players.find(x =>
+        String(x.id) === String(id)
+    );
 
-return p.roblox_display_name||
-p.display_name||
-p.username||
-p.roblox_username||
-p.player_name||
-p.name||
-"Jugador";
+    if (!p) return "Jugador";
+
+    return p.roblox_display_name ||
+        p.display_name ||
+        p.username ||
+        p.roblox_username ||
+        p.player_name ||
+        p.name ||
+        "Jugador";
 }
 
 /* RESULTADO OFICIAL, INCLUYENDO FFT */
-function getOfficialScore(report){
-const homeFFT=report.fft_home===true;
-const awayFFT=report.fft_away===true;
 
-if(homeFFT&&awayFFT)return {home:0,away:0};
-if(homeFFT)return {home:0,away:3};
-if(awayFFT)return {home:3,away:0};
+function getOfficialScore(report) {
+    const homeFFT = report.fft_home === true;
+    const awayFFT = report.fft_away === true;
 
-return {
-home:Number(report.home_score??0),
-away:Number(report.away_score??0)
-};
+    if (homeFFT && awayFFT) {
+        return { home: 0, away: 0 };
+    }
+
+    if (homeFFT) {
+        return { home: 0, away: 3 };
+    }
+
+    if (awayFFT) {
+        return { home: 3, away: 0 };
+    }
+
+    return {
+        home: Number(report.home_score ?? 0),
+        away: Number(report.away_score ?? 0)
+    };
 }
 
 /* CARGAR DATOS */
-async function loadLeague(){
 
-setStatus("standings-status","Cargando clasificación...");
-setStatus("fixtures-status","Cargando partidos...");
+async function loadLeague() {
+    setStatus("standings-status", "Cargando clasificación...");
+    setStatus("fixtures-status", "Cargando partidos...");
 
-try{
+    try {
+        const [clubsRes, fixturesRes] = await Promise.all([
+            supabase
+                .from("clubs")
+                .select("id,name")
+                .order("id", { ascending: true }),
 
-const [clubsRes,fixturesRes]=await Promise.all([
-supabase.from("clubs").select("id,name").order("id",{ascending:true}),
-supabase.from("fixtures")
-.select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
-.order("id",{ascending:true})
-]);
+            supabase
+                .from("fixtures")
+                .select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
+                .order("id", { ascending: true })
+        ]);
 
-if(clubsRes.error)throw clubsRes.error;
-if(fixturesRes.error)throw fixturesRes.error;
+        if (clubsRes.error) throw clubsRes.error;
+        if (fixturesRes.error) throw fixturesRes.error;
 
-clubs=clubsRes.data||[];
+        clubs = clubsRes.data || [];
 
-const copaFixtures=(fixturesRes.data||[]).filter(f=>{
-const competition=String(f.competition||"").trim().toLowerCase();
-return competition.includes("copa")&&competition.includes("gtfl");
-});
+        const copaFixtures = (fixturesRes.data || []).filter(f => {
+            const competition = String(f.competition || "").trim().toLowerCase();
+            return competition.includes("copa") && competition.includes("gtfl");
+        });
 
-/* ELIMINAR DUPLICADOS */
-const uniqueFixtures=new Map();
+        /* ELIMINAR DUPLICADOS */
 
-copaFixtures.forEach(f=>{
-const key=[f.jornada,f.home_club_id,f.away_club_id].join("-");
-if(!uniqueFixtures.has(key))uniqueFixtures.set(key,f);
-});
+        const uniqueFixtures = new Map();
 
-fixtures=[...uniqueFixtures.values()];
+        copaFixtures.forEach(f => {
+            const key = [f.jornada, f.home_club_id, f.away_club_id].join("-");
 
-/* ACTAS APROBADAS */
-const reportsRes=await supabase
-.from("public_approved_match_reports")
-.select("id,fixture_id,home_score,away_score,fft_home,fft_away")
-.order("id",{ascending:false});
+            if (!uniqueFixtures.has(key)) {
+                uniqueFixtures.set(key, f);
+            }
+        });
 
-if(reportsRes.error)throw reportsRes.error;
+        fixtures = [...uniqueFixtures.values()];
 
-const latestReports=new Map();
+        /* ACTAS APROBADAS */
 
-(reportsRes.data||[]).forEach(r=>{
-const key=String(r.fixture_id);
-if(!latestReports.has(key))latestReports.set(key,r);
-});
+        const reportsRes = await supabase
+            .from("public_approved_match_reports")
+            .select("id,fixture_id,home_score,away_score,fft_home,fft_away")
+            .order("id", { ascending: false });
 
-reports=[...latestReports.values()];
+        if (reportsRes.error) throw reportsRes.error;
 
-/* EVENTOS Y JUGADORES */
-const [eventRes,playerRes]=await Promise.all([
-supabase.from("public_approved_match_events")
-.select("id,report_id,fixture_id,event_type,minute,player_id,club_id,assist_player_id,stoppage_time,own_goal"),
-supabase.from("players").select("*")
-]);
+        const latestReports = new Map();
 
-/* LAS ESTADÍSTICAS NO DEBEN BLOQUEAR LA CLASIFICACIÓN */
-events=eventRes.error?[]:(eventRes.data||[]);
-players=playerRes.error?[]:(playerRes.data||[]);
+        (reportsRes.data || []).forEach(r => {
+            const key = String(r.fixture_id);
 
-renderStandings();
-renderFixtures();
-renderStatistics();
-await loadCopaDevils();
-setStatus("standings-status",
-`Clasificación actualizada. ${clubs.length} clubes cargados.`,
-"success");
+            if (!latestReports.has(key)) {
+                latestReports.set(key, r);
+            }
+        });
 
-setStatus("fixtures-status",
-`${fixtures.length} partidos de Copa GTFL cargados.`,
-"success");
+        reports = [...latestReports.values()];
 
-}catch(error){
+        /* EVENTOS Y JUGADORES */
 
-console.error("Error cargando GTFL:",error);
+        const [eventRes, playerRes] = await Promise.all([
+            supabase
+                .from("public_approved_match_events")
+                .select("id,report_id,fixture_id,event_type,minute,player_id,club_id,assist_player_id,stoppage_time,own_goal"),
 
-const msg=error?.message||"Error desconocido al conectar con Supabase.";
+            supabase
+                .from("players")
+                .select("*")
+        ]);
 
-setStatus("standings-status","Error: "+msg,"error");
-setStatus("fixtures-status","Error: "+msg,"error");
+        /* LAS ESTADÍSTICAS NO DEBEN BLOQUEAR LA CLASIFICACIÓN */
 
-document.getElementById("standings-body").innerHTML=
-'<tr><td colspan="10">No se pudieron cargar los datos.</td></tr>';
+        events = eventRes.error ? [] : (eventRes.data || []);
+        players = playerRes.error ? [] : (playerRes.data || []);
 
-document.getElementById("fixtures-container").innerHTML="";
+        renderStandings();
+        renderFixtures();
+        renderStatistics();
 
-document.getElementById("scorers-stat").textContent="No se pudieron cargar las estadísticas.";
-document.getElementById("assists-stat").textContent="No se pudieron cargar las estadísticas.";
-document.getElementById("cards-stat").textContent="No se pudieron cargar las estadísticas.";
-document.getElementById("clean-stat").textContent="No se pudieron cargar las estadísticas.";
-}
+        await loadCopaDevils();
+
+        setStatus(
+            "standings-status",
+            `Clasificación actualizada. ${clubs.length} clubes cargados.`,
+            "success"
+        );
+
+        setStatus(
+            "fixtures-status",
+            `${fixtures.length} partidos de Copa GTFL cargados.`,
+            "success"
+        );
+
+    } catch (error) {
+        console.error("Error cargando GTFL:", error);
+
+        const msg = error?.message || "Error desconocido al conectar con Supabase.";
+
+        setStatus("standings-status", "Error: " + msg, "error");
+        setStatus("fixtures-status", "Error: " + msg, "error");
+
+        document.getElementById("standings-body").innerHTML =
+            '<tr><td colspan="10">No se pudieron cargar los datos.</td></tr>';
+
+        document.getElementById("fixtures-container").innerHTML = "";
+
+        document.getElementById("scorers-stat").textContent =
+            "No se pudieron cargar las estadísticas.";
+
+        document.getElementById("assists-stat").textContent =
+            "No se pudieron cargar las estadísticas.";
+
+        document.getElementById("cards-stat").textContent =
+            "No se pudieron cargar las estadísticas.";
+
+        document.getElementById("clean-stat").textContent =
+            "No se pudieron cargar las estadísticas.";
+    }
 }
 
 /* CLASIFICACIÓN */
-function renderStandings(){
 
-const body=document.getElementById("standings-body");
+function renderStandings() {
+    const body = document.getElementById("standings-body");
 
-if(!clubs.length){
-body.innerHTML='<tr><td colspan="10">No hay clubes registrados.</td></tr>';
-return;
-}
+    if (!clubs.length) {
+        body.innerHTML = '<tr><td colspan="10">No hay clubes registrados.</td></tr>';
+        return;
+    }
 
-const table=new Map();
+    const table = new Map();
 
-clubs.forEach(c=>table.set(String(c.id),{
-club:c,
-played:0,
-won:0,
-drawn:0,
-lost:0,
-gf:0,
-ga:0,
-points:0,
-sanctions:0
-}));
+    clubs.forEach(c => table.set(String(c.id), {
+        club: c,
+        played: 0,
+        won: 0,
+        drawn: 0,
+        lost: 0,
+        gf: 0,
+        ga: 0,
+        points: 0,
+        sanctions: 0
+    }));
 
-fixtures.forEach(f=>{
+    fixtures.forEach(f => {
+        const r = getApprovedReport(f.id);
+        if (!r) return;
 
-const r=getApprovedReport(f.id);
-if(!r)return;
+        const home = table.get(String(f.home_club_id));
+        const away = table.get(String(f.away_club_id));
 
-const home=table.get(String(f.home_club_id));
-const away=table.get(String(f.away_club_id));
+        if (!home || !away) return;
 
-if(!home||!away)return;
+        const score = getOfficialScore(r);
+        const hs = score.home;
+        const as = score.away;
 
-const score=getOfficialScore(r);
-const hs=score.home;
-const as=score.away;
+        home.played++;
+        away.played++;
 
-home.played++;
-away.played++;
+        home.gf += hs;
+        away.gf += as;
 
-home.gf+=hs;
-away.gf+=as;
+        /* 3 GOLES EN CONTRA PARA CADA EQUIPO SANCIONADO */
 
-/* 3 GOLES EN CONTRA PARA CADA EQUIPO SANCIONADO */
-home.ga+=r.fft_home===true?3:as;
-away.ga+=r.fft_away===true?3:hs;
+        home.ga += r.fft_home === true ? 3 : as;
+        away.ga += r.fft_away === true ? 3 : hs;
 
-/* DOBLE FFT: AMBOS PIERDEN Y NO SUMAN PUNTOS DE EMPATE */
-if(r.fft_home===true&&r.fft_away===true){
+        /* DOBLE FFT: AMBOS PIERDEN Y NO SUMAN PUNTOS DE EMPATE */
 
-home.lost++;
-away.lost++;
+        if (r.fft_home === true && r.fft_away === true) {
+            home.lost++;
+            away.lost++;
 
-home.sanctions++;
-away.sanctions++;
+            home.sanctions++;
+            away.sanctions++;
 
-home.points--;
-away.points--;
+            home.points--;
+            away.points--;
 
-}else{
+        } else {
+            if (hs > as) {
+                home.won++;
+                away.lost++;
+                home.points += 3;
 
-if(hs>as){
-home.won++;
-away.lost++;
-home.points+=3;
+            } else if (hs < as) {
+                away.won++;
+                home.lost++;
+                away.points += 3;
 
-}else if(hs<as){
-away.won++;
-home.lost++;
-away.points+=3;
+            } else {
+                home.drawn++;
+                away.drawn++;
+                home.points++;
+                away.points++;
+            }
 
-}else{
-home.drawn++;
-away.drawn++;
-home.points++;
-away.points++;
-}
+            /* RESTAR UN PUNTO AL SANCIONADO */
 
-/* RESTAR UN PUNTO AL SANCIONADO */
-if(r.fft_home===true){
-home.sanctions++;
-home.points--;
-}
+            if (r.fft_home === true) {
+                home.sanctions++;
+                home.points--;
+            }
 
-if(r.fft_away===true){
-away.sanctions++;
-away.points--;
-}
+            if (r.fft_away === true) {
+                away.sanctions++;
+                away.points--;
+            }
+        }
+    });
 
-}
+    const ranking = [...table.values()].sort((a, b) =>
+        b.points - a.points ||
+        (b.gf - b.ga) - (a.gf - a.ga) ||
+        b.gf - a.gf ||
+        b.won - a.won ||
+        a.club.name.localeCompare(b.club.name)
+    );
 
-});
+    body.innerHTML = ranking.map((t, i) => {
+        const diff = t.gf - t.ga;
 
-const ranking=[...table.values()].sort((a,b)=>
-b.points-a.points||
-(b.gf-b.ga)-(a.gf-a.ga)||
-b.gf-a.gf||
-b.won-a.won||
-a.club.name.localeCompare(b.club.name)
-);
-
-body.innerHTML=ranking.map((t,i)=>{
-
-const diff=t.gf-t.ga;
-
-return `<tr>
-<td class="position">${i+1}</td>
-<td>
-<div class="club">
-<img src="${escapeHTML(logoForClub(t.club.name))}" class="club-logo" alt="">
-${escapeHTML(t.club.name)}
-${t.sanctions?`<span class="fft-count" title="Sanciones FFT">-${t.sanctions}</span>`:""}
-</div>
-</td>
-<td>${t.played}</td>
-<td>${t.won}</td>
-<td>${t.drawn}</td>
-<td>${t.lost}</td>
-<td>${t.gf}</td>
-<td>${t.ga}</td>
-<td>${diff>0?"+":""}${diff}</td>
-<td class="points ${t.points<0?"negative-points":""}">${t.points}</td>
-</tr>`;
-
-}).join("");
-
+        return `<tr>
+            <td class="position">${i + 1}</td>
+            <td>
+                <div class="club">
+                    <img src="${escapeHTML(logoForClub(t.club.name))}" class="club-logo" alt="">
+                    ${escapeHTML(t.club.name)}
+                    ${t.sanctions ? `<span class="fft-count" title="Sanciones FFT">-${t.sanctions}</span>` : ""}
+                </div>
+            </td>
+            <td>${t.played}</td>
+            <td>${t.won}</td>
+            <td>${t.drawn}</td>
+            <td>${t.lost}</td>
+            <td>${t.gf}</td>
+            <td>${t.ga}</td>
+            <td>${diff > 0 ? "+" : ""}${diff}</td>
+            <td class="points ${t.points < 0 ? "negative-points" : ""}">${t.points}</td>
+        </tr>`;
+    }).join("");
 }
 
 /* FIXTURES */
-function renderFixtures(){
 
-const container=document.getElementById("fixtures-container");
+function renderFixtures() {
+    const container = document.getElementById("fixtures-container");
 
-if(!fixtures.length){
-container.innerHTML='<div class="status-message">No hay partidos de Copa GTFL registrados.</div>';
-return;
-}
+    if (!fixtures.length) {
+        container.innerHTML = '<div class="status-message">No hay partidos de Copa GTFL registrados.</div>';
+        return;
+    }
 
-const grouped={};
+    const grouped = {};
 
-fixtures.forEach(f=>{
+    fixtures.forEach(f => {
+        const n = f.jornada ?? "Sin jornada";
 
-const n=f.jornada??"Sin jornada";
+        if (!grouped[n]) {
+            grouped[n] = {
+                number: n,
+                date: f.match_date,
+                matches: []
+            };
+        }
 
-if(!grouped[n]){
-grouped[n]={number:n,date:f.match_date,matches:[]};
-}
+        if (!grouped[n].date && f.match_date) {
+            grouped[n].date = f.match_date;
+        }
 
-if(!grouped[n].date&&f.match_date){
-grouped[n].date=f.match_date;
-}
+        grouped[n].matches.push(f);
+    });
 
-grouped[n].matches.push(f);
+    container.innerHTML = Object.values(grouped)
+        .sort((a, b) => Number(a.number) - Number(b.number))
+        .map(day => {
+            const matches = day.matches.map(f => {
+                const home = findClub(f.home_club_id);
+                const away = findClub(f.away_club_id);
 
-});
+                const hn = home?.name || "Equipo local";
+                const an = away?.name || "Equipo visitante";
 
-container.innerHTML=Object.values(grouped)
-.sort((a,b)=>Number(a.number)-Number(b.number))
-.map(day=>{
+                const r = getApprovedReport(f.id);
 
-const matches=day.matches.map(f=>{
+                let score = '<div class="score unplayed">VS</div>';
 
-const home=findClub(f.home_club_id);
-const away=findClub(f.away_club_id);
+                if (r) {
+                    const official = getOfficialScore(r);
 
-const hn=home?.name||"Equipo local";
-const an=away?.name||"Equipo visitante";
+                    let fft = "";
 
-const r=getApprovedReport(f.id);
+                    if (r.fft_home && r.fft_away) {
+                        fft = "FFT ambos equipos";
+                    } else if (r.fft_home) {
+                        fft = "FFT equipo local";
+                    } else if (r.fft_away) {
+                        fft = "FFT equipo visitante";
+                    }
 
-let score='<div class="score unplayed">VS</div>';
+                    score = `<div class="score">
+                        ${official.home} - ${official.away}
+                        <span class="result-label">RESULTADO OFICIAL</span>
+                        ${fft ? `<span class="fft-label">${fft}</span>` : ""}
+                    </div>`;
+                }
 
-if(r){
+                return `<div class="fixture">
+                    <div class="team home">
+                        ${escapeHTML(hn)}
+                        <img src="${escapeHTML(logoForClub(hn))}" class="fixture-logo" alt="">
+                    </div>
+                    ${score}
+                    <div class="team away">
+                        <img src="${escapeHTML(logoForClub(an))}" class="fixture-logo" alt="">
+                        ${escapeHTML(an)}
+                    </div>
+                </div>`;
+            }).join("");
 
-const official=getOfficialScore(r);
-
-let fft="";
-
-if(r.fft_home&&r.fft_away)fft="FFT ambos equipos";
-else if(r.fft_home)fft="FFT equipo local";
-else if(r.fft_away)fft="FFT equipo visitante";
-
-score=`<div class="score">
-${official.home} - ${official.away}
-<span class="result-label">RESULTADO OFICIAL</span>
-${fft?`<span class="fft-label">${fft}</span>`:""}
-</div>`;
-
-}
-
-return `<div class="fixture">
-<div class="team home">
-${escapeHTML(hn)}
-<img src="${escapeHTML(logoForClub(hn))}" class="fixture-logo" alt="">
-</div>
-${score}
-<div class="team away">
-<img src="${escapeHTML(logoForClub(an))}" class="fixture-logo" alt="">
-${escapeHTML(an)}
-</div>
-</div>`;
-
-}).join("");
-
-return `<div class="matchday">
-<div class="matchday-title">JORNADA ${escapeHTML(day.number)}</div>
-<div class="matchday-date">${formatDate(day.date)}</div>
-${matches}
-</div>`;
-
-}).join("");
-
+            return `<div class="matchday">
+                <div class="matchday-title">JORNADA ${escapeHTML(day.number)}</div>
+                <div class="matchday-date">${formatDate(day.date)}</div>
+                ${matches}
+            </div>`;
+        }).join("");
 }
 
 /* ESTADÍSTICAS */
-function renderStatistics(){
 
-const approvedReportIds=new Set(reports.map(r=>String(r.id)));
+function renderStatistics() {
+    const approvedReportIds = new Set(
+        reports.map(r => String(r.id))
+    );
 
-const relevant=events.filter(e=>
-e.report_id!=null&&approvedReportIds.has(String(e.report_id))
-);
+    const relevant = events.filter(e =>
+        e.report_id != null &&
+        approvedReportIds.has(String(e.report_id))
+    );
 
-const goals=new Map();
-const assists=new Map();
-const cards=new Map();
+    const goals = new Map();
+    const assists = new Map();
+    const cards = new Map();
 
-function add(map,id){
-if(id==null)return;
-map.set(String(id),(map.get(String(id))||0)+1);
+    function add(map, id) {
+        if (id == null) return;
+
+        map.set(
+            String(id),
+            (map.get(String(id)) || 0) + 1
+        );
+    }
+
+    relevant.forEach(e => {
+        const type = String(e.event_type || "").toLowerCase();
+
+        if (type === "goal" || type === "gol") {
+            if (e.own_goal !== true) add(goals, e.player_id);
+            if (e.assist_player_id) add(assists, e.assist_player_id);
+
+        } else if (
+            type.includes("yellow") ||
+            type.includes("amarilla") ||
+            type.includes("red") ||
+            type.includes("roja")
+        ) {
+            add(cards, e.player_id);
+        }
+    });
+
+    function ranking(map) {
+        return [...map.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 10)
+            .map(([id, n], i) =>
+                `${i + 1}. ${escapeHTML(playerName(id))}: ${n}`
+            )
+            .join(" | ") || "Todavía no hay datos registrados.";
+    }
+
+    document.getElementById("scorers-stat").textContent = ranking(goals);
+    document.getElementById("assists-stat").textContent = ranking(assists);
+    document.getElementById("cards-stat").textContent = ranking(cards);
+
+    /* PORTERÍAS A CERO */
+
+    const cleanMap = new Map();
+
+    fixtures.forEach(f => {
+        const r = getApprovedReport(f.id);
+        if (!r) return;
+
+        const score = getOfficialScore(r);
+
+        /* EL EQUIPO SANCIONADO NO PUEDE CONSEGUIR PORTERÍA A CERO */
+
+        if (!r.fft_home && score.away === 0) {
+            cleanMap.set(
+                String(f.home_club_id),
+                (cleanMap.get(String(f.home_club_id)) || 0) + 1
+            );
+        }
+
+        if (!r.fft_away && score.home === 0) {
+            cleanMap.set(
+                String(f.away_club_id),
+                (cleanMap.get(String(f.away_club_id)) || 0) + 1
+            );
+        }
+    });
+
+    const cleanText = [...cleanMap.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([id, n], i) => {
+            const c = findClub(id);
+            return `${i + 1}. ${escapeHTML(c?.name || "Club")}: ${n}`;
+        })
+        .join(" | ");
+
+    document.getElementById("clean-stat").textContent =
+        cleanText || "Todavía no hay porterías a cero.";
 }
 
-relevant.forEach(e=>{
-
-const type=String(e.event_type||"").toLowerCase();
-
-if(type==="goal"||type==="gol"){
-
-if(e.own_goal!==true)add(goals,e.player_id);
-if(e.assist_player_id)add(assists,e.assist_player_id);
-
-}else if(
-type.includes("yellow")||
-type.includes("amarilla")||
-type.includes("red")||
-type.includes("roja")
-){
-
-add(cards,e.player_id);
-
-}
-
-});
-
-function ranking(map){
-return [...map.entries()]
-.sort((a,b)=>b[1]-a[1])
-.slice(0,10)
-.map(([id,n],i)=>`${i+1}. ${escapeHTML(playerName(id))}: ${n}`)
-.join(" | ")||"Todavía no hay datos registrados.";
-}
-
-document.getElementById("scorers-stat").textContent=ranking(goals);
-document.getElementById("assists-stat").textContent=ranking(assists);
-document.getElementById("cards-stat").textContent=ranking(cards);
-
-/* PORTERÍAS A CERO */
-const cleanMap=new Map();
-
-fixtures.forEach(f=>{
-
-const r=getApprovedReport(f.id);
-if(!r)return;
-
-const score=getOfficialScore(r);
-
-/* EL EQUIPO SANCIONADO NO PUEDE CONSEGUIR PORTERÍA A CERO */
-if(!r.fft_home&&score.away===0){
-cleanMap.set(
-String(f.home_club_id),
-(cleanMap.get(String(f.home_club_id))||0)+1
-);
-}
-
-if(!r.fft_away&&score.home===0){
-cleanMap.set(
-String(f.away_club_id),
-(cleanMap.get(String(f.away_club_id))||0)+1
-);
-}
-
-});
-
-const cleanText=[...cleanMap.entries()]
-.sort((a,b)=>b[1]-a[1])
-.map(([id,n],i)=>{
-const c=findClub(id);
-return `${i+1}. ${escapeHTML(c?.name||"Club")}: ${n}`;
-})
-.join(" | ");
-
-document.getElementById("clean-stat").textContent=
-cleanText||"Todavía no hay porterías a cero.";
-
-}
-// ===============================
-// COPA DEVILS
-// ===============================
+/* COPA DEVILS */
 
 function renderDevilsMatch(match) {
     const home = findClub(match.home_club_id);
@@ -1425,25 +1436,28 @@ function renderDevilsMatch(match) {
 
     const played = match.played === true;
 
-    const homeWinner = played && Number(match.home_score) > Number(match.away_score);
-    const awayWinner = played && Number(match.away_score) > Number(match.home_score);
+    const homeWinner = played &&
+        Number(match.home_score) > Number(match.away_score);
+
+    const awayWinner = played &&
+        Number(match.away_score) > Number(match.home_score);
 
     return `
         <div class="devils-match">
             <div class="devils-team ${homeWinner ? "winner" : ""} ${!home ? "pending-team" : ""}">
                 <div class="devils-team-info">
                     <img src="${homeLogo}" alt="">
-                    <span class="devils-team-name">${homeName}</span>
+                    <span class="devils-team-name">${escapeHTML(homeName)}</span>
                 </div>
-                <span class="devils-score">${played ? match.home_score : "-"}</span>
+                <span class="devils-score">${played ? escapeHTML(match.home_score) : "-"}</span>
             </div>
 
             <div class="devils-team ${awayWinner ? "winner" : ""} ${!away ? "pending-team" : ""}">
                 <div class="devils-team-info">
                     <img src="${awayLogo}" alt="">
-                    <span class="devils-team-name">${awayName}</span>
+                    <span class="devils-team-name">${escapeHTML(awayName)}</span>
                 </div>
-                <span class="devils-score">${played ? match.away_score : "-"}</span>
+                <span class="devils-score">${played ? escapeHTML(match.away_score) : "-"}</span>
             </div>
 
             <div class="devils-match-status">
@@ -1482,8 +1496,7 @@ async function loadCopaDevils() {
             .filter(m => m.round === "semifinales")
             .sort((a, b) => a.match_number - b.match_number);
 
-        const final = matches
-            .filter(m => m.round === "final");
+        const final = matches.filter(m => m.round === "final");
 
         document.getElementById("devils-quarterfinals").innerHTML =
             quarters.length
@@ -1507,40 +1520,45 @@ async function loadCopaDevils() {
         setStatus("devils-status", "No se pudo cargar el cuadro de Copa Devils.", "error");
     }
 }
+
 /* CAMBIAR COMPETICIÓN */
-window.selectCompetition=function(id,button){
 
-document.querySelectorAll(".competition-content")
-.forEach(x=>x.classList.remove("active"));
+window.selectCompetition = function(id, button) {
+    document.querySelectorAll(".competition-content")
+        .forEach(x => x.classList.remove("active"));
 
-document.querySelectorAll(".competition")
-.forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll(".competition")
+        .forEach(x => x.classList.remove("active"));
 
-document.getElementById(id).classList.add("active");
-button.classList.add("active");
-if (id === "copa-devils") loadCopaDevils();
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
+
+    if (id === "copa-devils") {
+        loadCopaDevils();
+    }
 };
 
 /* CAMBIAR PESTAÑA */
-window.showTab=function(id,button){
 
-const parent=button.closest(".competition-content");
+window.showTab = function(id, button) {
+    const parent = button.closest(".competition-content");
 
-parent.querySelectorAll(".section")
-.forEach(x=>x.classList.remove("active"));
+    parent.querySelectorAll(".section")
+        .forEach(x => x.classList.remove("active"));
 
-parent.querySelectorAll(".tab")
-.forEach(x=>x.classList.remove("active"));
+    parent.querySelectorAll(".tab")
+        .forEach(x => x.classList.remove("active"));
 
-document.getElementById(id).classList.add("active");
-button.classList.add("active");
-
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
 };
 
 /* ACTUALIZAR MANUALMENTE */
-window.loadLeague=loadLeague;
+
+window.loadLeague = loadLeague;
 
 /* CARGA INICIAL */
+
 loadLeague();
 
 </script>
