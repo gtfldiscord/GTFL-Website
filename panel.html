@@ -6,657 +6,522 @@
 <title>GTFL | Panel Privado</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+    --bg:#080d18;
+    --sidebar:#0c1423;
+    --panel:#111c2e;
+    --panel-light:#17243a;
+    --border:#263650;
+    --blue:#3987f6;
+    --blue-light:#60a5fa;
+    --text:#f1f5f9;
+    --muted:#94a3b8;
+    --green:#16a34a;
+    --red:#b91c1c;
 }
 
-:root {
-    --bg: #080d18;
-    --sidebar: #0c1423;
-    --panel: #111c2e;
-    --panel-light: #17243a;
-    --border: #263650;
-    --blue: #3987f6;
-    --blue-light: #60a5fa;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --green: #16a34a;
-    --red: #b91c1c;
+body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
 }
 
-body {
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
+button{
+    border:0;
+    border-radius:7px;
+    padding:11px 15px;
+    background:var(--blue);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.18s;
 }
 
-button {
-    border: 0;
-    border-radius: 7px;
-    padding: 11px 15px;
-    background: var(--blue);
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .18s;
+button:hover{filter:brightness(1.13);transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+input,select,textarea{
+    width:100%;
+    min-width:0;
+    margin-top:8px;
+    padding:11px;
+    border:1px solid #354761;
+    border-radius:7px;
+    background:#0a1322;
+    color:white;
+    font-family:Arial,sans-serif;
 }
 
-button:hover {
-    filter: brightness(1.13);
-    transform: translateY(-1px);
-}
-
-button:disabled {
-    opacity: .45;
-    cursor: not-allowed;
-    transform: none;
-}
-
-input,
-select,
-textarea {
-    width: 100%;
-    min-width: 0;
-    margin-top: 8px;
-    padding: 11px;
-    border: 1px solid #354761;
-    border-radius: 7px;
-    background: #0a1322;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-textarea {
-    min-height: 100px;
-    resize: vertical;
-    line-height: 1.5;
-}
-
-.hidden {
-    display: none !important;
-}
+textarea{min-height:100px;resize:vertical;line-height:1.5}
+.hidden{display:none!important}
 
 /* LOGIN */
 
-#loginScreen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background:
-        radial-gradient(ellipse at top, rgba(38, 100, 190, .18), transparent 55%),
-        var(--bg);
+#loginScreen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:radial-gradient(ellipse at top,rgba(38,100,190,.18),transparent 55%),var(--bg);
 }
 
-.login-card {
-    width: 100%;
-    max-width: 440px;
-    padding: 38px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 20px 70px rgba(0,0,0,.3);
+.login-card{
+    width:100%;
+    max-width:440px;
+    padding:38px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 20px 70px rgba(0,0,0,.3);
 }
 
-.login-logo {
-    width: 90px;
-    height: 90px;
-    object-fit: contain;
-    margin-bottom: 15px;
+.login-logo{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+    margin-bottom:15px;
 }
 
-.login-card h1 {
-    font-size: 29px;
-    letter-spacing: 2px;
-    color: white;
+.login-card h1{font-size:29px;letter-spacing:2px;color:white}
+.login-card h2{margin-top:8px;color:var(--blue-light);font-size:16px}
+.login-card p{margin:15px 0;color:var(--muted);line-height:1.5}
+#login{width:100%;margin-top:15px;padding:14px;background:#5865f2}
+
+#loginStatus{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.5;
+    margin-top:12px;
 }
 
-.login-card h2 {
-    margin-top: 8px;
-    color: var(--blue-light);
-    font-size: 16px;
+/* ESTRUCTURA */
+
+#privatePanel{min-height:100vh}
+
+.app-shell{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:245px minmax(0,1fr);
 }
 
-.login-card p {
-    margin: 15px 0;
-    color: var(--muted);
-    line-height: 1.5;
+.sidebar{
+    position:sticky;
+    top:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    padding:22px 15px;
+    background:var(--sidebar);
+    border-right:1px solid var(--border);
 }
 
-#login {
-    width: 100%;
-    margin-top: 15px;
-    padding: 14px;
-    background: #5865f2;
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:4px 8px 25px;
+    border-bottom:1px solid var(--border);
 }
 
-#status {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.5;
-    margin-top: 12px;
+.brand img{
+    width:48px;
+    height:48px;
+    object-fit:contain;
 }
 
-/* ESTRUCTURA PRINCIPAL */
+.brand-title{font-size:17px;font-weight:900;letter-spacing:1.5px}
+.brand-subtitle{margin-top:4px;color:var(--muted);font-size:10px;letter-spacing:1px}
 
-#privatePanel {
-    min-height: 100vh;
+.sidebar-label{
+    margin:27px 10px 10px;
+    color:#64748b;
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
 }
 
-.app-shell {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 245px minmax(0, 1fr);
+.tabs{display:flex;flex-direction:column;gap:6px}
+
+.tabs button{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:13px 12px;
+    background:transparent;
+    color:#a9b8cc;
+    text-align:left;
+    font-size:13px;
+    border-radius:7px;
 }
 
-.sidebar {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    padding: 22px 15px;
-    background: var(--sidebar);
-    border-right: 1px solid var(--border);
+.tabs button:hover{background:#17243a;color:white;transform:none}
+
+.tabs button.active{
+    background:rgba(57,135,246,.16);
+    color:#75b2ff;
+    box-shadow:inset 3px 0 var(--blue);
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 4px 8px 25px;
-    border-bottom: 1px solid var(--border);
+.nav-icon{width:20px;text-align:center;font-size:16px}
+
+.sidebar-bottom{
+    margin-top:auto;
+    padding-top:18px;
+    border-top:1px solid var(--border);
 }
 
-.brand img {
-    width: 43px;
-    height: 43px;
-    object-fit: contain;
+.sidebar-user{
+    padding:10px;
+    margin-bottom:10px;
+    background:#111c2e;
+    border-radius:8px;
+    overflow-wrap:anywhere;
 }
 
-.brand-title {
-    font-size: 17px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-}
-
-.brand-subtitle {
-    margin-top: 4px;
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-.sidebar-label {
-    margin: 27px 10px 10px;
-    color: #64748b;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.tabs {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.tabs button {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    padding: 13px 12px;
-    background: transparent;
-    color: #a9b8cc;
-    text-align: left;
-    font-size: 13px;
-    border-radius: 7px;
-}
-
-.tabs button:hover {
-    background: #17243a;
-    color: white;
-    transform: none;
-}
-
-.tabs button.active {
-    background: rgba(57,135,246,.16);
-    color: #75b2ff;
-    box-shadow: inset 3px 0 var(--blue);
-}
-
-.nav-icon {
-    width: 20px;
-    text-align: center;
-    font-size: 16px;
-}
-
-.sidebar-bottom {
-    margin-top: auto;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-}
-
-.sidebar-user {
-    padding: 10px;
-    margin-bottom: 10px;
-    background: #111c2e;
-    border-radius: 8px;
-    overflow-wrap: anywhere;
-}
-
-.sidebar-user strong {
-    display: block;
-    font-size: 12px;
-}
-
-.sidebar-user span {
-    display: block;
-    margin-top: 5px;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.logout {
-    width: 100%;
-    background: #263449;
-    color: #cbd5e1;
-}
+.sidebar-user strong{display:block;font-size:12px}
+.sidebar-user span{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+.logout{width:100%;background:#263449;color:#cbd5e1}
 
 /* CONTENIDO */
 
-.workspace {
-    min-width: 0;
-    padding: 28px;
+.workspace{min-width:0;padding:28px}
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding-bottom:22px;
+    margin-bottom:25px;
+    border-bottom:1px solid var(--border);
 }
 
-.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding-bottom: 22px;
-    margin-bottom: 25px;
-    border-bottom: 1px solid var(--border);
+.topbar h1{font-size:23px}
+.topbar p{margin-top:6px;color:var(--muted);font-size:12px}
+.topbar-status{color:var(--muted);font-size:12px;text-align:right}
+
+.section{
+    min-width:0;
+    padding:23px;
+    margin-bottom:20px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:11px;
 }
 
-.topbar h1 {
-    font-size: 23px;
+.section h2{margin-bottom:10px;font-size:19px}
+.section h3{margin:23px 0 12px;font-size:15px}
+.section>p{color:var(--muted);font-size:13px;line-height:1.6}
+
+.jornada,.partido,.report,.player-card{
+    padding:16px;
+    margin-top:12px;
+    background:var(--panel-light);
+    border:1px solid #293b56;
+    border-radius:9px;
 }
 
-.topbar p {
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 12px;
+.jornada{margin:22px 0;padding:17px}
+.jornada h2{color:var(--blue-light);font-size:16px}
+.teams{font-size:16px;font-weight:bold}
+.meta{margin-top:7px;color:var(--muted);font-size:12px}
+.state{margin-top:10px;color:#fbbf24;font-size:12px}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions button{margin-top:3px}
+.secondary{background:#35445c}
+.danger{background:#991b1b}
+.success{background:#166534}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+.event-row{
+    padding:13px;
+    margin-top:10px;
+    background:#0c1525;
+    border:1px solid #354761;
+    border-radius:8px;
 }
 
-.topbar-status {
-    color: var(--muted);
-    font-size: 12px;
-    text-align: right;
+.event-row button{background:#991b1b}
+.small{color:var(--muted);font-size:12px}
+.event-title{color:var(--blue-light);font-weight:bold}
+.field{margin-top:12px}
+.field label{display:block;margin-top:8px;color:#cbd5e1;font-size:13px}
+
+.checkline{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-top:10px;
+    color:#cbd5e1;
+    font-size:13px;
 }
 
-.section {
-    min-width: 0;
-    padding: 23px;
-    margin-bottom: 20px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 11px;
+.checkline input{width:auto;margin:0}
+.hint{color:var(--muted);font-size:12px}
+
+.fft-info{
+    padding:12px;
+    margin-top:10px;
+    background:#0c1525;
+    border:1px solid #354761;
+    border-radius:8px;
 }
 
-.section h2 {
-    margin-bottom: 10px;
-    font-size: 19px;
+.fft-info strong{color:#fbbf24}
+
+.fft-choice{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px;
+    margin-top:10px;
+    background:#0c1525;
+    border:1px solid #354761;
+    border-radius:8px;
+    cursor:pointer;
 }
 
-.section h3 {
-    margin: 23px 0 12px;
-    font-size: 15px;
+.fft-choice input{width:auto;margin:0}
+.fft-choice span{color:#e5e7eb}
+
+.match-form{
+    padding:16px;
+    margin-top:14px;
+    background:#0c1525;
+    border:1px solid #354761;
+    border-radius:9px;
 }
 
-.section > p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.6;
+.mode-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mode-buttons button{flex:1;min-width:140px}
+
+.fft-message{
+    padding:12px;
+    margin-top:12px;
+    background:#21190d;
+    border:1px solid #92400e;
+    border-radius:8px;
 }
 
-.jornada,
-.partido,
-.report,
-.player-card {
-    padding: 16px;
-    margin-top: 12px;
-    background: var(--panel-light);
-    border: 1px solid #293b56;
-    border-radius: 9px;
+.fft-message label{
+    display:block;
+    margin-bottom:5px;
+    color:#fbbf24;
+    font-size:13px;
+    font-weight:bold;
 }
 
-.jornada {
-    margin: 22px 0;
-    padding: 17px;
+.reverted-report{border-color:#92400e}
+.reverted-label{margin-top:10px;color:#fca5a5;font-weight:bold}
+
+.player-identity{display:flex;align-items:center;gap:12px}
+
+.player-avatar{
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    object-fit:cover;
+    background:#0b1220;
+    border:1px solid #374151;
+    border-radius:50%;
 }
 
-.jornada h2 {
-    color: var(--blue-light);
-    font-size: 16px;
+.player-avatar-placeholder{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:#374151;
+    border-radius:50%;
+    color:#cbd5e1;
+    font-weight:bold;
 }
 
-.teams {
-    font-size: 16px;
-    font-weight: bold;
+.player-main{min-width:0}
+.player-roblox{margin-top:4px;color:var(--muted);font-size:12px}
+.report-events{margin-top:9px;color:#cbd5e1;font-size:13px}
+
+/* CALENDARIO */
+
+.calendar-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin:20px 0;
 }
 
-.meta {
-    margin-top: 7px;
-    color: var(--muted);
-    font-size: 12px;
+.calendar-toolbar h3{
+    margin:0;
+    font-size:19px;
+    text-transform:capitalize;
 }
 
-.state {
-    margin-top: 10px;
-    color: #fbbf24;
-    font-size: 12px;
+.calendar-toolbar button{padding:9px 13px}
+
+.calendar-grid{
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:7px;
 }
 
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
+.calendar-weekday{
+    padding:10px 2px;
+    color:var(--muted);
+    text-align:center;
+    font-size:11px;
+    font-weight:bold;
+    text-transform:uppercase;
 }
 
-.actions button {
-    margin-top: 3px;
+.calendar-day{
+    min-height:105px;
+    padding:8px;
+    background:#0c1525;
+    border:1px solid #293b56;
+    border-radius:8px;
+    overflow:hidden;
 }
 
-.secondary {
-    background: #35445c;
+.calendar-day.empty{background:transparent;border-color:transparent}
+.calendar-day.today{border-color:var(--blue);background:rgba(57,135,246,.10)}
+.calendar-day-number{font-size:12px;color:#cbd5e1;font-weight:bold}
+.calendar-match{
+    padding:6px;
+    margin-top:7px;
+    background:#172b46;
+    border-left:3px solid var(--blue);
+    border-radius:4px;
+    font-size:10px;
+    line-height:1.4;
+    overflow-wrap:anywhere;
 }
 
-.danger {
-    background: #991b1b;
+.calendar-match strong{display:block;color:white}
+.calendar-match span{display:block;margin-top:3px;color:#93c5fd}
+.calendar-unassigned{margin-top:20px}
+
+/* MEDIA */
+
+.media-layout{
+    display:grid;
+    grid-template-columns:minmax(250px,350px) minmax(0,1fr);
+    gap:20px;
+    align-items:start;
+    margin-top:20px;
 }
 
-.success {
-    background: #166534;
+.media-controls{
+    padding:16px;
+    background:#0c1525;
+    border:1px solid #354761;
+    border-radius:9px;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+.media-controls label{
+    display:block;
+    margin-top:13px;
+    color:#cbd5e1;
+    font-size:12px;
 }
 
-.event-row {
-    padding: 13px;
-    margin-top: 10px;
-    background: #0c1525;
-    border: 1px solid #354761;
-    border-radius: 8px;
+.media-controls label:first-child{margin-top:0}
+
+.media-preview-wrap{
+    min-width:0;
+    padding:12px;
+    background:#0c1525;
+    border:1px solid #354761;
+    border-radius:9px;
 }
 
-.event-row button {
-    background: #991b1b;
+.media-preview-title{
+    margin-bottom:12px;
+    color:var(--muted);
+    font-size:12px;
 }
 
-.small {
-    color: var(--muted);
-    font-size: 12px;
+#mediaCanvas{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:7px;
+    background:#080d18;
 }
 
-.event-title {
-    color: var(--blue-light);
-    font-weight: bold;
+.media-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
 }
 
-.field {
-    margin-top: 12px;
-}
-
-.field label {
-    display: block;
-    margin-top: 8px;
-    color: #cbd5e1;
-    font-size: 13px;
-}
-
-.checkline {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-top: 10px;
-    color: #cbd5e1;
-    font-size: 13px;
-}
-
-.checkline input {
-    width: auto;
-    margin: 0;
-}
-
-.hint {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.fft-info {
-    padding: 12px;
-    margin-top: 10px;
-    background: #0c1525;
-    border: 1px solid #354761;
-    border-radius: 8px;
-}
-
-.fft-info strong {
-    color: #fbbf24;
-}
-
-.fft-choice {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px;
-    margin-top: 10px;
-    background: #0c1525;
-    border: 1px solid #354761;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.fft-choice input {
-    width: auto;
-    margin: 0;
-}
-
-.fft-choice span {
-    color: #e5e7eb;
-}
-
-.match-form {
-    padding: 16px;
-    margin-top: 14px;
-    background: #0c1525;
-    border: 1px solid #354761;
-    border-radius: 9px;
-}
-
-.mode-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-}
-
-.mode-buttons button {
-    flex: 1;
-    min-width: 140px;
-}
-
-.fft-message {
-    padding: 12px;
-    margin-top: 12px;
-    background: #21190d;
-    border: 1px solid #92400e;
-    border-radius: 8px;
-}
-
-.fft-message label {
-    display: block;
-    margin-bottom: 5px;
-    color: #fbbf24;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.reverted-report {
-    border-color: #92400e;
-}
-
-.reverted-label {
-    margin-top: 10px;
-    color: #fca5a5;
-    font-weight: bold;
-}
-
-.player-identity {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.player-avatar {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    object-fit: cover;
-    background: #0b1220;
-    border: 1px solid #374151;
-    border-radius: 50%;
-}
-
-.player-avatar-placeholder {
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background: #374151;
-    border-radius: 50%;
-    color: #cbd5e1;
-    font-weight: bold;
-}
-
-.player-main {
-    min-width: 0;
-}
-
-.player-roblox {
-    margin-top: 4px;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.report-events {
-    margin-top: 9px;
-    color: #cbd5e1;
-    font-size: 13px;
-}
+.media-actions button{flex:1}
+.media-note{margin-top:12px;color:var(--muted);font-size:11px;line-height:1.5}
 
 /* RESPONSIVE */
 
-@media(max-width:850px) {
-    .app-shell {
-        grid-template-columns: 190px minmax(0, 1fr);
-    }
-
-    .workspace {
-        padding: 20px;
-    }
+@media(max-width:850px){
+    .app-shell{grid-template-columns:190px minmax(0,1fr)}
+    .workspace{padding:20px}
+    .media-layout{grid-template-columns:1fr}
 }
 
-@media(max-width:650px) {
-    .app-shell {
-        display: block;
+@media(max-width:650px){
+    .app-shell{display:block}
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+        padding:12px;
+        border-right:0;
+        border-bottom:1px solid var(--border);
     }
 
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-        padding: 12px;
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
+    .brand{padding-bottom:12px}
+    .sidebar-label{margin-top:15px}
+    .tabs{flex-direction:row;flex-wrap:wrap}
+
+    .tabs button{
+        width:auto;
+        flex:1;
+        justify-content:center;
+        padding:11px 8px;
     }
 
-    .brand {
-        padding-bottom: 12px;
+    .tabs button.active{box-shadow:inset 0 -3px var(--blue)}
+
+    .sidebar-bottom{
+        display:flex;
+        align-items:center;
+        gap:10px;
+        margin-top:12px;
+        padding-top:10px;
     }
 
-    .sidebar-label {
-        margin-top: 15px;
-    }
-
-    .tabs {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    .tabs button {
-        width: auto;
-        flex: 1;
-        justify-content: center;
-        padding: 11px 8px;
-    }
-
-    .tabs button.active {
-        box-shadow: inset 0 -3px var(--blue);
-    }
-
-    .sidebar-bottom {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 12px;
-        padding-top: 10px;
-    }
-
-    .sidebar-user {
-        flex: 1;
-        margin: 0;
-    }
-
-    .logout {
-        width: auto;
-    }
-
-    .workspace {
-        padding: 13px;
-    }
-
-    .topbar {
-        align-items: flex-start;
-    }
-
-    .topbar h1 {
-        font-size: 19px;
-    }
-
-    .section {
-        padding: 15px;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
+    .sidebar-user{flex:1;margin:0}
+    .logout{width:auto}
+    .workspace{padding:13px}
+    .topbar{align-items:flex-start}
+    .topbar h1{font-size:19px}
+    .section{padding:15px}
+    .grid{grid-template-columns:1fr}
+    .calendar-grid{gap:3px}
+    .calendar-day{min-height:75px;padding:4px}
+    .calendar-weekday{font-size:9px}
+    .calendar-match{padding:4px;font-size:9px}
+    .calendar-toolbar h3{font-size:15px}
 }
 </style>
 </head>
@@ -673,20 +538,16 @@ textarea {
         <p>Glory Touch Football League</p>
         <p>Inicia sesión con tu cuenta de Discord para acceder al panel privado.</p>
         <button id="login">Iniciar sesión con Discord</button>
-        <div id="status">Comprobando sesión...</div>
+        <div id="loginStatus">Comprobando sesión...</div>
     </div>
 </div>
 
 <!-- PANEL PRIVADO -->
 
 <section id="privatePanel" class="hidden">
-
     <div class="app-shell">
 
-        <!-- BARRA LATERAL -->
-
         <aside class="sidebar">
-
             <div class="brand">
                 <img src="logo.png" alt="GTFL">
                 <div>
@@ -699,18 +560,23 @@ textarea {
 
             <nav class="tabs">
                 <button id="matchesTab" class="active">
-                    <span class="nav-icon">⚽</span>
-                    Partidos
+                    <span class="nav-icon">⚽</span>Partidos
                 </button>
 
                 <button id="reportsTab">
-                    <span class="nav-icon">📋</span>
-                    Informes
+                    <span class="nav-icon">📋</span>Informes
                 </button>
 
                 <button id="playersTab">
-                    <span class="nav-icon">👥</span>
-                    Plantillas
+                    <span class="nav-icon">👥</span>Plantillas
+                </button>
+
+                <button id="calendarTab">
+                    <span class="nav-icon">📅</span>Calendario
+                </button>
+
+                <button id="mediaTab">
+                    <span class="nav-icon">🎨</span>Media
                 </button>
             </nav>
 
@@ -719,16 +585,11 @@ textarea {
                     <strong id="identity">Discord</strong>
                     <span id="role">Acceso autorizado</span>
                 </div>
-
                 <button class="logout" id="logout">Cerrar sesión</button>
             </div>
-
         </aside>
 
-        <!-- CONTENIDO -->
-
         <main class="workspace">
-
             <div class="topbar">
                 <div>
                     <h1>Panel de control</h1>
@@ -779,6 +640,95 @@ textarea {
                 <div id="playersList"></div>
             </section>
 
+            <!-- CALENDARIO -->
+
+            <section id="calendarArea" class="section hidden">
+                <h2>Calendario GTFL</h2>
+                <p>Consulta los partidos programados, sus jornadas y fechas.</p>
+
+                <div class="calendar-toolbar">
+                    <button class="secondary" id="calendarPrev">‹ Anterior</button>
+                    <h3 id="calendarMonth">Calendario</h3>
+                    <button class="secondary" id="calendarNext">Siguiente ›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid"></div>
+
+                <div id="calendarUnassigned" class="calendar-unassigned"></div>
+            </section>
+
+            <!-- MEDIA -->
+
+            <section id="mediaArea" class="section hidden">
+                <h2>Centro multimedia</h2>
+                <p>Crea carteles y gráficos promocionales para las competiciones de GTFL.</p>
+
+                <div class="media-layout">
+                    <div class="media-controls">
+
+                        <label>
+                            Tipo de diseño
+                            <select id="mediaType">
+                                <option value="match">Cartel de partido</option>
+                                <option value="result">Resultado final</option>
+                                <option value="mvp">Jugador MVP</option>
+                                <option value="announcement">Anuncio / Noticia</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Título principal
+                            <input id="mediaTitle" value="GTFL" maxlength="45">
+                        </label>
+
+                        <label>
+                            Equipo local / Nombre
+                            <input id="mediaHome" placeholder="Real Madrid" maxlength="35">
+                        </label>
+
+                        <label>
+                            Equipo visitante / Subtítulo
+                            <input id="mediaAway" placeholder="FC Barcelona" maxlength="35">
+                        </label>
+
+                        <div class="grid">
+                            <label>
+                                Resultado local
+                                <input id="mediaHomeScore" type="number" min="0" max="99" value="0">
+                            </label>
+
+                            <label>
+                                Resultado visitante
+                                <input id="mediaAwayScore" type="number" min="0" max="99" value="0">
+                            </label>
+                        </div>
+
+                        <label>
+                            Fecha / Información
+                            <input id="mediaDate" placeholder="26/12/2026" maxlength="50">
+                        </label>
+
+                        <label>
+                            Imagen de fondo opcional
+                            <input id="mediaBackground" type="file" accept="image/*">
+                        </label>
+
+                        <div class="media-actions">
+                            <button class="success" id="downloadMedia">Descargar PNG</button>
+                            <button class="secondary" id="resetMedia">Restablecer</button>
+                        </div>
+
+                        <p class="media-note">
+                            El diseño se genera en este navegador. Las imágenes seleccionadas no se suben a Supabase.
+                        </p>
+                    </div>
+
+                    <div class="media-preview-wrap">
+                        <div class="media-preview-title">VISTA PREVIA · 1200 × 675</div>
+                        <canvas id="mediaCanvas" width="1200" height="675"></canvas>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 </section>
@@ -797,6 +747,8 @@ let currentUser = null;
 let isReferee = false;
 let canApprove = false;
 let currentData = null;
+let calendarDate = new Date();
+let mediaBackgroundImage = null;
 
 const CLUB_EMOJIS = {
   "real madrid":"<:Madrid:1552397050241622116>",
@@ -830,172 +782,172 @@ const EMOJI = {
   ownGoal:"<:OG:1485395410905468968>"
 };
 
-function normalizeName(name) {
-  return String(name || "")
+function normalizeName(name){
+  return String(name||"")
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g,"")
     .trim();
 }
 
-function clubEmoji(name) {
-  return CLUB_EMOJIS[normalizeName(name)] || "";
+function clubEmoji(name){
+  return CLUB_EMOJIS[normalizeName(name)]||"";
 }
 
-function mention(id,name) {
-  return id ? `<@${id}>` : (name || "Jugador");
+function mention(id,name){
+  return id?`<@${id}>`:(name||"Jugador");
 }
 
-async function callPanel(action,extra={}) {
-  const {data,error} = await supabase.functions.invoke(
+async function callPanel(action,extra={}){
+  const {data,error}=await supabase.functions.invoke(
     "gtfl-panel",
     {body:{action,...extra}}
   );
 
-  if(error) {
-    throw new Error(data?.error || error.message || "Error de conexión.");
+  if(error){
+    throw new Error(data?.error||error.message||"Error de conexión.");
   }
 
-  if(!data || data.error) {
-    throw new Error(data?.error || "Error del panel.");
+  if(!data||data.error){
+    throw new Error(data?.error||"Error del panel.");
   }
 
   return data;
 }
 
-function button(label,action,cls="") {
-  const b = document.createElement("button");
-  b.textContent = label;
-  b.className = cls;
+function button(label,action,cls=""){
+  const b=document.createElement("button");
+  b.textContent=label;
+  b.className=cls;
   b.addEventListener("click",action);
   return b;
 }
 
-function text(tag,value,cls="") {
-  const el = document.createElement(tag);
-  el.textContent = value ?? "";
-  el.className = cls;
+function text(tag,value,cls=""){
+  const el=document.createElement(tag);
+  el.textContent=value??"";
+  el.className=cls;
   return el;
 }
 
-function makeSelect(options,placeholder) {
-  const s = document.createElement("select");
-  const first = document.createElement("option");
-  first.value = "";
-  first.textContent = placeholder;
+function makeSelect(options,placeholder){
+  const s=document.createElement("select");
+  const first=document.createElement("option");
+  first.value="";
+  first.textContent=placeholder;
   s.appendChild(first);
 
-  options.forEach(item => {
-    const option = document.createElement("option");
-    option.value = item.value;
-    option.textContent = item.label;
+  options.forEach(item=>{
+    const option=document.createElement("option");
+    option.value=item.value;
+    option.textContent=item.label;
     s.appendChild(option);
   });
 
   return s;
 }
 
-function addField(parent,label,element) {
-  const wrapper = document.createElement("div");
-  wrapper.className = "field";
-  const title = document.createElement("label");
-  title.textContent = label;
+function addField(parent,label,element){
+  const wrapper=document.createElement("div");
+  wrapper.className="field";
+  const title=document.createElement("label");
+  title.textContent=label;
   wrapper.append(title,element);
   parent.appendChild(wrapper);
   return wrapper;
 }
 
-function latestReport(fixtureId) {
+function latestReport(fixtureId){
   return currentData.reports
-    .filter(r => Number(r.fixture_id) === Number(fixtureId))
-    .sort((a,b) => Number(b.id)-Number(a.id))[0];
+    .filter(r=>Number(r.fixture_id)===Number(fixtureId))
+    .sort((a,b)=>Number(b.id)-Number(a.id))[0];
 }
 
-function clubName(id) {
+function clubName(id){
   return currentData.clubs.find(
-    c => Number(c.id) === Number(id)
-  )?.name || "Club desconocido";
+    c=>Number(c.id)===Number(id)
+  )?.name||"Club desconocido";
 }
 
-function fixtureForReport(report) {
+function fixtureForReport(report){
   return currentData.fixtures.find(
-    f => Number(f.id) === Number(report.fixture_id)
+    f=>Number(f.id)===Number(report.fixture_id)
   );
 }
 
-function playerById(id) {
-  if(id == null) return null;
-
+function playerById(id){
+  if(id==null)return null;
   return currentData.players.find(
-    p => Number(p.id) === Number(id)
+    p=>Number(p.id)===Number(id)
   );
 }
 
-function playerDisplayName(player) {
-  return player?.name ||
-    player?.discord_name ||
-    player?.discord_username ||
+function playerDisplayName(player){
+  return player?.name||
+    player?.discord_name||
+    player?.discord_username||
     "Jugador";
 }
 
-function playerRobloxUsername(player) {
+function playerRobloxUsername(player){
   return String(
-    player?.roblox_username ||
-    player?.roblox_username_display ||
-    player?.roblox_name ||
+    player?.roblox_username||
+    player?.roblox_username_display||
+    player?.roblox_name||
     ""
   ).trim().replace(/^@/,"");
 }
 
-function playerAvatar(player) {
-  if(player?.roblox_avatar_url) {
-    const img = document.createElement("img");
-    img.className = "player-avatar";
-    img.src = player.roblox_avatar_url;
-    img.alt = "";
-    img.referrerPolicy = "no-referrer";
+function playerAvatar(player){
+  if(player?.roblox_avatar_url){
+    const img=document.createElement("img");
+    img.className="player-avatar";
+    img.src=player.roblox_avatar_url;
+    img.alt="";
+    img.referrerPolicy="no-referrer";
 
-    img.onerror = () => {
-      const placeholder = document.createElement("div");
-      placeholder.className = "player-avatar-placeholder";
-      placeholder.textContent = "?";
+    img.onerror=()=>{
+      const placeholder=document.createElement("div");
+      placeholder.className="player-avatar-placeholder";
+      placeholder.textContent="?";
       img.replaceWith(placeholder);
     };
 
     return img;
   }
 
-  const placeholder = document.createElement("div");
-  placeholder.className = "player-avatar-placeholder";
-  placeholder.textContent = "?";
+  const placeholder=document.createElement("div");
+  placeholder.className="player-avatar-placeholder";
+  placeholder.textContent="?";
   return placeholder;
 }
 
-function playerOptionsForMatch(match) {
+function playerOptionsForMatch(match){
   return currentData.players
-    .filter(p =>
-      p.active !== false &&
+    .filter(p=>
+      p.active!==false&&
       [Number(match.home_club_id),Number(match.away_club_id)]
         .includes(Number(p.club_id))
     )
-    .map(p => ({
+    .map(p=>({
       value:p.id,
-      label:playerDisplayName(p) + " · " + clubName(p.club_id)
+      label:playerDisplayName(p)+" · "+clubName(p.club_id)
     }));
 }
 
-async function refresh() {
-  try {
-    $("status").textContent = "Actualizando datos...";
-    currentData = await callPanel("list");
+async function refresh(){
+  try{
+    $("status").textContent="Actualizando datos...";
+    currentData=await callPanel("list");
 
     renderMatches();
     renderReports();
     renderPlayers();
+    renderCalendar();
 
-    $("status").textContent = "";
-  } catch(error) {
-    $("status").textContent = error.message;
+    $("status").textContent="";
+  }catch(error){
+    $("status").textContent=error.message;
   }
 }
 
@@ -1003,70 +955,94 @@ async function refresh() {
 // NAVEGACION
 // ======================================
 
-function showTab(tab) {
-  ["matchesArea","reportsArea","playersArea"].forEach(id => {
-    $(id).classList.add("hidden");
-  });
+function showTab(tab){
+  const areas=[
+    "matchesArea",
+    "reportsArea",
+    "playersArea",
+    "calendarArea",
+    "mediaArea"
+  ];
 
-  ["matchesTab","reportsTab","playersTab"].forEach(id => {
-    $(id).classList.remove("active");
-  });
+  const tabs=[
+    "matchesTab",
+    "reportsTab",
+    "playersTab",
+    "calendarTab",
+    "mediaTab"
+  ];
+
+  areas.forEach(id=>$(id).classList.add("hidden"));
+  tabs.forEach(id=>$(id).classList.remove("active"));
 
   $(tab+"Area").classList.remove("hidden");
   $(tab+"Tab").classList.add("active");
+
+  const titles={
+    matches:"Partidos",
+    reports:"Informes",
+    players:"Plantillas",
+    calendar:"Calendario",
+    media:"Centro multimedia"
+  };
+
+  document.querySelector(".topbar h1").textContent=
+    titles[tab]||"Panel de control";
 }
 
-$("matchesTab").onclick = () => showTab("matches");
-$("reportsTab").onclick = () => showTab("reports");
-$("playersTab").onclick = () => showTab("players");
+$("matchesTab").onclick=()=>showTab("matches");
+$("reportsTab").onclick=()=>showTab("reports");
+$("playersTab").onclick=()=>showTab("players");
+$("calendarTab").onclick=()=>showTab("calendar");
+$("mediaTab").onclick=()=>showTab("media");
 
 // ======================================
-// COPIAR ACTA AL ENVIAR UN INFORME
+// COPIAR ACTA
 // ======================================
 
-async function copySubmittedActa(reportId,confirmation) {
-  try {
+async function copySubmittedActa(reportId,confirmation){
+  try{
     await refresh();
 
-    const report = currentData?.reports?.find(
-      r => Number(r.id) === Number(reportId)
+    const report=currentData?.reports?.find(
+      r=>Number(r.id)===Number(reportId)
     );
 
-    if(!report) {
+    if(!report){
       throw new Error(
         "El informe se ha enviado, pero no se ha podido recuperar para crear el acta."
       );
     }
 
-    const acta = makeActa(report);
+    const acta=makeActa(report);
 
-    try {
+    try{
       await navigator.clipboard.writeText(acta);
       alert(confirmation+"\n\nActa copiada. Ya puedes pegarla en Discord.");
-    } catch(clipboardError) {
-      const area = document.createElement("textarea");
-      area.value = acta;
-      area.style.position = "fixed";
-      area.style.left = "-9999px";
-      area.style.top = "0";
+    }catch(clipboardError){
+      const area=document.createElement("textarea");
+      area.value=acta;
+      area.style.position="fixed";
+      area.style.left="-9999px";
+      area.style.top="0";
 
       document.body.appendChild(area);
       area.focus();
       area.select();
 
-      const copied = document.execCommand("copy");
+      const copied=document.execCommand("copy");
       area.remove();
 
-      if(copied) {
+      if(copied){
         alert(confirmation+"\n\nActa copiada. Ya puedes pegarla en Discord.");
-      } else {
+      }else{
         prompt(
           confirmation+"\n\nNo se pudo copiar automáticamente. Copia el acta:",
           acta
         );
       }
     }
-  } catch(error) {
+  }catch(error){
     alert(
       confirmation+
       "\n\nNo se pudo copiar el acta automáticamente: "+
@@ -1076,12 +1052,12 @@ async function copySubmittedActa(reportId,confirmation) {
 }
 
 // ======================================
-// FORMULARIO DE EVENTOS NORMALES
+// EVENTOS NORMALES
 // ======================================
 
-function createEventForm(match) {
-  const container = document.createElement("div");
-  const rows = document.createElement("div");
+function createEventForm(match){
+  const container=document.createElement("div");
+  const rows=document.createElement("div");
 
   container.appendChild(text("h3","Eventos del partido"));
   container.appendChild(text(
@@ -1089,92 +1065,92 @@ function createEventForm(match) {
     "Registra los goles y las tarjetas. El marcador se calculará automáticamente."
   ));
 
-  const addRow = button("Añadir evento",() => {
-    const row = document.createElement("div");
-    row.className = "event-row";
+  const addRow=button("Añadir evento",()=>{
+    const row=document.createElement("div");
+    row.className="event-row";
 
-    const type = makeSelect([
+    const type=makeSelect([
       {value:"goal",label:"Gol"},
       {value:"yellow_card",label:"Tarjeta amarilla"},
       {value:"red_card",label:"Tarjeta roja"}
     ],"Tipo de evento");
 
-    const club = makeSelect([
+    const club=makeSelect([
       {value:match.home_club_id,label:match.home_name},
       {value:match.away_club_id,label:match.away_name}
     ],"Seleccionar equipo");
 
-    const player = makeSelect([],"Seleccionar jugador");
-    const assist = makeSelect([],"Sin asistencia");
+    const player=makeSelect([],"Seleccionar jugador");
+    const assist=makeSelect([],"Sin asistencia");
 
-    const minute = document.createElement("input");
-    minute.type = "number";
-    minute.min = "0";
-    minute.max = "150";
-    minute.placeholder = "Minuto (ej. 90)";
+    const minute=document.createElement("input");
+    minute.type="number";
+    minute.min="0";
+    minute.max="150";
+    minute.placeholder="Minuto (ej. 90)";
 
-    const stoppage = document.createElement("input");
-    stoppage.type = "number";
-    stoppage.min = "0";
-    stoppage.max = "30";
-    stoppage.placeholder = "Descuento (ej. 4; dejar vacío si no hay)";
+    const stoppage=document.createElement("input");
+    stoppage.type="number";
+    stoppage.min="0";
+    stoppage.max="30";
+    stoppage.placeholder="Descuento (ej. 4; dejar vacío si no hay)";
 
-    const assistLabel = text("p","Asistencia (solo para goles)");
-    const ownGoalLabel = document.createElement("label");
-    ownGoalLabel.className = "checkline";
+    const assistLabel=text("p","Asistencia (solo para goles)");
+    const ownGoalLabel=document.createElement("label");
+    ownGoalLabel.className="checkline";
 
-    const ownGoal = document.createElement("input");
-    ownGoal.type = "checkbox";
+    const ownGoal=document.createElement("input");
+    ownGoal.type="checkbox";
 
     ownGoalLabel.append(ownGoal,document.createTextNode(" Gol en propia puerta"));
 
-    function updatePlayers() {
-      const players = currentData.players
-        .filter(p => p.active !== false && Number(p.club_id) === Number(club.value))
-        .map(p => ({value:p.id,label:playerDisplayName(p)}));
+    function updatePlayers(){
+      const players=currentData.players
+        .filter(p=>p.active!==false&&Number(p.club_id)===Number(club.value))
+        .map(p=>({value:p.id,label:playerDisplayName(p)}));
 
       player.replaceChildren();
-      const p0 = document.createElement("option");
-      p0.value = "";
-      p0.textContent = "Seleccionar jugador";
+      const p0=document.createElement("option");
+      p0.value="";
+      p0.textContent="Seleccionar jugador";
       player.appendChild(p0);
 
-      players.forEach(p => {
-        const o = document.createElement("option");
-        o.value = p.value;
-        o.textContent = p.label;
+      players.forEach(p=>{
+        const o=document.createElement("option");
+        o.value=p.value;
+        o.textContent=p.label;
         player.appendChild(o);
       });
 
       assist.replaceChildren();
-      const a0 = document.createElement("option");
-      a0.value = "";
-      a0.textContent = "Sin asistencia";
+      const a0=document.createElement("option");
+      a0.value="";
+      a0.textContent="Sin asistencia";
       assist.appendChild(a0);
 
-      players.forEach(p => {
-        const o = document.createElement("option");
-        o.value = p.value;
-        o.textContent = p.label;
+      players.forEach(p=>{
+        const o=document.createElement("option");
+        o.value=p.value;
+        o.textContent=p.label;
         assist.appendChild(o);
       });
     }
 
-    function updateType() {
-      const goal = type.value === "goal";
+    function updateType(){
+      const goal=type.value==="goal";
       assist.classList.toggle("hidden",!goal);
       assistLabel.classList.toggle("hidden",!goal);
       ownGoalLabel.classList.toggle("hidden",!goal);
 
-      if(!goal) {
-        assist.value = "";
-        ownGoal.checked = false;
+      if(!goal){
+        assist.value="";
+        ownGoal.checked=false;
       }
     }
 
-    ownGoal.addEventListener("change",() => {
-      if(ownGoal.checked) assist.value = "";
-      assist.disabled = ownGoal.checked;
+    ownGoal.addEventListener("change",()=>{
+      if(ownGoal.checked)assist.value="";
+      assist.disabled=ownGoal.checked;
     });
 
     club.addEventListener("change",updatePlayers);
@@ -1182,51 +1158,40 @@ function createEventForm(match) {
 
     row.append(
       text("div","Nuevo evento","event-title"),
-      type,
-      club,
-      player,
-      minute,
-      stoppage,
-      assistLabel,
-      assist,
-      ownGoalLabel
+      type,club,player,minute,stoppage,
+      assistLabel,assist,ownGoalLabel
     );
 
-    row.appendChild(button("Eliminar evento",() => row.remove()));
+    row.appendChild(button("Eliminar evento",()=>row.remove()));
     rows.appendChild(row);
   });
 
-  addRow.className = "secondary";
+  addRow.className="secondary";
   container.append(rows,addRow);
 
-  container.collectEvents = () => {
-    const result = [];
+  container.collectEvents=()=>{
+    const result=[];
 
-    for(const row of rows.children) {
-      const fields = row.querySelectorAll("select,input");
+    for(const row of rows.children){
+      const fields=row.querySelectorAll("select,input");
 
-      const type = fields[0];
-      const club = fields[1];
-      const player = fields[2];
-      const minute = fields[3];
-      const stoppage = fields[4];
-      const assist = fields[5];
-      const ownGoal = fields[6];
+      const type=fields[0];
+      const club=fields[1];
+      const player=fields[2];
+      const minute=fields[3];
+      const stoppage=fields[4];
+      const assist=fields[5];
+      const ownGoal=fields[6];
 
-      if(
-        !type.value ||
-        !club.value ||
-        !player.value ||
-        minute.value === ""
-      ) {
+      if(!type.value||!club.value||!player.value||minute.value===""){
         throw new Error("Completa tipo, equipo, jugador y minuto de cada evento.");
       }
 
-      if(type.value !== "goal" && ownGoal.checked) {
+      if(type.value!=="goal"&&ownGoal.checked){
         throw new Error("Solo los goles pueden ser autogoles.");
       }
 
-      if(ownGoal.checked && assist.value) {
+      if(ownGoal.checked&&assist.value){
         throw new Error("Un autogol no puede tener asistencia.");
       }
 
@@ -1235,10 +1200,10 @@ function createEventForm(match) {
         clubId:Number(club.value),
         playerId:Number(player.value),
         minute:Number(minute.value),
-        stoppageTime:Number(stoppage.value || 0),
-        assistPlayerId:ownGoal.checked || !assist.value
-          ? null
-          : Number(assist.value),
+        stoppageTime:Number(stoppage.value||0),
+        assistPlayerId:ownGoal.checked||!assist.value
+          ?null
+          :Number(assist.value),
         ownGoal:ownGoal.checked
       });
     }
@@ -1250,56 +1215,56 @@ function createEventForm(match) {
 }
 
 // ======================================
-// DATOS DEL ACTA NORMAL
+// DATOS DEL ACTA
 // ======================================
 
-function createReportMetadata(match) {
-  const container = document.createElement("div");
+function createReportMetadata(match){
+  const container=document.createElement("div");
   container.appendChild(text("h3","Datos del acta"));
 
-  const secondRef = document.createElement("input");
-  secondRef.placeholder = "ID Discord del segundo árbitro (opcional)";
+  const secondRef=document.createElement("input");
+  secondRef.placeholder="ID Discord del segundo árbitro (opcional)";
   addField(container,"Segundo árbitro",secondRef);
 
-  const streamers = document.createElement("input");
-  streamers.placeholder = "IDs Discord separados por comas";
+  const streamers=document.createElement("input");
+  streamers.placeholder="IDs Discord separados por comas";
   addField(container,"Streamers",streamers);
 
-  const journalists = document.createElement("input");
-  journalists.placeholder = "IDs Discord separados por comas";
+  const journalists=document.createElement("input");
+  journalists.placeholder="IDs Discord separados por comas";
   addField(container,"Periodistas",journalists);
 
-  const options = playerOptionsForMatch(match);
+  const options=playerOptionsForMatch(match);
 
-  const mvp = makeSelect(options,"Sin MVP seleccionado");
-  const first = makeSelect(options,"Sin primer puesto");
-  const second = makeSelect(options,"Sin segundo puesto");
-  const third = makeSelect(options,"Sin tercer puesto");
+  const mvp=makeSelect(options,"Sin MVP seleccionado");
+  const first=makeSelect(options,"Sin primer puesto");
+  const second=makeSelect(options,"Sin segundo puesto");
+  const third=makeSelect(options,"Sin tercer puesto");
 
   addField(container,"MVP del partido",mvp);
   addField(container,"Podio · 1.º puesto",first);
   addField(container,"Podio · 2.º puesto",second);
   addField(container,"Podio · 3.º puesto",third);
 
-  container.collectMetadata = () => ({
-    secondRefereeDiscordId:secondRef.value.trim() || null,
+  container.collectMetadata=()=>({
+    secondRefereeDiscordId:secondRef.value.trim()||null,
     streamerDiscordIds:streamers.value.trim(),
     journalistDiscordIds:journalists.value.trim(),
-    mvpPlayerId:mvp.value ? Number(mvp.value) : null,
-    podium1PlayerId:first.value ? Number(first.value) : null,
-    podium2PlayerId:second.value ? Number(second.value) : null,
-    podium3PlayerId:third.value ? Number(third.value) : null
+    mvpPlayerId:mvp.value?Number(mvp.value):null,
+    podium1PlayerId:first.value?Number(first.value):null,
+    podium2PlayerId:second.value?Number(second.value):null,
+    podium3PlayerId:third.value?Number(third.value):null
   });
 
   return container;
 }
 
 // ======================================
-// FORMULARIO FFT CON COMUNICADO
+// FORMULARIO FFT
 // ======================================
 
-function createFftForm(match) {
-  const container = document.createElement("div");
+function createFftForm(match){
+  const container=document.createElement("div");
 
   container.appendChild(text("h3","Informe FFT"));
   container.appendChild(text(
@@ -1307,54 +1272,48 @@ function createFftForm(match) {
     "Selecciona el equipo o los equipos que han cometido FFT. Cada equipo sancionado perderá 1 punto cuando Dirección apruebe el informe."
   ));
 
-  const choices = document.createElement("div");
+  const choices=document.createElement("div");
 
-  const homeLabel = document.createElement("label");
-  homeLabel.className = "fft-choice";
+  const homeLabel=document.createElement("label");
+  homeLabel.className="fft-choice";
 
-  const homeInput = document.createElement("input");
-  homeInput.type = "checkbox";
+  const homeInput=document.createElement("input");
+  homeInput.type="checkbox";
 
-  const homeText = document.createElement("span");
-  homeText.textContent = match.home_name+" (Local)";
-
+  const homeText=document.createElement("span");
+  homeText.textContent=match.home_name+" (Local)";
   homeLabel.append(homeInput,homeText);
 
-  const awayLabel = document.createElement("label");
-  awayLabel.className = "fft-choice";
+  const awayLabel=document.createElement("label");
+  awayLabel.className="fft-choice";
 
-  const awayInput = document.createElement("input");
-  awayInput.type = "checkbox";
+  const awayInput=document.createElement("input");
+  awayInput.type="checkbox";
 
-  const awayText = document.createElement("span");
-  awayText.textContent = match.away_name+" (Visitante)";
-
+  const awayText=document.createElement("span");
+  awayText.textContent=match.away_name+" (Visitante)";
   awayLabel.append(awayInput,awayText);
 
   choices.append(homeLabel,awayLabel);
   container.appendChild(choices);
 
-  const info = document.createElement("div");
-  info.className = "fft-info";
+  const info=document.createElement("div");
+  info.className="fft-info";
 
-  const status = text(
-    "p",
-    "Selecciona el equipo infractor.",
-    "hint"
-  );
+  const status=text("p","Selecciona el equipo infractor.","hint");
 
-  function updateStatus() {
-    if(homeInput.checked && awayInput.checked) {
-      status.textContent =
+  function updateStatus(){
+    if(homeInput.checked&&awayInput.checked){
+      status.textContent=
         "Ambos equipos: marcador 0-0. Cada uno pierde 1 punto si se aprueba.";
-    } else if(homeInput.checked) {
-      status.textContent =
+    }else if(homeInput.checked){
+      status.textContent=
         match.home_name+": marcador 0-3. El local pierde 1 punto si se aprueba.";
-    } else if(awayInput.checked) {
-      status.textContent =
+    }else if(awayInput.checked){
+      status.textContent=
         match.away_name+": marcador 3-0. El visitante pierde 1 punto si se aprueba.";
-    } else {
-      status.textContent = "Selecciona el equipo infractor.";
+    }else{
+      status.textContent="Selecciona el equipo infractor.";
     }
   }
 
@@ -1364,42 +1323,36 @@ function createFftForm(match) {
   info.appendChild(status);
   container.appendChild(info);
 
-  const messageBox = document.createElement("div");
-  messageBox.className = "fft-message";
+  const messageBox=document.createElement("div");
+  messageBox.className="fft-message";
 
-  const messageLabel = document.createElement("label");
-  messageLabel.textContent = "Comunicado del árbitro";
+  const messageLabel=document.createElement("label");
+  messageLabel.textContent="Comunicado del árbitro";
 
-  const message = document.createElement("textarea");
-  message.maxLength = 500;
-  message.placeholder =
-    "Ejemplo: FFT de Boca Juniors al no presentarse al partido.";
+  const message=document.createElement("textarea");
+  message.maxLength=500;
+  message.placeholder="Ejemplo: FFT de Boca Juniors al no presentarse al partido.";
 
-  const counter = text("p","0/500","hint");
+  const counter=text("p","0/500","hint");
 
-  message.addEventListener("input",() => {
-    counter.textContent = message.value.length+"/500";
+  message.addEventListener("input",()=>{
+    counter.textContent=message.value.length+"/500";
   });
 
   messageBox.append(messageLabel,message,counter);
   container.appendChild(messageBox);
 
-  container.collectFft = () => {
-    if(!homeInput.checked && !awayInput.checked) {
+  container.collectFft=()=>{
+    if(!homeInput.checked&&!awayInput.checked){
       throw new Error("Selecciona al menos un equipo infractor.");
     }
 
-    const fftMessage = message.value.trim();
+    const fftMessage=message.value.trim();
 
-    if(!fftMessage) {
-      throw new Error("Escribe el comunicado del informe FFT.");
-    }
+    if(!fftMessage)throw new Error("Escribe el comunicado del informe FFT.");
+    if(fftMessage.length>500)throw new Error("El comunicado no puede superar los 500 caracteres.");
 
-    if(fftMessage.length > 500) {
-      throw new Error("El comunicado no puede superar los 500 caracteres.");
-    }
-
-    return {
+    return{
       fftHome:homeInput.checked,
       fftAway:awayInput.checked,
       fftMessage
@@ -1413,29 +1366,29 @@ function createFftForm(match) {
 // PARTIDOS
 // ======================================
 
-function renderMatches() {
-  const container = $("matches");
+function renderMatches(){
+  const container=$("matches");
   container.replaceChildren();
 
-  if(!currentData) return;
+  if(!currentData)return;
 
-  const days = {};
+  const days={};
 
-  currentData.fixtures.forEach(match => {
-    const day = match.matchday ?? "Sin jornada";
-    if(!days[day]) days[day] = [];
+  currentData.fixtures.forEach(match=>{
+    const day=match.matchday??match.jornada??"Sin jornada";
+    if(!days[day])days[day]=[];
     days[day].push(match);
   });
 
-  Object.keys(days).sort((a,b) => Number(a)-Number(b))
-    .forEach(day => {
-      const section = document.createElement("section");
-      section.className = "jornada";
+  Object.keys(days).sort((a,b)=>Number(a)-Number(b))
+    .forEach(day=>{
+      const section=document.createElement("section");
+      section.className="jornada";
       section.appendChild(text("h2","Jornada "+day));
 
-      days[day].forEach(match => {
-        const card = document.createElement("article");
-        card.className = "partido";
+      days[day].forEach(match=>{
+        const card=document.createElement("article");
+        card.className="partido";
 
         card.appendChild(text(
           "div",
@@ -1446,22 +1399,22 @@ function renderMatches() {
         card.appendChild(text(
           "div",
           "Partido #"+match.id+
-          (match.match_date ? " · "+match.match_date : ""),
+          (match.match_date?" · "+match.match_date:""),
           "meta"
         ));
 
-        const report = latestReport(match.id);
+        const report=latestReport(match.id);
 
-        if(report) {
+        if(report){
           card.appendChild(text(
             "div",
             "Último informe: "+report.home_score+" - "+
             report.away_score+" · "+report.status+
-            (report.is_reverted === true ? " · REVERTIDO" : ""),
+            (report.is_reverted===true?" · REVERTIDO":""),
             "state"
           ));
 
-          if(report.fft_home || report.fft_away) {
+          if(report.fft_home||report.fft_away){
             card.appendChild(text(
               "div",
               "FFT: "+fftDescription(report,match),
@@ -1470,141 +1423,129 @@ function renderMatches() {
           }
         }
 
-        const owner = match.locked_by_discord_id;
-        const actions = document.createElement("div");
-        actions.className = "actions";
+        const owner=match.locked_by_discord_id;
+        const actions=document.createElement("div");
+        actions.className="actions";
 
-        if(!owner && isReferee) {
-          actions.appendChild(button("Reservar partido",async () => {
+        if(!owner&&isReferee){
+          actions.appendChild(button("Reservar partido",async()=>{
             await perform("lock",{fixtureId:match.id});
           }));
         }
 
-        if(owner === currentUser && isReferee) {
+        if(owner===currentUser&&isReferee){
           card.appendChild(text("div","Partido reservado por ti.","state"));
 
-          const modeButtons = document.createElement("div");
-          modeButtons.className = "mode-buttons";
+          const modeButtons=document.createElement("div");
+          modeButtons.className="mode-buttons";
 
-          const formContainer = document.createElement("div");
+          const formContainer=document.createElement("div");
 
-          modeButtons.appendChild(button(
-            "Partido normal",
-            () => {
-              formContainer.replaceChildren();
+          modeButtons.appendChild(button("Partido normal",()=>{
+            formContainer.replaceChildren();
 
-              const eventForm = createEventForm(match);
-              const metadataForm = createReportMetadata(match);
+            const eventForm=createEventForm(match);
+            const metadataForm=createReportMetadata(match);
 
-              const submit = button("Enviar informe normal",async () => {
-                try {
-                  const events = eventForm.collectEvents();
-                  const metadata = metadataForm.collectMetadata();
+            const submit=button("Enviar informe normal",async()=>{
+              try{
+                const events=eventForm.collectEvents();
+                const metadata=metadataForm.collectMetadata();
 
-                  const selected = [
-                    metadata.mvpPlayerId,
-                    metadata.podium1PlayerId,
-                    metadata.podium2PlayerId,
-                    metadata.podium3PlayerId
-                  ].filter(Boolean);
+                const selected=[
+                  metadata.mvpPlayerId,
+                  metadata.podium1PlayerId,
+                  metadata.podium2PlayerId,
+                  metadata.podium3PlayerId
+                ].filter(Boolean);
 
-                  if(new Set(selected).size !== selected.length) {
-                    throw new Error("No puedes repetir un jugador en el MVP y el podio.");
-                  }
-
-                  const result = await callPanel("submit",{
-                    fixtureId:match.id,
-                    mode:"normal",
-                    events,
-                    ...metadata,
-                    fftHome:false,
-                    fftAway:false,
-                    fftMessage:null
-                  });
-
-                  await copySubmittedActa(
-                    result.reportId,
-                    "Informe enviado para revisión.\nMarcador calculado: "+
-                    result.homeScore+" - "+result.awayScore
-                  );
-                } catch(error) {
-                  alert(error.message);
+                if(new Set(selected).size!==selected.length){
+                  throw new Error("No puedes repetir un jugador en el MVP y el podio.");
                 }
-              },"success");
 
-              formContainer.append(
-                eventForm,
-                metadataForm,
-                submit
-              );
-            }
-          ));
+                const result=await callPanel("submit",{
+                  fixtureId:match.id,
+                  mode:"normal",
+                  events,
+                  ...metadata,
+                  fftHome:false,
+                  fftAway:false,
+                  fftMessage:null
+                });
 
-          modeButtons.appendChild(button(
-            "FFT",
-            () => {
-              formContainer.replaceChildren();
+                await copySubmittedActa(
+                  result.reportId,
+                  "Informe enviado para revisión.\nMarcador calculado: "+
+                  result.homeScore+" - "+result.awayScore
+                );
+              }catch(error){
+                alert(error.message);
+              }
+            },"success");
 
-              const fftForm = createFftForm(match);
+            formContainer.append(eventForm,metadataForm,submit);
+          }));
 
-              const submit = button("Enviar informe FFT",async () => {
-                try {
-                  const fft = fftForm.collectFft();
+          modeButtons.appendChild(button("FFT",()=>{
+            formContainer.replaceChildren();
 
-                  const expectedHomeScore =
-                    fft.fftHome && !fft.fftAway ? 0 :
-                    !fft.fftHome && fft.fftAway ? 3 : 0;
+            const fftForm=createFftForm(match);
 
-                  const expectedAwayScore =
-                    fft.fftHome && !fft.fftAway ? 3 : 0;
+            const submit=button("Enviar informe FFT",async()=>{
+              try{
+                const fft=fftForm.collectFft();
 
-                  if(!confirm(
-                    "¿Enviar el informe FFT?\n\n"+
-                    "Local: "+(fft.fftHome ? "Infractor (-1 punto)" : "Sin sanción")+
-                    "\nVisitante: "+(fft.fftAway ? "Infractor (-1 punto)" : "Sin sanción")+
-                    "\nMarcador: "+expectedHomeScore+" - "+expectedAwayScore+
-                    "\n\nComunicado:\n"+fft.fftMessage+
-                    "\n\nEl informe quedará pendiente de aprobación."
-                  )) return;
+                const expectedHomeScore=
+                  fft.fftHome&&!fft.fftAway?0:
+                  !fft.fftHome&&fft.fftAway?3:0;
 
-                  const result = await callPanel("submit",{
-                    fixtureId:match.id,
-                    mode:"fft",
-                    events:[],
-                    fftHome:fft.fftHome,
-                    fftAway:fft.fftAway,
-                    fftMessage:fft.fftMessage
-                  });
+                const expectedAwayScore=
+                  fft.fftHome&&!fft.fftAway?3:0;
 
-                  await copySubmittedActa(
-                    result.reportId,
-                    "Informe FFT enviado para revisión.\n"+
-                    "Marcador: "+result.homeScore+" - "+result.awayScore+
-                    "\nFFT local: "+(result.fftHome ? "Sí" : "No")+
-                    "\nFFT visitante: "+(result.fftAway ? "Sí" : "No")
-                  );
-                } catch(error) {
-                  alert(error.message);
-                }
-              },"danger");
+                if(!confirm(
+                  "¿Enviar el informe FFT?\n\n"+
+                  "Local: "+(fft.fftHome?"Infractor (-1 punto)":"Sin sanción")+
+                  "\nVisitante: "+(fft.fftAway?"Infractor (-1 punto)":"Sin sanción")+
+                  "\nMarcador: "+expectedHomeScore+" - "+expectedAwayScore+
+                  "\n\nComunicado:\n"+fft.fftMessage+
+                  "\n\nEl informe quedará pendiente de aprobación."
+                ))return;
 
-              formContainer.append(fftForm,submit);
-            },
-            "danger"
-          ));
+                const result=await callPanel("submit",{
+                  fixtureId:match.id,
+                  mode:"fft",
+                  events:[],
+                  fftHome:fft.fftHome,
+                  fftAway:fft.fftAway,
+                  fftMessage:fft.fftMessage
+                });
 
-          const formBox = document.createElement("div");
-          formBox.className = "match-form";
+                await copySubmittedActa(
+                  result.reportId,
+                  "Informe FFT enviado para revisión.\n"+
+                  "Marcador: "+result.homeScore+" - "+result.awayScore+
+                  "\nFFT local: "+(result.fftHome?"Sí":"No")+
+                  "\nFFT visitante: "+(result.fftAway?"Sí":"No")
+                );
+              }catch(error){
+                alert(error.message);
+              }
+            },"danger");
+
+            formContainer.append(fftForm,submit);
+          },"danger"));
+
+          const formBox=document.createElement("div");
+          formBox.className="match-form";
           formBox.append(
             text("h3","¿Qué informe vas a realizar?"),
             text("p","Elige el tipo de acta para este partido.")
           );
           formBox.append(modeButtons,formContainer);
-
           card.appendChild(formBox);
         }
 
-        if(owner && owner !== currentUser) {
+        if(owner&&owner!==currentUser){
           card.appendChild(text(
             "div",
             "Reservado por árbitro: "+owner,
@@ -1612,19 +1553,19 @@ function renderMatches() {
           ));
         }
 
-        if(canApprove && owner) {
-          actions.appendChild(button("Desbloquear",async () => {
-            if(confirm("¿Desbloquear este partido?")) {
+        if(canApprove&&owner){
+          actions.appendChild(button("Desbloquear",async()=>{
+            if(confirm("¿Desbloquear este partido?")){
               await perform("unlock",{fixtureId:match.id});
             }
           },"danger"));
 
-          const target = document.createElement("input");
-          target.placeholder = "ID Discord del árbitro";
-          target.style.maxWidth = "260px";
+          const target=document.createElement("input");
+          target.placeholder="ID Discord del árbitro";
+          target.style.maxWidth="260px";
           actions.appendChild(target);
 
-          actions.appendChild(button("Reasignar",async () => {
+          actions.appendChild(button("Reasignar",async()=>{
             await perform("reassign",{
               fixtureId:match.id,
               targetDiscordId:target.value.trim()
@@ -1644,195 +1585,170 @@ function renderMatches() {
 // DESCRIPCION FFT
 // ======================================
 
-function fftDescription(report,fixture=null) {
-  const match = fixture || fixtureForReport(report);
+function fftDescription(report,fixture=null){
+  const match=fixture||fixtureForReport(report);
+  const homeName=match?.home_name||"Local";
+  const awayName=match?.away_name||"Visitante";
 
-  const homeName = match?.home_name || "Local";
-  const awayName = match?.away_name || "Visitante";
-
-  if(report.fft_home && report.fft_away) {
-    return `${homeName} y ${awayName} (-1 punto para cada uno)`;
+  if(report.fft_home&&report.fft_away){
+    return`${homeName} y ${awayName} (-1 punto para cada uno)`;
   }
 
-  if(report.fft_home) {
-    return `${homeName} (local, -1 punto)`;
-  }
+  if(report.fft_home)return`${homeName} (local, -1 punto)`;
+  if(report.fft_away)return`${awayName} (visitante, -1 punto)`;
 
-  if(report.fft_away) {
-    return `${awayName} (visitante, -1 punto)`;
-  }
-
-  return "Ninguno";
+  return"Ninguno";
 }
 
 // ======================================
 // CREAR ACTA PARA DISCORD
 // ======================================
 
-function discordUser(player) {
-  if(!player) return "Jugador desconocido";
+function discordUser(player){
+  if(!player)return"Jugador desconocido";
   return player.discord_id
-    ? `<@${player.discord_id}>`
-    : playerDisplayName(player);
+    ?`<@${player.discord_id}>`
+    :playerDisplayName(player);
 }
 
-function formatMinute(event) {
-  const minute = Number(event.minute);
-  const extra = Number(event.stoppage_time || 0);
-  return extra > 0 ? `${minute}+${extra}'` : `${minute}'`;
+function formatMinute(event){
+  const minute=Number(event.minute);
+  const extra=Number(event.stoppage_time||0);
+  return extra>0?`${minute}+${extra}'`:`${minute}'`;
 }
 
-function makeActa(report) {
-  const fixture = fixtureForReport(report);
+function makeActa(report){
+  const fixture=fixtureForReport(report);
 
-  if(!fixture) {
-    throw new Error("No se encuentra el partido de este informe.");
-  }
+  if(!fixture)throw new Error("No se encuentra el partido de este informe.");
 
-  const home = fixture.home_name;
-  const away = fixture.away_name;
-  const homeEmoji = clubEmoji(home);
-  const awayEmoji = clubEmoji(away);
+  const home=fixture.home_name;
+  const away=fixture.away_name;
+  const homeEmoji=clubEmoji(home);
+  const awayEmoji=clubEmoji(away);
 
-  const date = fixture.match_date
-    ? fixture.match_date.split("-").reverse().join("/")
-    : "Fecha no disponible";
+  const date=fixture.match_date
+    ?fixture.match_date.split("-").reverse().join("/")
+    :"Fecha no disponible";
 
-  const lines = [];
+  const lines=[];
 
-  lines.push(`${EMOJI.league} | GTFL - Fecha ${fixture.matchday ?? "?"}`);
+  lines.push(`${EMOJI.league} | GTFL - Fecha ${fixture.matchday??fixture.jornada??"?"}`);
   lines.push(`📅 FECHA: ${date}`);
   lines.push("");
-
   lines.push(`**${home} ${report.home_score} - ${report.away_score} ${away}**`);
   lines.push("");
 
-  if(report.fft_home || report.fft_away) {
+  if(report.fft_home||report.fft_away){
     lines.push("**INFORME FFT**");
     lines.push("Equipo infractor: "+fftDescription(report,fixture));
     lines.push("");
 
-    if(report.fft_message) {
+    if(report.fft_message){
       lines.push("**COMUNICADO DEL ÁRBITRO**");
       lines.push(report.fft_message);
       lines.push("");
     }
 
-    lines.push(
-      `Marcador registrado: ${report.home_score} - ${report.away_score}`
-    );
+    lines.push(`Marcador registrado: ${report.home_score} - ${report.away_score}`);
 
-    if(report.status === "approved" && report.is_reverted !== true) {
+    if(report.status==="approved"&&report.is_reverted!==true){
       lines.push("Informe FFT aprobado por Dirección.");
       lines.push("La sanción correspondiente queda aplicada en la clasificación pública cuando esta procesa los FFT aprobados.");
-    } else if(report.is_reverted === true) {
+    }else if(report.is_reverted===true){
       lines.push("Este informe FFT ha sido revertido por Dirección. No debe contar en la clasificación.");
-    } else {
+    }else{
       lines.push("Sanción pendiente de aprobación por Dirección.");
     }
 
     return lines.join("\n");
   }
 
-  const refereeMentions = [
+  const refereeMentions=[
     report.referee_discord_id,
     report.second_referee_discord_id
-  ].filter(Boolean).map(id => `<@${id}>`);
+  ].filter(Boolean).map(id=>`<@${id}>`);
 
   lines.push(
-    `${EMOJI.referee} **REF:** ${refereeMentions.length ? refereeMentions.join(", ") : "N/A"}`
+    `${EMOJI.referee} **REF:** ${refereeMentions.length?refereeMentions.join(", "):"N/A"}`
   );
 
-  const streamerMentions = (report.streamer_discord_ids || [])
-    .map(id => `<@${id}>`);
-
-  const journalistMentions = (report.journalist_discord_ids || [])
-    .map(id => `<@${id}>`);
+  const streamerMentions=(report.streamer_discord_ids||[]).map(id=>`<@${id}>`);
+  const journalistMentions=(report.journalist_discord_ids||[]).map(id=>`<@${id}>`);
 
   lines.push(
-    `📹 **STREAMERS:** ${streamerMentions.length ? streamerMentions.join(", ") : "N/A"}`
+    `📹 **STREAMERS:** ${streamerMentions.length?streamerMentions.join(", "):"N/A"}`
   );
 
   lines.push(
-    `${EMOJI.journalist} **PERIODISTAS:** ${journalistMentions.length ? journalistMentions.join(", ") : "N/A"}`
+    `${EMOJI.journalist} **PERIODISTAS:** ${journalistMentions.length?journalistMentions.join(", "):"N/A"}`
   );
 
   lines.push("");
   lines.push(
-    `**${homeEmoji ? homeEmoji+" " : ""}${home} ${report.home_score} - ${report.away_score} ${away}${awayEmoji ? " "+awayEmoji : ""}**`
+    `**${homeEmoji?homeEmoji+" ":""}${home} ${report.home_score} - ${report.away_score} ${away}${awayEmoji?" "+awayEmoji:""}**`
   );
 
-  const events = currentData.events
-    .filter(e => Number(e.report_id) === Number(report.id))
-    .sort((a,b) =>
-      Number(a.minute)-Number(b.minute) ||
-      Number(a.stoppage_time || 0)-Number(b.stoppage_time || 0)
+  const events=currentData.events
+    .filter(e=>Number(e.report_id)===Number(report.id))
+    .sort((a,b)=>
+      Number(a.minute)-Number(b.minute)||
+      Number(a.stoppage_time||0)-Number(b.stoppage_time||0)
     );
 
   lines.push("");
   lines.push("**EVENTOS DEL PARTIDO**");
 
-  if(!events.length) {
-    lines.push("Sin eventos registrados.");
-  }
+  if(!events.length)lines.push("Sin eventos registrados.");
 
-  events.forEach(event => {
-    const player = playerById(event.player_id);
-    const assist = playerById(event.assist_player_id);
-    const playerText = discordUser(player);
-    const minute = formatMinute(event);
+  events.forEach(event=>{
+    const player=playerById(event.player_id);
+    const assist=playerById(event.assist_player_id);
+    const playerText=discordUser(player);
+    const minute=formatMinute(event);
 
-    if(event.event_type === "goal") {
-      if(event.own_goal) {
-        lines.push(
-          `**\`${minute}\`** ${EMOJI.ownGoal} ${playerText} (P.P.)`
-        );
-      } else {
+    if(event.event_type==="goal"){
+      if(event.own_goal){
+        lines.push(`**\`${minute}\`** ${EMOJI.ownGoal} ${playerText} (P.P.)`);
+      }else{
         lines.push(
           `**\`${minute}\`** ⚽ ${playerText}`+
-          (assist ? ` 🍷 Asistencia: ${discordUser(assist)}` : "")
+          (assist?` 🍷 Asistencia: ${discordUser(assist)}`:"")
         );
       }
-    } else if(event.event_type === "yellow_card") {
-      lines.push(
-        `**\`${minute}\`** ${EMOJI.yellow} ${playerText}`
-      );
-    } else if(event.event_type === "red_card") {
-      lines.push(
-        `**\`${minute}\`** ${EMOJI.red} ${playerText}`
-      );
+    }else if(event.event_type==="yellow_card"){
+      lines.push(`**\`${minute}\`** ${EMOJI.yellow} ${playerText}`);
+    }else if(event.event_type==="red_card"){
+      lines.push(`**\`${minute}\`** ${EMOJI.red} ${playerText}`);
     }
   });
 
   lines.push("");
   lines.push("**MAN OF THE MATCH**");
 
-  const mvp = playerById(report.mvp_player_id);
+  const mvp=playerById(report.mvp_player_id);
 
-  if(mvp) {
-    lines.push(
-      `${clubEmoji(clubName(mvp.club_id))} | ${discordUser(mvp)}`
-    );
-  } else {
+  if(mvp){
+    lines.push(`${clubEmoji(clubName(mvp.club_id))} | ${discordUser(mvp)}`);
+  }else{
     lines.push("N/A");
   }
 
   lines.push("");
   lines.push("**MENCIONES:**");
 
-  const podium = [
+  const podium=[
     {emoji:"🥇",id:report.podium_1_player_id},
     {emoji:"🥈",id:report.podium_2_player_id},
     {emoji:"🥉",id:report.podium_3_player_id}
   ];
 
-  podium.forEach(item => {
-    const player = playerById(item.id);
-
+  podium.forEach(item=>{
+    const player=playerById(item.id);
     lines.push(
       player
-        ? `${item.emoji} | ${clubEmoji(clubName(player.club_id))} ${discordUser(player)}`
-        : `${item.emoji} | N/A`
+        ?`${item.emoji} | ${clubEmoji(clubName(player.club_id))} ${discordUser(player)}`
+        :`${item.emoji} | N/A`
     );
   });
 
@@ -1843,12 +1759,11 @@ function makeActa(report) {
 // INFORMES Y APROBACIONES
 // ======================================
 
-function formatRevertedDate(value) {
-  if(!value) return "Fecha no disponible";
+function formatRevertedDate(value){
+  if(!value)return"Fecha no disponible";
 
-  const date = new Date(value);
-
-  if(Number.isNaN(date.getTime())) return "Fecha no disponible";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return"Fecha no disponible";
 
   return date.toLocaleString("es-ES",{
     dateStyle:"short",
@@ -1856,64 +1771,57 @@ function formatRevertedDate(value) {
   });
 }
 
-function renderReports() {
-  const pendingContainer = $("pendingReports");
-  const approvedContainer = $("approvedReports");
-  const revertedContainer = $("revertedReports");
+function renderReports(){
+  const pendingContainer=$("pendingReports");
+  const approvedContainer=$("approvedReports");
+  const revertedContainer=$("revertedReports");
 
   pendingContainer.replaceChildren();
   approvedContainer.replaceChildren();
   revertedContainer.replaceChildren();
 
-  if(!canApprove) {
+  if(!canApprove){
     pendingContainer.appendChild(text("p","No tienes permisos de dirección."));
     approvedContainer.appendChild(text("p","No tienes permisos de dirección."));
     revertedContainer.appendChild(text("p","No tienes permisos de dirección."));
     return;
   }
 
-  const reports = currentData.reports || [];
+  const reports=currentData.reports||[];
 
-  const pending = reports.filter(r => r.status === "pending");
-  const approved = reports.filter(
-    r => r.status === "approved" && r.is_reverted !== true
-  );
-  const reverted = reports.filter(
-    r => r.status === "approved" && r.is_reverted === true
-  );
+  const pending=reports.filter(r=>r.status==="pending");
+  const approved=reports.filter(r=>r.status==="approved"&&r.is_reverted!==true);
+  const reverted=reports.filter(r=>r.status==="approved"&&r.is_reverted===true);
 
-  if(!pending.length) {
+  if(!pending.length){
     pendingContainer.appendChild(text("p","No hay informes pendientes."));
   }
 
-  pending.forEach(report => {
-    const card = document.createElement("div");
-    card.className = "report";
+  pending.forEach(report=>{
+    const card=document.createElement("div");
+    card.className="report";
 
-    const fixture = fixtureForReport(report);
-    const title = fixture
-      ? fixture.home_name+" vs "+fixture.away_name
-      : "Partido #"+report.fixture_id;
+    const fixture=fixtureForReport(report);
+    const title=fixture
+      ?fixture.home_name+" vs "+fixture.away_name
+      :"Partido #"+report.fixture_id;
 
     card.appendChild(text(
       "strong",
       title+" · "+report.home_score+" - "+report.away_score
     ));
 
-    card.appendChild(text(
-      "p",
-      "Árbitro: "+report.referee_discord_id
-    ));
+    card.appendChild(text("p","Árbitro: "+report.referee_discord_id));
 
     card.appendChild(text(
       "p",
-      report.fft_home || report.fft_away
-        ? "Tipo de informe: FFT"
-        : "Tipo de informe: Partido normal",
+      report.fft_home||report.fft_away
+        ?"Tipo de informe: FFT"
+        :"Tipo de informe: Partido normal",
       "state"
     ));
 
-    if(report.fft_home || report.fft_away) {
+    if(report.fft_home||report.fft_away){
       card.appendChild(text(
         "p",
         "Equipo infractor: "+fftDescription(report,fixture),
@@ -1926,54 +1834,54 @@ function renderReports() {
         "state"
       ));
 
-      if(report.fft_message) {
-        const message = document.createElement("div");
-        message.className = "fft-message";
+      if(report.fft_message){
+        const message=document.createElement("div");
+        message.className="fft-message";
         message.appendChild(text("strong","COMUNICADO DEL ÁRBITRO"));
         message.appendChild(text("p",report.fft_message));
         card.appendChild(message);
       }
     }
 
-    const events = currentData.events.filter(
-      e => Number(e.report_id) === Number(report.id)
+    const events=currentData.events.filter(
+      e=>Number(e.report_id)===Number(report.id)
     );
 
-    const details = document.createElement("div");
-    details.className = "report-events";
+    const details=document.createElement("div");
+    details.className="report-events";
 
-    if(!report.fft_home && !report.fft_away) {
-      events.forEach(e => {
-        const player = playerById(e.player_id);
-        const assist = playerById(e.assist_player_id);
+    if(!report.fft_home&&!report.fft_away){
+      events.forEach(e=>{
+        const player=playerById(e.player_id);
+        const assist=playerById(e.assist_player_id);
 
-        const labels = {
-          goal:e.own_goal ? "Autogol" : "Gol",
+        const labels={
+          goal:e.own_goal?"Autogol":"Gol",
           yellow_card:"Amarilla",
           red_card:"Roja"
         };
 
         details.appendChild(text(
           "p",
-          (labels[e.event_type] || e.event_type)+
-          " · "+(player ? playerDisplayName(player) : e.player_name || "Jugador")+
+          (labels[e.event_type]||e.event_type)+
+          " · "+(player?playerDisplayName(player):e.player_name||"Jugador")+
           " · "+formatMinute(e)+
-          (assist ? " · Asistencia: "+playerDisplayName(assist) : "")
+          (assist?" · Asistencia: "+playerDisplayName(assist):"")
         ));
       });
 
-      if(events.length) card.appendChild(details);
+      if(events.length)card.appendChild(details);
     }
 
-    const actions = document.createElement("div");
-    actions.className = "actions";
+    const actions=document.createElement("div");
+    actions.className="actions";
 
-    actions.appendChild(button("Aprobar",async () => {
+    actions.appendChild(button("Aprobar",async()=>{
       if(confirm(
-        report.fft_home || report.fft_away
-          ? "¿Aprobar este informe FFT? La clasificación pública deberá contar la sanción a partir de este informe aprobado."
-          : "¿Aprobar este resultado?"
-      )) {
+        report.fft_home||report.fft_away
+          ?"¿Aprobar este informe FFT? La clasificación pública deberá contar la sanción a partir de este informe aprobado."
+          :"¿Aprobar este resultado?"
+      )){
         await perform("review",{
           reportId:report.id,
           decision:"approved"
@@ -1981,8 +1889,8 @@ function renderReports() {
       }
     },"success"));
 
-    actions.appendChild(button("Rechazar",async () => {
-      if(confirm("¿Rechazar este informe?")) {
+    actions.appendChild(button("Rechazar",async()=>{
+      if(confirm("¿Rechazar este informe?")){
         await perform("review",{
           reportId:report.id,
           decision:"rejected"
@@ -1994,82 +1902,76 @@ function renderReports() {
     pendingContainer.appendChild(card);
   });
 
-  if(!approved.length) {
+  if(!approved.length){
     approvedContainer.appendChild(text("p","No hay informes aprobados activos."));
   }
 
-  approved.forEach(report => {
-    const fixture = fixtureForReport(report);
-    const card = document.createElement("div");
-    card.className = "report";
+  approved.forEach(report=>{
+    const fixture=fixtureForReport(report);
+    const card=document.createElement("div");
+    card.className="report";
 
     card.appendChild(text(
       "strong",
-      (fixture ? fixture.home_name+" vs "+fixture.away_name : "Partido #"+report.fixture_id)+
+      (fixture?fixture.home_name+" vs "+fixture.away_name:"Partido #"+report.fixture_id)+
       " · "+report.home_score+" - "+report.away_score
     ));
 
-    card.appendChild(text(
-      "p",
-      "Informe aprobado · Partido #"+report.fixture_id
-    ));
+    card.appendChild(text("p","Informe aprobado · Partido #"+report.fixture_id));
 
     card.appendChild(text(
       "p",
-      report.fft_home || report.fft_away
-        ? "Informe FFT aprobado · "+fftDescription(report,fixture)
-        : "Partido normal aprobado",
+      report.fft_home||report.fft_away
+        ?"Informe FFT aprobado · "+fftDescription(report,fixture)
+        :"Partido normal aprobado",
       "state"
     ));
 
-    if((report.fft_home || report.fft_away) && report.fft_message) {
-      const message = document.createElement("div");
-      message.className = "fft-message";
+    if((report.fft_home||report.fft_away)&&report.fft_message){
+      const message=document.createElement("div");
+      message.className="fft-message";
       message.appendChild(text("strong","COMUNICADO DEL ÁRBITRO"));
       message.appendChild(text("p",report.fft_message));
       card.appendChild(message);
     }
 
-    card.appendChild(button("Copiar acta para Discord",async () => {
-      try {
-        const acta = makeActa(report);
+    card.appendChild(button("Copiar acta para Discord",async()=>{
+      try{
+        const acta=makeActa(report);
         await navigator.clipboard.writeText(acta);
         alert("Acta copiada. Ya puedes pegarla en Discord.");
-      } catch(error) {
+      }catch(error){
         alert("No se pudo copiar el acta: "+error.message);
       }
     },"success"));
 
-    if(canApprove) {
-      card.appendChild(button("Revertir resultado",async () => {
-        const reason = prompt(
-          "Escribe el motivo obligatorio de la reversión:"
-        );
+    if(canApprove){
+      card.appendChild(button("Revertir resultado",async()=>{
+        const reason=prompt("Escribe el motivo obligatorio de la reversión:");
 
-        if(reason === null) return;
-
-        if(!reason.trim()) {
+        if(reason===null)return;
+        if(!reason.trim()){
           alert("Debes indicar un motivo para revertir el resultado.");
           return;
         }
 
-        if(reason.trim().length > 500) {
+        if(reason.trim().length>500){
           alert("El motivo no puede superar los 500 caracteres.");
           return;
         }
 
-        const confirmed = confirm(
+        const confirmed=confirm(
           "¿CONFIRMAS LA REVERSIÓN?\n\n"+
           "Partido: "+(fixture
-            ? fixture.home_name+" vs "+fixture.away_name
-            : "Partido #"+report.fixture_id)+
+            ?fixture.home_name+" vs "+fixture.away_name
+            :"Partido #"+report.fixture_id)+
           "\nResultado: "+report.home_score+" - "+report.away_score+
           "\n\nEl resultado dejará de contar como aprobado y el partido se desbloqueará.\n"+
           "Si es FFT, su sanción también deberá dejar de contar.\n\n"+
           "Motivo: "+reason.trim()
         );
 
-        if(!confirmed) return;
+        if(!confirmed)return;
 
         await perform("revert",{
           reportId:report.id,
@@ -2081,143 +1983,136 @@ function renderReports() {
     approvedContainer.appendChild(card);
   });
 
-  if(!reverted.length) {
-    revertedContainer.appendChild(
-      text("p","Todavía no hay informes revertidos.")
-    );
+  if(!reverted.length){
+    revertedContainer.appendChild(text("p","Todavía no hay informes revertidos."));
   }
 
-  reverted
-    .sort((a,b) =>
-      new Date(b.reverted_at || 0).getTime() -
-      new Date(a.reverted_at || 0).getTime()
-    )
-    .forEach(report => {
-      const fixture = fixtureForReport(report);
-      const card = document.createElement("div");
-      card.className = "report reverted-report";
+  reverted.sort((a,b)=>
+    new Date(b.reverted_at||0).getTime()-
+    new Date(a.reverted_at||0).getTime()
+  ).forEach(report=>{
+    const fixture=fixtureForReport(report);
+    const card=document.createElement("div");
+    card.className="report reverted-report";
 
-      card.appendChild(text(
-        "strong",
-        (fixture
-          ? fixture.home_name+" vs "+fixture.away_name
-          : "Partido #"+report.fixture_id)+
-        " · "+report.home_score+" - "+report.away_score
-      ));
+    card.appendChild(text(
+      "strong",
+      (fixture
+        ?fixture.home_name+" vs "+fixture.away_name
+        :"Partido #"+report.fixture_id)+
+      " · "+report.home_score+" - "+report.away_score
+    ));
 
-      card.appendChild(text(
-        "p",
-        "Resultado revertido · Partido #"+report.fixture_id,
-        "reverted-label"
-      ));
+    card.appendChild(text(
+      "p",
+      "Resultado revertido · Partido #"+report.fixture_id,
+      "reverted-label"
+    ));
 
-      card.appendChild(text(
-        "p",
-        report.fft_home || report.fft_away
-          ? "Tipo: FFT · "+fftDescription(report,fixture)
-          : "Tipo: Partido normal",
-        "state"
-      ));
+    card.appendChild(text(
+      "p",
+      report.fft_home||report.fft_away
+        ?"Tipo: FFT · "+fftDescription(report,fixture)
+        :"Tipo: Partido normal",
+      "state"
+    ));
 
-      card.appendChild(text(
-        "p",
-        "Motivo: "+(report.revert_reason || "No especificado")
-      ));
+    card.appendChild(text(
+      "p",
+      "Motivo: "+(report.revert_reason||"No especificado")
+    ));
 
-      card.appendChild(text(
-        "p",
-        "Revertido por Discord ID: "+
-        (report.reverted_by_discord_id || "No disponible")
-      ));
+    card.appendChild(text(
+      "p",
+      "Revertido por Discord ID: "+
+      (report.reverted_by_discord_id||"No disponible")
+    ));
 
-      card.appendChild(text(
-        "p",
-        "Fecha: "+formatRevertedDate(report.reverted_at)
-      ));
+    card.appendChild(text(
+      "p",
+      "Fecha: "+formatRevertedDate(report.reverted_at)
+    ));
 
-      revertedContainer.appendChild(card);
-    });
+    revertedContainer.appendChild(card);
+  });
 }
 
 // ======================================
-// GESTION DE PLANTILLAS
+// PLANTILLAS
 // ======================================
 
-function renderPlayers() {
-  const clubSelect = $("newPlayerClub");
+function renderPlayers(){
+  const clubSelect=$("newPlayerClub");
   clubSelect.replaceChildren();
 
-  currentData.clubs.forEach(c => {
-    const option = document.createElement("option");
-    option.value = c.id;
-    option.textContent = c.name;
+  currentData.clubs.forEach(c=>{
+    const option=document.createElement("option");
+    option.value=c.id;
+    option.textContent=c.name;
     clubSelect.appendChild(option);
   });
 
-  const list = $("playersList");
+  const list=$("playersList");
   list.replaceChildren();
 
-  currentData.clubs.forEach(club => {
+  currentData.clubs.forEach(club=>{
     list.appendChild(text("h3",club.name));
 
-    const players = currentData.players.filter(
-      p => Number(p.club_id) === Number(club.id)
+    const players=currentData.players.filter(
+      p=>Number(p.club_id)===Number(club.id)
     );
 
-    if(!players.length) {
+    if(!players.length){
       list.appendChild(text("p","No hay jugadores registrados."));
     }
 
-    players.forEach(player => {
-      const card = document.createElement("div");
-      card.className = "player-card";
+    players.forEach(player=>{
+      const card=document.createElement("div");
+      card.className="player-card";
 
-      const identity = document.createElement("div");
-      identity.className = "player-identity";
-
+      const identity=document.createElement("div");
+      identity.className="player-identity";
       identity.appendChild(playerAvatar(player));
 
-      const main = document.createElement("div");
-      main.className = "player-main";
+      const main=document.createElement("div");
+      main.className="player-main";
 
-      const title = document.createElement("strong");
-      title.textContent =
-        playerDisplayName(player) +
-        " · " +
-        (player.active !== false ? "Activo" : "Inactivo");
+      const title=document.createElement("strong");
+      title.textContent=
+        playerDisplayName(player)+
+        " · "+
+        (player.active!==false?"Activo":"Inactivo");
 
-      const roblox = document.createElement("div");
-      roblox.className = "player-roblox";
+      const roblox=document.createElement("div");
+      roblox.className="player-roblox";
 
-      const username = playerRobloxUsername(player);
-      roblox.textContent = username ? "@"+username : "Usuario de Roblox no disponible";
+      const username=playerRobloxUsername(player);
+      roblox.textContent=username?"@"+username:"Usuario de Roblox no disponible";
 
       main.append(title,roblox);
       identity.appendChild(main);
       card.appendChild(identity);
 
-      const name = document.createElement("input");
-      name.value = playerDisplayName(player);
-      name.maxLength = 60;
+      const name=document.createElement("input");
+      name.value=playerDisplayName(player);
+      name.maxLength=60;
 
-      const discord = document.createElement("input");
-      discord.placeholder = "Discord ID del jugador";
-      discord.value = player.discord_id || "";
+      const discord=document.createElement("input");
+      discord.placeholder="Discord ID del jugador";
+      discord.value=player.discord_id||"";
 
-      const clubChoice = makeSelect(
-        currentData.clubs.map(c => ({
-          value:c.id,
-          label:c.name
-        })),
+      const clubChoice=makeSelect(
+        currentData.clubs.map(c=>({value:c.id,label:c.name})),
         "Club"
       );
-      clubChoice.value = player.club_id;
 
-      const actions = document.createElement("div");
-      actions.className = "actions";
+      clubChoice.value=player.club_id;
 
-      if(player.active !== false) {
-        actions.appendChild(button("Guardar cambios",async () => {
+      const actions=document.createElement("div");
+      actions.className="actions";
+
+      if(player.active!==false){
+        actions.appendChild(button("Guardar cambios",async()=>{
           await perform("update_player",{
             playerId:player.id,
             name:name.value.trim(),
@@ -2226,8 +2121,8 @@ function renderPlayers() {
           });
         }));
 
-        actions.appendChild(button("Desactivar",async () => {
-          if(confirm("¿Desactivar a "+playerDisplayName(player)+"?")) {
+        actions.appendChild(button("Desactivar",async()=>{
+          if(confirm("¿Desactivar a "+playerDisplayName(player)+"?")){
             await perform("delete_player",{playerId:player.id});
           }
         },"danger"));
@@ -2239,34 +2134,480 @@ function renderPlayers() {
   });
 }
 
-$("addPlayer").onclick = async () => {
-  const name = $("newPlayerName").value.trim();
-  const clubId = Number($("newPlayerClub").value);
-  const discordId = $("newPlayerDiscord").value.trim();
+$("addPlayer").onclick=async()=>{
+  const name=$("newPlayerName").value.trim();
+  const clubId=Number($("newPlayerClub").value);
+  const discordId=$("newPlayerDiscord").value.trim();
 
-  if(!name || !clubId) {
+  if(!name||!clubId){
     alert("Introduce nombre y club.");
     return;
   }
 
   await perform("add_player",{name,clubId,discordId});
 
-  $("newPlayerName").value = "";
-  $("newPlayerDiscord").value = "";
+  $("newPlayerName").value="";
+  $("newPlayerDiscord").value="";
+};
+
+// ======================================
+// CALENDARIO
+// ======================================
+
+function parseFixtureDate(value){
+  if(!value)return null;
+
+  const match=String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+  if(match){
+    return new Date(
+      Number(match[1]),
+      Number(match[2])-1,
+      Number(match[3])
+    );
+  }
+
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return null;
+
+  return new Date(date.getFullYear(),date.getMonth(),date.getDate());
+}
+
+function dateKey(date){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,"0");
+  const d=String(date.getDate()).padStart(2,"0");
+  return`${y}-${m}-${d}`;
+}
+
+function renderCalendar(){
+  const grid=$("calendarGrid");
+  const unassigned=$("calendarUnassigned");
+
+  if(!grid||!unassigned)return;
+
+  grid.replaceChildren();
+  unassigned.replaceChildren();
+
+  if(!currentData)return;
+
+  const year=calendarDate.getFullYear();
+  const month=calendarDate.getMonth();
+
+  $("calendarMonth").textContent=new Date(year,month,1)
+    .toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+
+  const weekdays=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+
+  weekdays.forEach(day=>{
+    grid.appendChild(text("div",day,"calendar-weekday"));
+  });
+
+  const firstDay=new Date(year,month,1);
+  const offset=(firstDay.getDay()+6)%7;
+  const daysInMonth=new Date(year,month+1,0).getDate();
+
+  const fixtures=currentData.fixtures||[];
+  const byDate={};
+  const noDate=[];
+
+  fixtures.forEach(match=>{
+    const date=parseFixtureDate(match.match_date);
+
+    if(!date){
+      noDate.push(match);
+      return;
+    }
+
+    const key=dateKey(date);
+    if(!byDate[key])byDate[key]=[];
+    byDate[key].push(match);
+  });
+
+  for(let i=0;i<offset;i++){
+    const empty=document.createElement("div");
+    empty.className="calendar-day empty";
+    grid.appendChild(empty);
+  }
+
+  const todayKey=dateKey(new Date());
+
+  for(let day=1;day<=daysInMonth;day++){
+    const date=new Date(year,month,day);
+    const key=dateKey(date);
+
+    const cell=document.createElement("div");
+    cell.className="calendar-day";
+
+    if(key===todayKey)cell.classList.add("today");
+
+    cell.appendChild(text("div",String(day),"calendar-day-number"));
+
+    (byDate[key]||[]).forEach(match=>{
+      const matchBox=document.createElement("div");
+      matchBox.className="calendar-match";
+
+      const names=text(
+        "strong",
+        (match.home_name||"Local")+" vs "+(match.away_name||"Visitante")
+      );
+
+      const jornada=text(
+        "span",
+        "Jornada "+(match.matchday??match.jornada??"—")
+      );
+
+      matchBox.append(names,jornada);
+      cell.appendChild(matchBox);
+    });
+
+    grid.appendChild(cell);
+  }
+
+  if(noDate.length){
+    unassigned.appendChild(text("h3","Partidos sin fecha asignada"));
+
+    noDate.forEach(match=>{
+      const card=document.createElement("div");
+      card.className="partido";
+
+      card.appendChild(text(
+        "strong",
+        (match.home_name||"Local")+" vs "+(match.away_name||"Visitante")
+      ));
+
+      card.appendChild(text(
+        "p",
+        "Jornada "+(match.matchday??match.jornada??"—")+
+        " · Partido #"+match.id,
+        "meta"
+      ));
+
+      unassigned.appendChild(card);
+    });
+  }
+
+  if(!fixtures.length){
+    unassigned.appendChild(text("p","No hay partidos disponibles."));
+  }
+}
+
+$("calendarPrev").onclick=()=>{
+  calendarDate=new Date(
+    calendarDate.getFullYear(),
+    calendarDate.getMonth()-1,
+    1
+  );
+  renderCalendar();
+};
+
+$("calendarNext").onclick=()=>{
+  calendarDate=new Date(
+    calendarDate.getFullYear(),
+    calendarDate.getMonth()+1,
+    1
+  );
+  renderCalendar();
+};
+
+// ======================================
+// CENTRO MULTIMEDIA
+// ======================================
+
+function drawMedia(){
+  const canvas=$("mediaCanvas");
+  const ctx=canvas.getContext("2d");
+
+  const type=$("mediaType").value;
+  const title=$("mediaTitle").value.trim()||"GTFL";
+  const home=$("mediaHome").value.trim()||"EQUIPO LOCAL";
+  const away=$("mediaAway").value.trim()||"EQUIPO VISITANTE";
+  const homeScore=$("mediaHomeScore").value||"0";
+  const awayScore=$("mediaAwayScore").value||"0";
+  const date=$("mediaDate").value.trim();
+
+  const W=canvas.width;
+  const H=canvas.height;
+
+  ctx.clearRect(0,0,W,H);
+
+  const gradient=ctx.createLinearGradient(0,0,W,H);
+  gradient.addColorStop(0,"#071225");
+  gradient.addColorStop(.55,"#102b50");
+  gradient.addColorStop(1,"#050a14");
+
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,W,H);
+
+  if(mediaBackgroundImage){
+    ctx.save();
+    ctx.globalAlpha=.23;
+
+    const image=mediaBackgroundImage;
+    const scale=Math.max(W/image.width,H/image.height);
+    const width=image.width*scale;
+    const height=image.height*scale;
+
+    ctx.drawImage(
+      image,
+      (W-width)/2,
+      (H-height)/2,
+      width,
+      height
+    );
+
+    ctx.restore();
+
+    ctx.fillStyle="rgba(3,9,20,.62)";
+    ctx.fillRect(0,0,W,H);
+  }
+
+  ctx.fillStyle="rgba(57,135,246,.13)";
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.lineTo(500,0);
+  ctx.lineTo(0,500);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle="rgba(57,135,246,.12)";
+  ctx.beginPath();
+  ctx.moveTo(W,H);
+  ctx.lineTo(W-500,H);
+  ctx.lineTo(W,H-500);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle="#3987f6";
+  ctx.fillRect(0,0,W,10);
+  ctx.fillRect(0,H-10,W,10);
+
+  ctx.textAlign="center";
+
+  ctx.fillStyle="#60a5fa";
+  ctx.font="bold 23px Arial";
+  ctx.fillText("GLORY TOUCH FOOTBALL LEAGUE",W/2,75);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="900 64px Arial";
+  ctx.fillText(title.toUpperCase(),W/2,155);
+
+  ctx.strokeStyle="rgba(96,165,250,.7)";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(280,185);
+  ctx.lineTo(920,185);
+  ctx.stroke();
+
+  if(type==="match"){
+    ctx.fillStyle="#60a5fa";
+    ctx.font="bold 25px Arial";
+    ctx.fillText("PRÓXIMO PARTIDO",W/2,250);
+
+    ctx.fillStyle="#ffffff";
+    ctx.font="bold 48px Arial";
+    ctx.fillText(home,W/2,355);
+
+    ctx.fillStyle="#94a3b8";
+    ctx.font="bold 30px Arial";
+    ctx.fillText("VS",W/2,415);
+
+    ctx.fillStyle="#ffffff";
+    ctx.font="bold 48px Arial";
+    ctx.fillText(away,W/2,485);
+  }
+
+  if(type==="result"){
+    ctx.fillStyle="#60a5fa";
+    ctx.font="bold 25px Arial";
+    ctx.fillText("RESULTADO FINAL",W/2,250);
+
+    ctx.fillStyle="#ffffff";
+    ctx.font="bold 42px Arial";
+    ctx.fillText(home,W/2,345);
+
+    ctx.font="900 105px Arial";
+    ctx.fillStyle="#60a5fa";
+    ctx.fillText(homeScore+" - "+awayScore,W/2,455);
+
+    ctx.fillStyle="#ffffff";
+    ctx.font="bold 42px Arial";
+    ctx.fillText(away,W/2,535);
+  }
+
+  if(type==="mvp"){
+    ctx.fillStyle="#fbbf24";
+    ctx.font="bold 28px Arial";
+    ctx.fillText("PLAYER OF THE MATCH",W/2,265);
+
+    ctx.fillStyle="#ffffff";
+    ctx.font="900 70px Arial";
+    ctx.fillText(home,W/2,390);
+
+    ctx.fillStyle="#60a5fa";
+    ctx.font="bold 27px Arial";
+    ctx.fillText(away,W/2,465);
+  }
+
+  if(type==="announcement"){
+    ctx.fillStyle="#60a5fa";
+    ctx.font="bold 27px Arial";
+    ctx.fillText("COMUNICADO OFICIAL",W/2,260);
+
+    ctx.fillStyle="#ffffff";
+    ctx.font="bold 48px Arial";
+    wrapCanvasText(ctx,home,W/2,365,900,62);
+
+    ctx.fillStyle="#cbd5e1";
+    ctx.font="28px Arial";
+    wrapCanvasText(ctx,away,W/2,465,850,40);
+  }
+
+  if(date){
+    ctx.fillStyle="#cbd5e1";
+    ctx.font="bold 23px Arial";
+    ctx.fillText(date,W/2,610);
+  }
+
+  ctx.fillStyle="#94a3b8";
+  ctx.font="bold 19px Arial";
+  ctx.fillText("GTFL · OFFICIAL PANEL",W/2,650);
+
+  drawMediaLogo(ctx);
+}
+
+function wrapCanvasText(ctx,value,x,y,maxWidth,lineHeight){
+  const words=String(value).split(/\s+/);
+  let line="";
+  let currentY=y;
+
+  for(let i=0;i<words.length;i++){
+    const test=line?line+" "+words[i]:words[i];
+
+    if(ctx.measureText(test).width>maxWidth&&line){
+      ctx.fillText(line,x,currentY);
+      line=words[i];
+      currentY+=lineHeight;
+    }else{
+      line=test;
+    }
+  }
+
+  if(line)ctx.fillText(line,x,currentY);
+}
+
+function drawMediaLogo(ctx){
+  const logo=new Image();
+
+  logo.onload=()=>{
+    const maxWidth=100;
+    const maxHeight=100;
+    const ratio=Math.min(maxWidth/logo.width,maxHeight/logo.height);
+
+    ctx.drawImage(
+      logo,
+      45,
+      35,
+      logo.width*ratio,
+      logo.height*ratio
+    );
+  };
+
+  logo.src="logo.png";
+}
+
+function updateMedia(){
+  drawMedia();
+}
+
+[
+  "mediaType",
+  "mediaTitle",
+  "mediaHome",
+  "mediaAway",
+  "mediaHomeScore",
+  "mediaAwayScore",
+  "mediaDate"
+].forEach(id=>{
+  $(id).addEventListener("input",updateMedia);
+  $(id).addEventListener("change",updateMedia);
+});
+
+$("mediaBackground").addEventListener("change",event=>{
+  const file=event.target.files?.[0];
+
+  if(!file){
+    mediaBackgroundImage=null;
+    updateMedia();
+    return;
+  }
+
+  if(!file.type.startsWith("image/")){
+    alert("Selecciona un archivo de imagen válido.");
+    event.target.value="";
+    return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+    const image=new Image();
+
+    image.onload=()=>{
+      mediaBackgroundImage=image;
+      updateMedia();
+    };
+
+    image.onerror=()=>{
+      alert("No se ha podido cargar esa imagen.");
+    };
+
+    image.src=reader.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+$("downloadMedia").onclick=()=>{
+  try{
+    drawMedia();
+
+    const canvas=$("mediaCanvas");
+    const link=document.createElement("a");
+
+    link.download="GTFL-Media-"+Date.now()+".png";
+    link.href=canvas.toDataURL("image/png");
+    link.click();
+  }catch(error){
+    alert("No se ha podido descargar el diseño: "+error.message);
+  }
+};
+
+$("resetMedia").onclick=()=>{
+  $("mediaType").value="match";
+  $("mediaTitle").value="GTFL";
+  $("mediaHome").value="";
+  $("mediaAway").value="";
+  $("mediaHomeScore").value="0";
+  $("mediaAwayScore").value="0";
+  $("mediaDate").value="";
+  $("mediaBackground").value="";
+  mediaBackgroundImage=null;
+  updateMedia();
 };
 
 // ======================================
 // OPERACIONES
 // ======================================
 
-async function perform(action,extra) {
-  try {
-    $("status").textContent = "Procesando...";
-    const result = await callPanel(action,extra);
-    $("status").textContent = result.message || "Operación realizada.";
+async function perform(action,extra){
+  try{
+    $("status").textContent="Procesando...";
+    const result=await callPanel(action,extra);
+    $("status").textContent=result.message||"Operación realizada.";
     await refresh();
-  } catch(error) {
-    $("status").textContent = error.message;
+  }catch(error){
+    $("status").textContent=error.message;
     alert(error.message);
   }
 }
@@ -2275,59 +2616,63 @@ async function perform(action,extra) {
 // DISCORD LOGIN
 // ======================================
 
-$("login").onclick = async () => {
-  $("status").textContent = "Conectando con Discord...";
+$("login").onclick=async()=>{
+  $("loginStatus").textContent="Conectando con Discord...";
 
-  const {error} = await supabase.auth.signInWithOAuth({
+  const {error}=await supabase.auth.signInWithOAuth({
     provider:"discord",
     options:{redirectTo:window.location.href}
   });
 
-  if(error) $("status").textContent = error.message;
+  if(error)$("loginStatus").textContent=error.message;
 };
 
-$("logout").onclick = async () => {
+$("logout").onclick=async()=>{
   await supabase.auth.signOut();
   window.location.reload();
 };
 
-async function checkAccess() {
-  const {data,error} = await supabase.auth.getSession();
+async function checkAccess(){
+  const {data,error}=await supabase.auth.getSession();
 
-  if(error || !data.session) {
+  if(error||!data.session){
     $("loginScreen").classList.remove("hidden");
     $("privatePanel").classList.add("hidden");
-    $("status").textContent = "Inicia sesión con Discord.";
+    $("loginStatus").textContent="Inicia sesión con Discord.";
     return;
   }
 
   $("loginScreen").classList.add("hidden");
-  $("status").textContent = "Comprobando permisos...";
+  $("status").textContent="Comprobando permisos...";
 
-  try {
-    const result = await callPanel("list");
+  try{
+    const result=await callPanel("list");
 
-    currentUser = result.discordId;
-    isReferee = result.isReferee;
-    canApprove = result.canApprove;
+    currentUser=result.discordId;
+    isReferee=result.isReferee;
+    canApprove=result.canApprove;
 
-    $("identity").textContent = "Discord ID: "+currentUser;
-    $("role").textContent = canApprove
-      ? "Dirección autorizada"
-      : "Árbitro autorizado";
+    $("identity").textContent="Discord ID: "+currentUser;
+
+    $("role").textContent=canApprove
+      ?"Dirección autorizada"
+      :"Árbitro autorizado";
 
     $("privatePanel").classList.remove("hidden");
 
-    if(!canApprove) {
+    if(!canApprove){
       $("reportsTab").classList.add("hidden");
       $("playersTab").classList.add("hidden");
+      $("mediaTab").classList.add("hidden");
     }
 
     await refresh();
-  } catch(error) {
+    updateMedia();
+
+  }catch(error){
     $("privatePanel").classList.add("hidden");
     $("loginScreen").classList.remove("hidden");
-    $("status").textContent = error.message;
+    $("loginStatus").textContent=error.message;
   }
 }
 
