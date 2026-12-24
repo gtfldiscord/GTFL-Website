@@ -6,6 +6,8 @@
 <title>GTFL | Squadsheets</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 *{
     box-sizing:border-box;
     margin:0;
@@ -18,7 +20,7 @@ body{
         linear-gradient(rgba(0,0,0,.76),rgba(0,0,0,.90)),
         url("background.jpg") center/cover fixed;
     color:#fff;
-    font-family:Arial,Helvetica,sans-serif;
+    font-family:Inter,"Segoe UI",Arial,sans-serif;
 }
 
 /* HEADER */
@@ -58,7 +60,7 @@ body{
 .brand-text strong{
     color:#fff;
     font-size:15px;
-    font-weight:800;
+    font-weight:900;
     letter-spacing:1.2px;
 }
 
@@ -114,7 +116,7 @@ body{
     color:#fff;
     text-decoration:none;
     font-size:11px;
-    font-weight:700;
+    font-weight:800;
     letter-spacing:1px;
     white-space:nowrap;
     transition:.2s;
@@ -204,7 +206,7 @@ main{
     color:#f4f7ff;
     font-size:19px;
     font-weight:900;
-    letter-spacing:-.3px;
+    letter-spacing:-.4px;
 }
 
 /* STAFF */
@@ -221,12 +223,13 @@ main{
     align-items:center;
     justify-content:space-between;
     gap:12px;
-    font-size:12px;
+    font-size:13px;
 }
 
 .staff-label{
     color:#b5c5e4;
     white-space:nowrap;
+    font-weight:500;
 }
 
 .staff-name{
@@ -260,7 +263,7 @@ main{
     color:#fff;
     text-align:left;
     cursor:pointer;
-    transition:.2s;
+    transition:background .2s;
 }
 
 .player:last-child{
@@ -348,6 +351,7 @@ main{
 
 .profile h2{
     font-size:22px;
+    font-weight:800;
     margin-top:8px;
 }
 
@@ -469,10 +473,6 @@ main{
 
     .main-nav a{
         font-size:10px;
-    }
-
-    .main-nav a.active::after{
-        bottom:0;
     }
 
     .clubs{
@@ -607,9 +607,10 @@ function safe(value){
     }[c]));
 }
 
-/* NOMBRES */
+/* NOMBRE DE DISCORD */
 
 function getDiscordName(player){
+
     return (
         player.discordName ||
         player.discord_name ||
@@ -624,7 +625,10 @@ function getDiscordName(player){
     );
 }
 
+/* ROL */
+
 function getPlayerRole(player){
+
     return (
         player.role ||
         player.player_role ||
@@ -633,40 +637,45 @@ function getPlayerRole(player){
     );
 }
 
-/*
-    Busca el nombre de Roblox.
-
-    Ejemplo:
-    Hugoo (Tortitasconfresa)
-    Resultado: Tortitasconfresa
-
-    También admite:
-    @Tortitasconfresa
-    (Tortitasconfresa)
-*/
+/* USUARIO DE ROBLOX */
 
 function getRobloxUsername(player){
+
+    /*
+       Primero utiliza los campos que contienen
+       directamente el username de Roblox.
+    */
 
     const explicitUsername =
         player.robloxUsername ||
         player.roblox_username ||
         player.robloxName ||
-        player.roblox_name ||
-        player.robloxDisplayName ||
-        player.roblox_display_name;
+        player.roblox_name;
 
     if(explicitUsername){
+
         return String(explicitUsername)
             .trim()
             .replace(/^@/,"");
     }
+
+    /*
+       Si no existe, busca el texto entre paréntesis.
+
+       Ejemplos:
+       Hugo (Tortitasconfresa)
+       ade (@adebenitrill)
+       Dici3mbre (@uzzazac)
+    */
 
     const possibleNames = [
         player.discordName,
         player.discord_name,
         player.discordUsername,
         player.discord_username,
-        player.name
+        player.name,
+        player.displayName,
+        player.display_name
     ].filter(Boolean);
 
     for(const value of possibleNames){
@@ -676,14 +685,23 @@ function getRobloxUsername(player){
         const match = text.match(/\(\s*@?([^)]+)\s*\)/);
 
         if(match && match[1]){
-            return match[1].trim().replace(/^@/,"");
+
+            const username = match[1]
+                .trim()
+                .replace(/^@/,"");
+
+            if(/^[a-zA-Z0-9_]+$/.test(username)){
+                return username;
+            }
         }
     }
 
     /*
-       Si no hay paréntesis, solo utiliza el nombre
-       como usuario cuando parece un username sencillo.
-       Así evita intentar buscar nombres como "alexis 9493".
+       Si no hay paréntesis, prueba el nombre completo
+       siempre que tenga formato de username de Roblox.
+
+       Ejemplo:
+       Angeluigi7
     */
 
     for(const value of possibleNames){
@@ -692,7 +710,6 @@ function getRobloxUsername(player){
 
         if(
             text &&
-            !text.includes(" ") &&
             /^[a-zA-Z0-9_]+$/.test(text)
         ){
             return text.replace(/^@/,"");
@@ -702,7 +719,33 @@ function getRobloxUsername(player){
     return "";
 }
 
-/* ID ROBLOX */
+/* NOMBRE QUE SE MUESTRA */
+
+function getPlayerDisplayName(player){
+
+    const discordName = getDiscordName(player);
+    const robloxUsername = getRobloxUsername(player);
+
+    if(!robloxUsername){
+        return discordName;
+    }
+
+    /*
+       Si ya viene con el username entre paréntesis,
+       no lo vuelve a repetir.
+    */
+
+    if(
+        String(discordName).includes(`(${robloxUsername})`) ||
+        String(discordName).includes(`(@${robloxUsername})`)
+    ){
+        return discordName;
+    }
+
+    return `${discordName} (@${robloxUsername})`;
+}
+
+/* BUSCAR ID DE ROBLOX */
 
 async function getPlayerRobloxId(player){
 
@@ -745,7 +788,7 @@ async function getRobloxId(username){
 
         const timeout = setTimeout(
             ()=>controller.abort(),
-            10000
+            12000
         );
 
         const response = await fetch(
@@ -766,6 +809,7 @@ async function getRobloxId(username){
         clearTimeout(timeout);
 
         if(!response.ok){
+            console.warn("Roblox no encontró:",clean);
             return null;
         }
 
@@ -775,9 +819,12 @@ async function getRobloxId(username){
 
         if(id){
             robloxCache.set(cacheKey,String(id));
+            return String(id);
         }
 
-        return id ? String(id) : null;
+        console.warn("Usuario Roblox no encontrado:",clean);
+
+        return null;
 
     }catch(error){
 
@@ -791,7 +838,7 @@ async function getRobloxId(username){
     }
 }
 
-/* AVATARES */
+/* BUSCAR AVATAR */
 
 async function getRobloxAvatarUrl(id){
 
@@ -803,50 +850,70 @@ async function getRobloxAvatarUrl(id){
         return avatarCache.get(cacheKey);
     }
 
-    try{
+    /*
+       Roblox puede devolver Pending antes de tener
+       preparada la miniatura. Por eso se vuelve
+       a consultar unas veces antes de rendirse.
+    */
 
-        const controller = new AbortController();
+    for(let attempt=0;attempt<3;attempt++){
 
-        const timeout = setTimeout(
-            ()=>controller.abort(),
-            10000
-        );
+        try{
 
-        const response = await fetch(
-            `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${encodeURIComponent(id)}&size=150x150&format=Png&isCircular=false`,
-            {
-                signal:controller.signal
+            const controller = new AbortController();
+
+            const timeout = setTimeout(
+                ()=>controller.abort(),
+                12000
+            );
+
+            const response = await fetch(
+                `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${encodeURIComponent(id)}&size=150x150&format=Png&isCircular=false`,
+                {
+                    signal:controller.signal
+                }
+            );
+
+            clearTimeout(timeout);
+
+            if(!response.ok){
+                return "";
             }
-        );
 
-        clearTimeout(timeout);
+            const result = await response.json();
 
-        if(!response.ok){
+            const avatar = result.data?.[0];
+
+            if(avatar?.state === "Completed" && avatar.imageUrl){
+
+                avatarCache.set(cacheKey,avatar.imageUrl);
+
+                return avatar.imageUrl;
+            }
+
+            if(attempt < 2){
+
+                await new Promise(resolve=>
+                    setTimeout(resolve,1200)
+                );
+            }
+
+        }catch(error){
+
+            console.error(
+                "Error cargando avatar Roblox:",
+                id,
+                error
+            );
+
             return "";
         }
-
-        const result = await response.json();
-
-        const imageUrl =
-            result.data?.[0]?.imageUrl || "";
-
-        if(imageUrl){
-            avatarCache.set(cacheKey,imageUrl);
-        }
-
-        return imageUrl;
-
-    }catch(error){
-
-        console.error(
-            "Error cargando avatar Roblox:",
-            id,
-            error
-        );
-
-        return "";
     }
+
+    return "";
 }
+
+/* MOSTRAR AVATAR */
 
 async function loadRobloxAvatar(player,image){
 
@@ -862,7 +929,9 @@ async function loadRobloxAvatar(player,image){
 
             const id = await getPlayerRobloxId(player);
 
-            if(!id) return;
+            if(!id || !image.isConnected){
+                return;
+            }
 
             imageUrl = await getRobloxAvatarUrl(id);
         }
@@ -886,6 +955,10 @@ async function loadRobloxAvatar(player,image){
     }catch(error){
 
         console.error("Error mostrando avatar:",error);
+
+        if(image.isConnected){
+            image.remove();
+        }
     }
 }
 
@@ -905,13 +978,6 @@ function roleGroup(role){
         .trim();
 
     if(
-        value === "manager" ||
-        value.includes("manager") && !value.includes("assistant")
-    ){
-        return "manager";
-    }
-
-    if(
         value === "am" ||
         value.includes("assistant") ||
         value.includes("asistente")
@@ -919,10 +985,17 @@ function roleGroup(role){
         return "am";
     }
 
+    if(
+        value === "manager" ||
+        value.includes("manager")
+    ){
+        return "manager";
+    }
+
     return "player";
 }
 
-/* FILAS DE STAFF */
+/* STAFF */
 
 function createStaffLine(label,players){
 
@@ -942,7 +1015,7 @@ function createStaffLine(label,players){
     if(players.length){
 
         nameElement.textContent = players
-            .map(getDiscordName)
+            .map(getPlayerDisplayName)
             .join(", ");
 
     }else{
@@ -956,7 +1029,7 @@ function createStaffLine(label,players){
     return line;
 }
 
-/* FILAS DE JUGADORES */
+/* JUGADORES */
 
 function renderPlayer(player){
 
@@ -968,15 +1041,7 @@ function renderPlayer(player){
     const name = document.createElement("span");
 
     name.className = "player-name";
-    name.textContent = getDiscordName(player);
-
-    button.appendChild(name);
-
-    /*
-       El avatar se añade únicamente cuando Roblox
-       devuelve una imagen válida. Si no hay avatar,
-       no queda ningún hueco vacío.
-    */
+    name.textContent = getPlayerDisplayName(player);
 
     const avatar = document.createElement("img");
 
@@ -984,7 +1049,16 @@ function renderPlayer(player){
     avatar.alt = "";
     avatar.style.display = "none";
 
-    button.prepend(avatar);
+    /*
+       Si no encuentra avatar, elimina la imagen.
+       El nombre sigue apareciendo normalmente.
+    */
+
+    avatar.onerror = ()=>{
+        avatar.remove();
+    };
+
+    button.append(avatar,name);
 
     loadRobloxAvatar(player,avatar);
 
@@ -1018,20 +1092,11 @@ function renderClubs(){
             roleGroup(getPlayerRole(player)) === "am"
         );
 
-        /*
-           Importante:
-           Aquí entran TODOS los jugadores, incluidos
-           managers y assistant managers.
-
-           Así Hugo aparecerá arriba como Manager
-           y también abajo en la lista de jugadores.
-        */
-
         const card = document.createElement("article");
 
         card.className = "club";
 
-        /* CABECERA DEL CLUB */
+        /* CABECERA */
 
         const clubHeader = document.createElement("div");
 
@@ -1074,13 +1139,19 @@ function renderClubs(){
 
         card.appendChild(staff);
 
-        /* LISTA COMPLETA DE JUGADORES */
+        /* LISTA COMPLETA */
 
         const list = document.createElement("div");
 
         list.className = "players-list";
 
         if(players.length){
+
+            /*
+               IMPORTANTE:
+               No excluimos managers ni asistentes.
+               Todos aparecen también en la lista inferior.
+            */
 
             players.forEach(player=>{
                 list.appendChild(renderPlayer(player));
@@ -1202,6 +1273,10 @@ async function openProfile(player){
     $("profileModal").classList.add("open");
 
     const profileImage = $("profileAvatar");
+
+    profileImage.onerror = ()=>{
+        profileImage.remove();
+    };
 
     loadRobloxAvatar(player,profileImage);
 
