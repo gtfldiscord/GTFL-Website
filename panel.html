@@ -1198,6 +1198,24 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 
 .match-admin-actions button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
+
+.acta-modal-overlay{position:fixed;inset:0;z-index:9999;background:rgba(2,7,22,.78);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.acta-modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#101f43;border:1px solid #365184;border-radius:9px;box-shadow:0 24px 80px #0009;padding:20px;color:#e8efff}
+.acta-modal-heading{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #263b68}
+.acta-modal-heading h2{font-size:19px;font-weight:800}
+.acta-modal-close{background:transparent!important;border:0!important;color:#a9bddf;font-size:27px;padding:0 5px}
+.acta-modal-help{font-size:12px;line-height:1.55;color:#b5c5e1;margin:15px 0}
+.acta-emoji-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.acta-emoji-field{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;color:#dce7fb}
+.acta-emoji-field:first-child{grid-column:1/-1}
+.acta-emoji-field input{width:100%;height:39px;background:#081632;border:1px solid #365184;border-radius:5px;color:#fff;padding:0 11px;outline:none}
+.acta-emoji-field input:focus{border-color:#70a7ff}
+.acta-preview-label{display:block;font-size:12px;margin:4px 0 8px}
+.acta-preview{width:100%;height:280px;resize:vertical;background:#081632;border:1px solid #365184;border-radius:5px;color:#e8efff;padding:12px;font:12px/1.5 Consolas,monospace}
+.acta-modal-footer{display:flex;justify-content:flex-end;gap:9px;margin-top:16px;padding-top:14px;border-top:1px solid #263b68}
+.acta-modal-footer button{min-height:39px;padding:0 16px;border-radius:5px}
+@media(max-width:520px){.acta-emoji-fields{grid-template-columns:1fr}.acta-emoji-field:first-child{grid-column:auto}.acta-modal{padding:15px}.acta-preview{height:230px}}
+
 </style>
 </head>
 
@@ -1754,51 +1772,82 @@ $("mediaTab").onclick=()=>showTab("media");
 async function copySubmittedActa(reportId,confirmation){
   try{
     await refresh();
+    const report=currentData?.reports?.find(r=>Number(r.id)===Number(reportId));
+    if(!report)throw new Error("No se encuentra el informe para crear el acta.");
+    const fixture=fixtureForReport(report);
+    if(!fixture)throw new Error("No se encuentra el partido de este informe.");
 
-    const report=currentData?.reports?.find(
-      r=>Number(r.id)===Number(reportId)
-    );
+    const overlay=document.createElement("div");
+    overlay.className="acta-modal-overlay";
+    const modal=document.createElement("section");
+    modal.className="acta-modal";
+    const heading=document.createElement("header");
+    heading.className="acta-modal-heading";
+    const title=text("h2","▢  Copiar para Discord");
+    const close=button("×",()=>overlay.remove(),"acta-modal-close");
+    heading.append(title,close);
 
-    if(!report){
-      throw new Error(
-        "El informe se ha enviado, pero no se ha podido recuperar para crear el acta."
-      );
+    const description=text("p","Escribe los emojis del servidor en formato <:nombre:id>. Puedes pegar el código del emoji o dejar los que aparecen por defecto.","acta-modal-help");
+    const fields=document.createElement("div");
+    fields.className="acta-emoji-fields";
+
+    function emojiField(label,value){
+      const wrap=document.createElement("label");
+      wrap.className="acta-emoji-field";
+      wrap.appendChild(text("span",label));
+      const input=document.createElement("input");
+      input.type="text";
+      input.value=value||"";
+      input.placeholder="Pega aquí el emoji o <:nombre:id>";
+      wrap.appendChild(input);
+      fields.appendChild(wrap);
+      return input;
     }
 
-    const acta=makeActa(report);
+    const league=emojiField("Emoji de la competición (opcional)",EMOJI.league);
+    const home=emojiField("Emoji equipo Local ("+fixture.home_name+")",clubEmoji(fixture.home_name));
+    const away=emojiField("Emoji equipo Visitante ("+fixture.away_name+")",clubEmoji(fixture.away_name));
 
-    try{
-      await navigator.clipboard.writeText(acta);
-      alert(confirmation+"\n\nActa copiada. Ya puedes pegarla en Discord.");
-    }catch(clipboardError){
-      const area=document.createElement("textarea");
-      area.value=acta;
-      area.style.position="fixed";
-      area.style.left="-9999px";
-      area.style.top="0";
+    const previewLabel=text("strong","Vista previa","acta-preview-label");
+    const preview=document.createElement("textarea");
+    preview.className="acta-preview";
+    preview.readOnly=true;
+    preview.spellcheck=false;
 
-      document.body.appendChild(area);
-      area.focus();
-      area.select();
-
-      const copied=document.execCommand("copy");
-      area.remove();
-
-      if(copied){
-        alert(confirmation+"\n\nActa copiada. Ya puedes pegarla en Discord.");
-      }else{
-        prompt(
-          confirmation+"\n\nNo se pudo copiar automáticamente. Copia el acta:",
-          acta
-        );
+    const footer=document.createElement("footer");
+    footer.className="acta-modal-footer";
+    const cancel=button("Cerrar",()=>overlay.remove(),"secondary");
+    const copy=button("▢  Copiar al portapapeles",async()=>{
+      try{
+        await navigator.clipboard.writeText(preview.value);
+      }catch(err){
+        preview.focus();preview.select();
+        if(!document.execCommand("copy"))throw err;
       }
+      copy.textContent="✓  Copiado";
+      setTimeout(()=>overlay.remove(),450);
+    },"primary");
+    footer.append(cancel,copy);
+
+    function updatePreview(){
+      preview.value=makeActa(report,{
+        league:league.value.trim(),
+        home:home.value.trim(),
+        away:away.value.trim()
+      });
     }
+    [league,home,away].forEach(input=>input.addEventListener("input",updatePreview));
+    updatePreview();
+
+    modal.append(heading,description,fields,previewLabel,preview,footer);
+    overlay.appendChild(modal);
+    overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});
+    document.addEventListener("keydown",function esc(event){
+      if(event.key==="Escape"&&overlay.isConnected){overlay.remove();document.removeEventListener("keydown",esc);}
+    });
+    document.body.appendChild(overlay);
   }catch(error){
-    alert(
-      confirmation+
-      "\n\nNo se pudo copiar el acta automáticamente: "+
-      error.message
-    );
+    alert((confirmation||"No se pudo preparar el acta.")+"\n\n"+error.message);
   }
 }
 
@@ -2959,15 +3008,16 @@ function formatMinute(event){
   return extra>0?`${minute}+${extra}'`:`${minute}'`;
 }
 
-function makeActa(report){
+function makeActa(report,emojiOverrides={}){
   const fixture=fixtureForReport(report);
 
   if(!fixture)throw new Error("No se encuentra el partido de este informe.");
 
   const home=fixture.home_name;
   const away=fixture.away_name;
-  const homeEmoji=clubEmoji(home);
-  const awayEmoji=clubEmoji(away);
+  const homeEmoji=emojiOverrides.home??clubEmoji(home);
+  const awayEmoji=emojiOverrides.away??clubEmoji(away);
+  const leagueEmoji=emojiOverrides.league??EMOJI.league;
 
   const date=fixture.match_date
     ?fixture.match_date.split("-").reverse().join("/")
@@ -2975,7 +3025,7 @@ function makeActa(report){
 
   const lines=[];
 
-  lines.push(`${EMOJI.league} | GTFL - Fecha ${fixture.matchday??fixture.jornada??"?"}`);
+  lines.push(`${leagueEmoji} | GTFL - Fecha ${fixture.matchday??fixture.jornada??"?"}`);
   lines.push(`📅 FECHA: ${date}`);
   lines.push("");
   lines.push(`**${home} ${report.home_score} - ${report.away_score} ${away}**`);
