@@ -386,7 +386,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 }
 
 .calendar-day{
-    min-height:105px;
+    min-height:115px;
     padding:8px;
     background:#0c1525;
     border:1px solid #293b56;
@@ -396,9 +396,19 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 
 .calendar-day.empty{background:transparent;border-color:transparent}
 .calendar-day.today{border-color:var(--blue);background:rgba(57,135,246,.10)}
-.calendar-day-number{font-size:12px;color:#cbd5e1;font-weight:bold}
+.calendar-day-number{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:12px;
+    color:#cbd5e1;
+    font-weight:bold;
+}
+
+.calendar-day.today .calendar-day-number{color:#60a5fa}
+
 .calendar-match{
-    padding:6px;
+    padding:7px;
     margin-top:7px;
     background:#172b46;
     border-left:3px solid var(--blue);
@@ -410,13 +420,57 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 
 .calendar-match strong{display:block;color:white}
 .calendar-match span{display:block;margin-top:3px;color:#93c5fd}
+
+.calendar-match-date{
+    display:block;
+    margin-top:4px;
+    color:#94a3b8;
+    font-size:9px;
+}
+
 .calendar-unassigned{margin-top:20px}
+
+.calendar-bottom{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:20px;
+}
+
+.calendar-panel{
+    padding:16px;
+    background:#0c1525;
+    border:1px solid #293b56;
+    border-radius:9px;
+}
+
+.calendar-panel h3{margin:0 0 12px;font-size:14px}
+
+.calendar-upcoming-item{
+    padding:11px;
+    margin-top:8px;
+    background:#17243a;
+    border-left:3px solid var(--blue);
+    border-radius:6px;
+}
+
+.calendar-upcoming-item strong{
+    display:block;
+    font-size:12px;
+}
+
+.calendar-upcoming-item span{
+    display:block;
+    margin-top:5px;
+    color:var(--muted);
+    font-size:11px;
+}
 
 /* MEDIA */
 
 .media-layout{
     display:grid;
-    grid-template-columns:minmax(250px,350px) minmax(0,1fr);
+    grid-template-columns:minmax(260px,350px) minmax(0,1fr);
     gap:20px;
     align-items:start;
     margin-top:20px;
@@ -438,18 +492,76 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 
 .media-controls label:first-child{margin-top:0}
 
+.media-controls input,.media-controls select{margin-top:7px}
+
+.media-group-title{
+    margin:20px 0 9px;
+    padding-bottom:8px;
+    color:#60a5fa;
+    border-bottom:1px solid #293b56;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+}
+
+.media-template-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin-top:10px;
+}
+
+.media-template{
+    min-height:65px;
+    padding:10px;
+    background:#17243a;
+    border:1px solid #354761;
+    border-radius:7px;
+    color:#cbd5e1;
+    text-align:left;
+    font-size:11px;
+}
+
+.media-template:hover{background:#203653}
+.media-template.active{
+    border-color:var(--blue);
+    background:rgba(57,135,246,.16);
+    color:#93c5fd;
+}
+
+.media-template span{
+    display:block;
+    margin-bottom:5px;
+    font-size:18px;
+}
+
 .media-preview-wrap{
     min-width:0;
-    padding:12px;
+    padding:14px;
     background:#0c1525;
     border:1px solid #354761;
     border-radius:9px;
 }
 
+.media-preview-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:13px;
+}
+
 .media-preview-title{
-    margin-bottom:12px;
     color:var(--muted);
     font-size:12px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.media-preview-size{
+    color:#64748b;
+    font-size:10px;
 }
 
 #mediaCanvas{
@@ -458,6 +570,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
     height:auto;
     border-radius:7px;
     background:#080d18;
+    box-shadow:0 12px 35px rgba(0,0,0,.25);
 }
 
 .media-actions{
@@ -470,7 +583,19 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .media-actions button{flex:1}
 .media-note{margin-top:12px;color:var(--muted);font-size:11px;line-height:1.5}
 
+.media-colors{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.media-colors input{height:42px;padding:4px}
+
 /* RESPONSIVE */
+
+@media(max-width:1000px){
+    .calendar-bottom{grid-template-columns:1fr}
+}
 
 @media(max-width:850px){
     .app-shell{grid-template-columns:190px minmax(0,1fr)}
@@ -522,6 +647,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
     .calendar-weekday{font-size:9px}
     .calendar-match{padding:4px;font-size:9px}
     .calendar-toolbar h3{font-size:15px}
+    .calendar-bottom{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -532,7 +658,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 
 <div id="loginScreen">
     <div class="login-card">
-        <img src="logo.png" class="login-logo" alt="GTFL">
+        <img src="logo-transparente.png" class="login-logo" alt="GTFL">
         <h1>GTFL PANEL</h1>
         <h2>Panel de administración</h2>
         <p>Glory Touch Football League</p>
@@ -549,7 +675,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 
         <aside class="sidebar">
             <div class="brand">
-                <img src="logo.png" alt="GTFL">
+                <img src="logo-transparente.png" alt="GTFL">
                 <div>
                     <div class="brand-title">GTFL PANEL</div>
                     <div class="brand-subtitle">ADMINISTRATION</div>
@@ -654,27 +780,81 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 
                 <div class="calendar-grid" id="calendarGrid"></div>
 
-                <div id="calendarUnassigned" class="calendar-unassigned"></div>
+                <div class="calendar-bottom">
+                    <div class="calendar-panel">
+                        <h3>PRÓXIMOS PARTIDOS</h3>
+                        <div id="calendarUpcoming"></div>
+                    </div>
+
+                    <div class="calendar-panel">
+                        <h3>PARTIDOS SIN FECHA</h3>
+                        <div id="calendarUnassigned"></div>
+                    </div>
+                </div>
             </section>
 
             <!-- MEDIA -->
 
             <section id="mediaArea" class="section hidden">
-                <h2>Centro multimedia</h2>
-                <p>Crea carteles y gráficos promocionales para las competiciones de GTFL.</p>
+                <h2>Estudio de Media</h2>
+                <p>Crea imágenes promocionales, carteles y gráficos oficiales de GTFL directamente desde el navegador.</p>
 
                 <div class="media-layout">
                     <div class="media-controls">
 
-                        <label>
-                            Tipo de diseño
-                            <select id="mediaType">
-                                <option value="match">Cartel de partido</option>
-                                <option value="result">Resultado final</option>
-                                <option value="mvp">Jugador MVP</option>
-                                <option value="announcement">Anuncio / Noticia</option>
-                            </select>
-                        </label>
+                        <div class="media-group-title">Plantillas</div>
+
+                        <div class="media-template-grid">
+                            <button class="media-template active" data-template="match">
+                                <span>⚽</span>Partido
+                            </button>
+
+                            <button class="media-template" data-template="result">
+                                <span>🏆</span>Resultado final
+                            </button>
+
+                            <button class="media-template" data-template="preview">
+                                <span>⚔️</span>Previa
+                            </button>
+
+                            <button class="media-template" data-template="mvp">
+                                <span>⭐</span>Jugador MVP
+                            </button>
+
+                            <button class="media-template" data-template="goal">
+                                <span>⚽</span>Cartel de gol
+                            </button>
+
+                            <button class="media-template" data-template="lineup">
+                                <span>📋</span>Alineación
+                            </button>
+
+                            <button class="media-template" data-template="player">
+                                <span>👤</span>Ficha de jugador
+                            </button>
+
+                            <button class="media-template" data-template="team">
+                                <span>👥</span>Plantel del equipo
+                            </button>
+
+                            <button class="media-template" data-template="stats">
+                                <span>📊</span>Estadísticas
+                            </button>
+
+                            <button class="media-template" data-template="ranking">
+                                <span>🥇</span>Ranking
+                            </button>
+
+                            <button class="media-template" data-template="champion">
+                                <span>🏆</span>Campeón
+                            </button>
+
+                            <button class="media-template" data-template="announcement">
+                                <span>📢</span>Anuncio
+                            </button>
+                        </div>
+
+                        <div class="media-group-title">Contenido</div>
 
                         <label>
                             Título principal
@@ -682,13 +862,13 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
                         </label>
 
                         <label>
-                            Equipo local / Nombre
-                            <input id="mediaHome" placeholder="Real Madrid" maxlength="35">
+                            Texto principal
+                            <input id="mediaHome" placeholder="Real Madrid" maxlength="60">
                         </label>
 
                         <label>
-                            Equipo visitante / Subtítulo
-                            <input id="mediaAway" placeholder="FC Barcelona" maxlength="35">
+                            Texto secundario
+                            <input id="mediaAway" placeholder="FC Barcelona" maxlength="80">
                         </label>
 
                         <div class="grid">
@@ -705,8 +885,22 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 
                         <label>
                             Fecha / Información
-                            <input id="mediaDate" placeholder="26/12/2026" maxlength="50">
+                            <input id="mediaDate" placeholder="26/12/2026" maxlength="60">
                         </label>
+
+                        <div class="media-group-title">Diseño</div>
+
+                        <div class="media-colors">
+                            <label>
+                                Color principal
+                                <input id="mediaPrimary" type="color" value="#3987f6">
+                            </label>
+
+                            <label>
+                                Color secundario
+                                <input id="mediaSecondary" type="color" value="#071225">
+                            </label>
+                        </div>
 
                         <label>
                             Imagen de fondo opcional
@@ -719,12 +913,15 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
                         </div>
 
                         <p class="media-note">
-                            El diseño se genera en este navegador. Las imágenes seleccionadas no se suben a Supabase.
+                            Todo se crea en tu navegador. Las imágenes seleccionadas no se suben a Supabase.
                         </p>
                     </div>
 
                     <div class="media-preview-wrap">
-                        <div class="media-preview-title">VISTA PREVIA · 1200 × 675</div>
+                        <div class="media-preview-heading">
+                            <div class="media-preview-title">VISTA PREVIA</div>
+                            <div class="media-preview-size">1200 × 675 PX</div>
+                        </div>
                         <canvas id="mediaCanvas" width="1200" height="675"></canvas>
                     </div>
                 </div>
@@ -749,6 +946,7 @@ let canApprove = false;
 let currentData = null;
 let calendarDate = new Date();
 let mediaBackgroundImage = null;
+let currentMediaTemplate = "match";
 
 const CLUB_EMOJIS = {
   "real madrid":"<:Madrid:1552397050241622116>",
@@ -983,11 +1181,14 @@ function showTab(tab){
     reports:"Informes",
     players:"Plantillas",
     calendar:"Calendario",
-    media:"Centro multimedia"
+    media:"Estudio de Media"
   };
 
   document.querySelector(".topbar h1").textContent=
     titles[tab]||"Panel de control";
+
+  if(tab==="media")drawMedia();
+  if(tab==="calendar")renderCalendar();
 }
 
 $("matchesTab").onclick=()=>showTab("matches");
@@ -2180,14 +2381,24 @@ function dateKey(date){
   return`${y}-${m}-${d}`;
 }
 
+function formatCalendarDate(date){
+  return date.toLocaleDateString("es-ES",{
+    weekday:"short",
+    day:"numeric",
+    month:"short"
+  });
+}
+
 function renderCalendar(){
   const grid=$("calendarGrid");
   const unassigned=$("calendarUnassigned");
+  const upcoming=$("calendarUpcoming");
 
-  if(!grid||!unassigned)return;
+  if(!grid||!unassigned||!upcoming)return;
 
   grid.replaceChildren();
   unassigned.replaceChildren();
+  upcoming.replaceChildren();
 
   if(!currentData)return;
 
@@ -2264,12 +2475,45 @@ function renderCalendar(){
     grid.appendChild(cell);
   }
 
-  if(noDate.length){
-    unassigned.appendChild(text("h3","Partidos sin fecha asignada"));
+  const today=new Date();
+  today.setHours(0,0,0,0);
 
+  const nextMatches=fixtures
+    .map(match=>({
+      match,
+      date:parseFixtureDate(match.match_date)
+    }))
+    .filter(item=>item.date&&item.date>=today)
+    .sort((a,b)=>a.date-b.date)
+    .slice(0,8);
+
+  if(!nextMatches.length){
+    upcoming.appendChild(text("p","No hay próximos partidos con fecha asignada.","small"));
+  }
+
+  nextMatches.forEach(item=>{
+    const match=item.match;
+    const card=document.createElement("div");
+    card.className="calendar-upcoming-item";
+
+    card.appendChild(text(
+      "strong",
+      (match.home_name||"Local")+" vs "+(match.away_name||"Visitante")
+    ));
+
+    card.appendChild(text(
+      "span",
+      formatCalendarDate(item.date)+
+      " · Jornada "+(match.matchday??match.jornada??"—")
+    ));
+
+    upcoming.appendChild(card);
+  });
+
+  if(noDate.length){
     noDate.forEach(match=>{
       const card=document.createElement("div");
-      card.className="partido";
+      card.className="calendar-upcoming-item";
 
       card.appendChild(text(
         "strong",
@@ -2277,18 +2521,20 @@ function renderCalendar(){
       ));
 
       card.appendChild(text(
-        "p",
+        "span",
         "Jornada "+(match.matchday??match.jornada??"—")+
-        " · Partido #"+match.id,
-        "meta"
+        " · Partido #"+match.id
       ));
 
       unassigned.appendChild(card);
     });
+  }else{
+    unassigned.appendChild(text("p","No hay partidos sin fecha asignada.","small"));
   }
 
   if(!fixtures.length){
-    unassigned.appendChild(text("p","No hay partidos disponibles."));
+    upcoming.replaceChildren();
+    upcoming.appendChild(text("p","No hay partidos disponibles.","small"));
   }
 }
 
@@ -2311,14 +2557,38 @@ $("calendarNext").onclick=()=>{
 };
 
 // ======================================
-// CENTRO MULTIMEDIA
+// ESTUDIO DE MEDIA
 // ======================================
+
+const mediaLogo=new Image();
+
+mediaLogo.onload=()=>{
+  drawMedia();
+};
+
+mediaLogo.src="logo-transparente.png";
+
+const mediaTemplateNames={
+  match:"PRÓXIMO PARTIDO",
+  result:"RESULTADO FINAL",
+  preview:"CARA A CARA",
+  mvp:"PLAYER OF THE MATCH",
+  goal:"GOAL",
+  lineup:"ALINEACIÓN OFICIAL",
+  player:"PLAYER PROFILE",
+  team:"PLANTILLA OFICIAL",
+  stats:"ESTADÍSTICAS",
+  ranking:"RANKING DE JUGADORES",
+  champion:"CAMPEONES",
+  announcement:"COMUNICADO OFICIAL"
+};
 
 function drawMedia(){
   const canvas=$("mediaCanvas");
+  if(!canvas)return;
+
   const ctx=canvas.getContext("2d");
 
-  const type=$("mediaType").value;
   const title=$("mediaTitle").value.trim()||"GTFL";
   const home=$("mediaHome").value.trim()||"EQUIPO LOCAL";
   const away=$("mediaAway").value.trim()||"EQUIPO VISITANTE";
@@ -2326,13 +2596,18 @@ function drawMedia(){
   const awayScore=$("mediaAwayScore").value||"0";
   const date=$("mediaDate").value.trim();
 
+  const primary=$("mediaPrimary").value||"#3987f6";
+  const secondary=$("mediaSecondary").value||"#071225";
+
+  const type=currentMediaTemplate;
+
   const W=canvas.width;
   const H=canvas.height;
 
   ctx.clearRect(0,0,W,H);
 
   const gradient=ctx.createLinearGradient(0,0,W,H);
-  gradient.addColorStop(0,"#071225");
+  gradient.addColorStop(0,secondary);
   gradient.addColorStop(.55,"#102b50");
   gradient.addColorStop(1,"#050a14");
 
@@ -2341,7 +2616,7 @@ function drawMedia(){
 
   if(mediaBackgroundImage){
     ctx.save();
-    ctx.globalAlpha=.23;
+    ctx.globalAlpha=.27;
 
     const image=mediaBackgroundImage;
     const scale=Math.max(W/image.width,H/image.height);
@@ -2358,122 +2633,234 @@ function drawMedia(){
 
     ctx.restore();
 
-    ctx.fillStyle="rgba(3,9,20,.62)";
+    ctx.fillStyle="rgba(3,9,20,.67)";
     ctx.fillRect(0,0,W,H);
   }
 
-  ctx.fillStyle="rgba(57,135,246,.13)";
+  // Elementos gráficos de fondo
+
+  ctx.fillStyle=primary+"20";
   ctx.beginPath();
   ctx.moveTo(0,0);
-  ctx.lineTo(500,0);
-  ctx.lineTo(0,500);
+  ctx.lineTo(570,0);
+  ctx.lineTo(0,570);
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle="rgba(57,135,246,.12)";
+  ctx.fillStyle=primary+"18";
   ctx.beginPath();
   ctx.moveTo(W,H);
-  ctx.lineTo(W-500,H);
-  ctx.lineTo(W,H-500);
+  ctx.lineTo(W-570,H);
+  ctx.lineTo(W,H-570);
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle="#3987f6";
-  ctx.fillRect(0,0,W,10);
-  ctx.fillRect(0,H-10,W,10);
+  ctx.fillStyle=primary;
+  ctx.fillRect(0,0,W,9);
+  ctx.fillRect(0,H-9,W,9);
+
+  // Logo
+
+  if(mediaLogo.complete&&mediaLogo.naturalWidth){
+    const maxWidth=105;
+    const maxHeight=105;
+    const ratio=Math.min(
+      maxWidth/mediaLogo.naturalWidth,
+      maxHeight/mediaLogo.naturalHeight
+    );
+
+    const logoWidth=mediaLogo.naturalWidth*ratio;
+    const logoHeight=mediaLogo.naturalHeight*ratio;
+
+    ctx.drawImage(
+      mediaLogo,
+      45,
+      28,
+      logoWidth,
+      logoHeight
+    );
+  }
 
   ctx.textAlign="center";
 
-  ctx.fillStyle="#60a5fa";
-  ctx.font="bold 23px Arial";
-  ctx.fillText("GLORY TOUCH FOOTBALL LEAGUE",W/2,75);
+  // Cabecera
 
   ctx.fillStyle="#ffffff";
-  ctx.font="900 64px Arial";
-  ctx.fillText(title.toUpperCase(),W/2,155);
+  ctx.font="bold 22px Arial";
+  ctx.fillText("GLORY TOUCH FOOTBALL LEAGUE",W/2,75);
 
-  ctx.strokeStyle="rgba(96,165,250,.7)";
+  ctx.fillStyle=primary;
+  ctx.font="bold 18px Arial";
+  ctx.fillText(
+    (mediaTemplateNames[type]||"GTFL").toUpperCase(),
+    W/2,
+    125
+  );
+
+  ctx.strokeStyle=primary;
+  ctx.globalAlpha=.8;
   ctx.lineWidth=2;
   ctx.beginPath();
-  ctx.moveTo(280,185);
-  ctx.lineTo(920,185);
+  ctx.moveTo(300,150);
+  ctx.lineTo(900,150);
   ctx.stroke();
+  ctx.globalAlpha=1;
 
-  if(type==="match"){
-    ctx.fillStyle="#60a5fa";
-    ctx.font="bold 25px Arial";
-    ctx.fillText("PRÓXIMO PARTIDO",W/2,250);
+  // Partido
+
+  if(type==="match"||type==="preview"){
+    ctx.fillStyle="#ffffff";
+    ctx.font="bold 51px Arial";
+    ctx.fillText(home,W/2,310);
+
+    ctx.fillStyle=primary;
+    ctx.font="900 42px Arial";
+    ctx.fillText(type==="preview"?"VS":"VS",W/2,385);
 
     ctx.fillStyle="#ffffff";
-    ctx.font="bold 48px Arial";
-    ctx.fillText(home,W/2,355);
-
-    ctx.fillStyle="#94a3b8";
-    ctx.font="bold 30px Arial";
-    ctx.fillText("VS",W/2,415);
-
-    ctx.fillStyle="#ffffff";
-    ctx.font="bold 48px Arial";
-    ctx.fillText(away,W/2,485);
-  }
-
-  if(type==="result"){
-    ctx.fillStyle="#60a5fa";
-    ctx.font="bold 25px Arial";
-    ctx.fillText("RESULTADO FINAL",W/2,250);
-
-    ctx.fillStyle="#ffffff";
-    ctx.font="bold 42px Arial";
-    ctx.fillText(home,W/2,345);
-
-    ctx.font="900 105px Arial";
-    ctx.fillStyle="#60a5fa";
-    ctx.fillText(homeScore+" - "+awayScore,W/2,455);
-
-    ctx.fillStyle="#ffffff";
-    ctx.font="bold 42px Arial";
-    ctx.fillText(away,W/2,535);
-  }
-
-  if(type==="mvp"){
-    ctx.fillStyle="#fbbf24";
-    ctx.font="bold 28px Arial";
-    ctx.fillText("PLAYER OF THE MATCH",W/2,265);
-
-    ctx.fillStyle="#ffffff";
-    ctx.font="900 70px Arial";
-    ctx.fillText(home,W/2,390);
-
-    ctx.fillStyle="#60a5fa";
-    ctx.font="bold 27px Arial";
+    ctx.font="bold 51px Arial";
     ctx.fillText(away,W/2,465);
   }
 
-  if(type==="announcement"){
-    ctx.fillStyle="#60a5fa";
-    ctx.font="bold 27px Arial";
-    ctx.fillText("COMUNICADO OFICIAL",W/2,260);
+  // Resultado
+
+  if(type==="result"){
+    ctx.fillStyle="#ffffff";
+    ctx.font="bold 42px Arial";
+    ctx.fillText(home,W/2,290);
+
+    ctx.fillStyle=primary;
+    ctx.font="900 112px Arial";
+    ctx.fillText(homeScore+" - "+awayScore,W/2,425);
 
     ctx.fillStyle="#ffffff";
+    ctx.font="bold 42px Arial";
+    ctx.fillText(away,W/2,510);
+  }
+
+  // MVP
+
+  if(type==="mvp"||type==="player"){
+    ctx.fillStyle="#fbbf24";
+    ctx.font="bold 28px Arial";
+    ctx.fillText(type==="mvp"?"MAN OF THE MATCH":"PLAYER PROFILE",W/2,230);
+
+    ctx.fillStyle="#ffffff";
+    ctx.font="900 68px Arial";
+    wrapCanvasText(ctx,home,W/2,355,1000,75);
+
+    ctx.fillStyle=primary;
+    ctx.font="bold 29px Arial";
+    wrapCanvasText(ctx,away,W/2,450,900,42);
+  }
+
+  // Gol
+
+  if(type==="goal"){
+    ctx.fillStyle="#ffffff";
+    ctx.font="900 105px Arial";
+    ctx.fillText("GOAL!",W/2,330);
+
+    ctx.fillStyle=primary;
     ctx.font="bold 48px Arial";
-    wrapCanvasText(ctx,home,W/2,365,900,62);
+    wrapCanvasText(ctx,home,W/2,420,1000,55);
+
+    ctx.fillStyle="#ffffff";
+    ctx.font="bold 30px Arial";
+    ctx.fillText(away,W/2,495);
+  }
+
+  // Alineación
+
+  if(type==="lineup"){
+    ctx.fillStyle="#ffffff";
+    ctx.font="900 60px Arial";
+    wrapCanvasText(ctx,home,W/2,300,1000,70);
+
+    ctx.fillStyle=primary;
+    ctx.font="bold 30px Arial";
+    wrapCanvasText(ctx,away,W/2,385,950,45);
 
     ctx.fillStyle="#cbd5e1";
-    ctx.font="28px Arial";
-    wrapCanvasText(ctx,away,W/2,465,850,40);
+    ctx.font="bold 23px Arial";
+    ctx.fillText("OFFICIAL LINEUP",W/2,490);
   }
+
+  // Plantel
+
+  if(type==="team"){
+    ctx.fillStyle="#ffffff";
+    ctx.font="900 68px Arial";
+    wrapCanvasText(ctx,home,W/2,330,1000,75);
+
+    ctx.fillStyle=primary;
+    ctx.font="bold 30px Arial";
+    wrapCanvasText(ctx,away,W/2,430,950,45);
+
+    ctx.fillStyle="#cbd5e1";
+    ctx.font="bold 22px Arial";
+    ctx.fillText("SQUAD · GTFL",W/2,505);
+  }
+
+  // Estadísticas y ranking
+
+  if(type==="stats"||type==="ranking"){
+    ctx.fillStyle="#ffffff";
+    ctx.font="900 58px Arial";
+    wrapCanvasText(ctx,home,W/2,320,1000,65);
+
+    ctx.fillStyle=primary;
+    ctx.font="bold 32px Arial";
+    wrapCanvasText(ctx,away,W/2,420,950,45);
+
+    ctx.fillStyle="#cbd5e1";
+    ctx.font="bold 23px Arial";
+    ctx.fillText(
+      type==="stats"?"SEASON STATISTICS":"OFFICIAL RANKING",
+      W/2,
+      500
+    );
+  }
+
+  // Campeón
+
+  if(type==="champion"){
+    ctx.fillStyle="#fbbf24";
+    ctx.font="bold 35px Arial";
+    ctx.fillText("CHAMPIONS",W/2,250);
+
+    ctx.fillStyle="#ffffff";
+    ctx.font="900 76px Arial";
+    wrapCanvasText(ctx,home,W/2,365,1000,80);
+
+    ctx.fillStyle=primary;
+    ctx.font="bold 30px Arial";
+    ctx.fillText(away,W/2,465);
+  }
+
+  // Anuncio
+
+  if(type==="announcement"){
+    ctx.fillStyle="#ffffff";
+    ctx.font="900 58px Arial";
+    wrapCanvasText(ctx,home,W/2,320,1000,65);
+
+    ctx.fillStyle="#cbd5e1";
+    ctx.font="bold 29px Arial";
+    wrapCanvasText(ctx,away,W/2,430,950,42);
+  }
+
+  // Pie
 
   if(date){
     ctx.fillStyle="#cbd5e1";
     ctx.font="bold 23px Arial";
-    ctx.fillText(date,W/2,610);
+    ctx.fillText(date,W/2,600);
   }
 
   ctx.fillStyle="#94a3b8";
   ctx.font="bold 19px Arial";
-  ctx.fillText("GTFL · OFFICIAL PANEL",W/2,650);
-
-  drawMediaLogo(ctx);
+  ctx.fillText("GTFL · OFFICIAL MEDIA",W/2,645);
 }
 
 function wrapCanvasText(ctx,value,x,y,maxWidth,lineHeight){
@@ -2496,38 +2883,31 @@ function wrapCanvasText(ctx,value,x,y,maxWidth,lineHeight){
   if(line)ctx.fillText(line,x,currentY);
 }
 
-function drawMediaLogo(ctx){
-  const logo=new Image();
-
-  logo.onload=()=>{
-    const maxWidth=100;
-    const maxHeight=100;
-    const ratio=Math.min(maxWidth/logo.width,maxHeight/logo.height);
-
-    ctx.drawImage(
-      logo,
-      45,
-      35,
-      logo.width*ratio,
-      logo.height*ratio
-    );
-  };
-
-  logo.src="logo.png";
-}
-
 function updateMedia(){
   drawMedia();
 }
 
+document.querySelectorAll(".media-template").forEach(template=>{
+  template.addEventListener("click",()=>{
+    document.querySelectorAll(".media-template").forEach(item=>{
+      item.classList.remove("active");
+    });
+
+    template.classList.add("active");
+    currentMediaTemplate=template.dataset.template;
+    drawMedia();
+  });
+});
+
 [
-  "mediaType",
   "mediaTitle",
   "mediaHome",
   "mediaAway",
   "mediaHomeScore",
   "mediaAwayScore",
-  "mediaDate"
+  "mediaDate",
+  "mediaPrimary",
+  "mediaSecondary"
 ].forEach(id=>{
   $(id).addEventListener("input",updateMedia);
   $(id).addEventListener("change",updateMedia);
@@ -2584,15 +2964,23 @@ $("downloadMedia").onclick=()=>{
 };
 
 $("resetMedia").onclick=()=>{
-  $("mediaType").value="match";
   $("mediaTitle").value="GTFL";
   $("mediaHome").value="";
   $("mediaAway").value="";
   $("mediaHomeScore").value="0";
   $("mediaAwayScore").value="0";
   $("mediaDate").value="";
+  $("mediaPrimary").value="#3987f6";
+  $("mediaSecondary").value="#071225";
   $("mediaBackground").value="";
   mediaBackgroundImage=null;
+
+  currentMediaTemplate="match";
+
+  document.querySelectorAll(".media-template").forEach(item=>{
+    item.classList.toggle("active",item.dataset.template==="match");
+  });
+
   updateMedia();
 };
 
