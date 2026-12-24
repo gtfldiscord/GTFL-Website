@@ -1195,6 +1195,9 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .match-admin-actions button:disabled{opacity:.35;cursor:not-allowed}
 .match-admin-actions .match-resolved{font-size:11px;color:#b8c8e5;margin-left:2px}
 
+
+.match-admin-actions button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
 </style>
 </head>
 
@@ -2751,15 +2754,16 @@ renderLineup();
             ));
         }
 
-        const copyActa=button("▢",async()=>{
+        const copyActa=button("",async()=>{
             if(report&&report.id) await copySubmittedActa(report.id,"Acta preparada.");
         },"match-action-copy");
+        copyActa.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg>';
         copyActa.title="Copiar para Discord";
         copyActa.setAttribute("aria-label","Copiar para Discord");
         copyActa.disabled=!(report&&report.id);
         actions.appendChild(copyActa);
 
-        const exportLineup=button("▧",async()=>{
+        const exportLineup=button("",async()=>{
             if(owner&&owner!==currentUser){
                 alert("Este partido está resuelto por otro árbitro.");
                 return;
@@ -2780,6 +2784,7 @@ renderLineup();
                 editor.querySelector(".lineup-panel")?.scrollIntoView({behavior:"smooth",block:"center"});
             }
         },"match-action-lineup");
+        exportLineup.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
         exportLineup.title="Exportar alineación";
         exportLineup.setAttribute("aria-label","Exportar alineación");
         actions.appendChild(exportLineup);
@@ -2787,7 +2792,7 @@ renderLineup();
         if(owner&&owner!==currentUser){
             actions.appendChild(text("span","♙ Resuelto por otro","match-resolved"));
         }else if(isReferee){
-            const openEditor=button("✎",async()=>{
+            const openEditor=button("",async()=>{
                 if(owner===currentUser&&editor){
                     editor.classList.toggle("hidden");
                     return;
@@ -2803,6 +2808,7 @@ renderLineup();
                     }
                 }
             },"match-action-edit");
+            openEditor.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z"/></svg>';
             openEditor.title="Editar acta";
             openEditor.setAttribute("aria-label","Editar acta");
             actions.appendChild(openEditor);
