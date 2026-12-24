@@ -919,9 +919,9 @@ function loadRobloxAvatar(player,image){
     };
 
     image.onerror = ()=>{
-        image.remove();
-    };
-
+    image.removeAttribute("src");
+    image.style.display = "block";
+};
     image.src = imageUrl;
 }
 /* CLUBES Y ROLES */
@@ -1011,9 +1011,6 @@ function renderPlayer(player){
     avatar.alt = "";
    
 
-    avatar.onerror = ()=>{
-        avatar.remove();
-    };
 
     button.append(avatar,name);
 
