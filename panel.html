@@ -1545,6 +1545,11 @@ const EMOJI = {
   yellow:"<:Amarilla:1552387656942493838>",
   red:"<:Roja:1552387685698637865>",
   journalist:"<:Narrador:1552387395696201738>",
+  streamer:"<:Entrevistador:1552388079023825026>",
+  goal:"<:Gol:1552387500360601640>",
+  assist:"<:Assist:1552690453378240523>",
+  copa:"<:CopaDevil:1552393444423368835>",
+  recopa:"<:RecopaGTFL:1552393796707160135>",
   ownGoal:"<:OG:1485395410905468968>"
 };
 
@@ -3069,7 +3074,7 @@ function makeActa(report,emojiOverrides={}){
   const journalistMentions=(report.journalist_discord_ids||[]).map(id=>`<@${id}>`);
 
   lines.push(
-    `📹 **STREAMERS:** ${streamerMentions.length?streamerMentions.join(", "):"N/A"}`
+    `${EMOJI.streamer} **STREAMERS:** ${streamerMentions.length?streamerMentions.join(", "):"N/A"}`
   );
 
   lines.push(
@@ -3104,8 +3109,8 @@ function makeActa(report,emojiOverrides={}){
         lines.push(`**\`${minute}\`** ${EMOJI.ownGoal} ${playerText} (P.P.)`);
       }else{
         lines.push(
-          `**\`${minute}\`** ⚽ ${playerText}`+
-          (assist?` 🍷 Asistencia: ${discordUser(assist)}`:"")
+          `**\`${minute}\`** ${EMOJI.goal} ${playerText}`+
+          (assist?` ${EMOJI.assist} Asistencia: ${discordUser(assist)}`:"")
         );
       }
     }else if(event.event_type==="yellow_card"){
