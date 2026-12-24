@@ -1,138 +1,787 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GTFL | Panel Privado</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:#090d16;color:white;font-family:Arial,sans-serif;padding:16px}
-main{max-width:1150px;margin:30px auto}
-header,.section{background:#111827;border:1px solid #273449;border-radius:13px;padding:21px;margin-bottom:18px}
-h1{color:#60a5fa;margin-bottom:8px}
-h2{margin-bottom:13px}
-h3{margin:15px 0 10px}
-p{color:#9ca3af;margin:7px 0;line-height:1.5}
-button{padding:11px 15px;border:0;border-radius:7px;background:#5865f2;color:white;font-weight:bold;cursor:pointer;margin-top:9px}
-button:hover{filter:brightness(1.12)}
-button:disabled{opacity:.45;cursor:not-allowed}
-input,select,textarea{background:#0b1220;color:white;border:1px solid #374151;border-radius:7px;padding:11px;width:100%;margin-top:8px;min-width:0;font-family:Arial,sans-serif}
-textarea{min-height:100px;resize:vertical;line-height:1.5}
-.hidden{display:none!important}
-#status{color:#d1d5db;margin-top:14px}
-.jornada,.partido,.report,.player-card{background:#1f2937;border-radius:9px;padding:15px;margin-top:12px}
-.jornada{border:1px solid #273449;margin:18px 0}
-.jornada h2{color:#60a5fa}
-.teams{font-size:17px;font-weight:bold}
-.meta{font-size:12px;color:#9ca3af;margin-top:7px}
-.state{font-size:13px;color:#fbbf24;margin-top:10px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
-.actions button{margin-top:5px}
-.secondary{background:#374151}
-.danger{background:#991b1b}
-.success{background:#166534}
-.logout{background:#374151}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.event-row{background:#111827;border:1px solid #374151;padding:12px;border-radius:8px;margin-top:10px}
-.event-row button{background:#991b1b}
-.small{font-size:12px;color:#9ca3af}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.tabs button{background:#273449}
-.tabs button.active{background:#5865f2}
-.report-events{font-size:13px;color:#cbd5e1;margin-top:9px}
-.field{margin-top:12px}
-.field label{display:block;font-size:13px;color:#cbd5e1;margin-top:8px}
-.checkline{display:flex;align-items:center;gap:9px;margin-top:10px;color:#cbd5e1;font-size:13px}
-.checkline input{width:auto;margin:0}
-.event-title{font-weight:bold;color:#60a5fa}
-.hint{font-size:12px;color:#9ca3af}
-.fft-info{background:#111827;border:1px solid #374151;border-radius:8px;padding:12px;margin-top:10px}
-.fft-info strong{color:#fbbf24}
-.fft-choice{display:flex;align-items:center;gap:10px;background:#111827;border:1px solid #374151;padding:14px;border-radius:8px;margin-top:10px;cursor:pointer}
-.fft-choice input{width:auto;margin:0}
-.fft-choice span{color:#e5e7eb}
-.match-form{background:#111827;border:1px solid #374151;border-radius:9px;padding:15px;margin-top:14px}
-.mode-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.mode-buttons button{flex:1;min-width:150px}
-.fft-message{border:1px solid #92400e;background:#21190d;border-radius:8px;padding:12px;margin-top:12px}
-.fft-message label{display:block;color:#fbbf24;font-size:13px;font-weight:bold;margin-bottom:5px}
-.reverted-report{border:1px solid #92400e}
-.reverted-label{color:#fca5a5;font-weight:bold;margin-top:10px}
-.player-identity{display:flex;align-items:center;gap:12px}
-.player-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#0b1220;border:1px solid #374151;flex-shrink:0}
-.player-avatar-placeholder{width:42px;height:42px;border-radius:50%;background:#374151;display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-weight:bold;flex-shrink:0}
-.player-main{min-width:0}
-.player-roblox{font-size:12px;color:#9ca3af;margin-top:4px}
-@media(max-width:650px){
- body{padding:8px}
- .grid{grid-template-columns:1fr}
- header,.section{padding:14px}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #080d18;
+    --sidebar: #0c1423;
+    --panel: #111c2e;
+    --panel-light: #17243a;
+    --border: #263650;
+    --blue: #3987f6;
+    --blue-light: #60a5fa;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --green: #16a34a;
+    --red: #b91c1c;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 11px 15px;
+    background: var(--blue);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .18s;
+}
+
+button:hover {
+    filter: brightness(1.13);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    margin-top: 8px;
+    padding: 11px;
+    border: 1px solid #354761;
+    border-radius: 7px;
+    background: #0a1322;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN */
+
+#loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+        radial-gradient(ellipse at top, rgba(38, 100, 190, .18), transparent 55%),
+        var(--bg);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 38px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 20px 70px rgba(0,0,0,.3);
+}
+
+.login-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.login-card h1 {
+    font-size: 29px;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.login-card h2 {
+    margin-top: 8px;
+    color: var(--blue-light);
+    font-size: 16px;
+}
+
+.login-card p {
+    margin: 15px 0;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+#login {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    background: #5865f2;
+}
+
+#status {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+/* ESTRUCTURA PRINCIPAL */
+
+#privatePanel {
+    min-height: 100vh;
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 15px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 8px 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.brand-title {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.brand-subtitle {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.sidebar-label {
+    margin: 27px 10px 10px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tabs button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 12px;
+    background: transparent;
+    color: #a9b8cc;
+    text-align: left;
+    font-size: 13px;
+    border-radius: 7px;
+}
+
+.tabs button:hover {
+    background: #17243a;
+    color: white;
+    transform: none;
+}
+
+.tabs button.active {
+    background: rgba(57,135,246,.16);
+    color: #75b2ff;
+    box-shadow: inset 3px 0 var(--blue);
+}
+
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-user {
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #111c2e;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-user strong {
+    display: block;
+    font-size: 12px;
+}
+
+.sidebar-user span {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.logout {
+    width: 100%;
+    background: #263449;
+    color: #cbd5e1;
+}
+
+/* CONTENIDO */
+
+.workspace {
+    min-width: 0;
+    padding: 28px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+    font-size: 23px;
+}
+
+.topbar p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.topbar-status {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+}
+
+.section {
+    min-width: 0;
+    padding: 23px;
+    margin-bottom: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.section h2 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.section h3 {
+    margin: 23px 0 12px;
+    font-size: 15px;
+}
+
+.section > p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.jornada,
+.partido,
+.report,
+.player-card {
+    padding: 16px;
+    margin-top: 12px;
+    background: var(--panel-light);
+    border: 1px solid #293b56;
+    border-radius: 9px;
+}
+
+.jornada {
+    margin: 22px 0;
+    padding: 17px;
+}
+
+.jornada h2 {
+    color: var(--blue-light);
+    font-size: 16px;
+}
+
+.teams {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.meta {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.state {
+    margin-top: 10px;
+    color: #fbbf24;
+    font-size: 12px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.actions button {
+    margin-top: 3px;
+}
+
+.secondary {
+    background: #35445c;
+}
+
+.danger {
+    background: #991b1b;
+}
+
+.success {
+    background: #166534;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.event-row {
+    padding: 13px;
+    margin-top: 10px;
+    background: #0c1525;
+    border: 1px solid #354761;
+    border-radius: 8px;
+}
+
+.event-row button {
+    background: #991b1b;
+}
+
+.small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.event-title {
+    color: var(--blue-light);
+    font-weight: bold;
+}
+
+.field {
+    margin-top: 12px;
+}
+
+.field label {
+    display: block;
+    margin-top: 8px;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.checkline {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 10px;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.checkline input {
+    width: auto;
+    margin: 0;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.fft-info {
+    padding: 12px;
+    margin-top: 10px;
+    background: #0c1525;
+    border: 1px solid #354761;
+    border-radius: 8px;
+}
+
+.fft-info strong {
+    color: #fbbf24;
+}
+
+.fft-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    margin-top: 10px;
+    background: #0c1525;
+    border: 1px solid #354761;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.fft-choice input {
+    width: auto;
+    margin: 0;
+}
+
+.fft-choice span {
+    color: #e5e7eb;
+}
+
+.match-form {
+    padding: 16px;
+    margin-top: 14px;
+    background: #0c1525;
+    border: 1px solid #354761;
+    border-radius: 9px;
+}
+
+.mode-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.mode-buttons button {
+    flex: 1;
+    min-width: 140px;
+}
+
+.fft-message {
+    padding: 12px;
+    margin-top: 12px;
+    background: #21190d;
+    border: 1px solid #92400e;
+    border-radius: 8px;
+}
+
+.fft-message label {
+    display: block;
+    margin-bottom: 5px;
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.reverted-report {
+    border-color: #92400e;
+}
+
+.reverted-label {
+    margin-top: 10px;
+    color: #fca5a5;
+    font-weight: bold;
+}
+
+.player-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    object-fit: cover;
+    background: #0b1220;
+    border: 1px solid #374151;
+    border-radius: 50%;
+}
+
+.player-avatar-placeholder {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #374151;
+    border-radius: 50%;
+    color: #cbd5e1;
+    font-weight: bold;
+}
+
+.player-main {
+    min-width: 0;
+}
+
+.player-roblox {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.report-events {
+    margin-top: 9px;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .app-shell {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .workspace {
+        padding: 20px;
+    }
+}
+
+@media(max-width:650px) {
+    .app-shell {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 12px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        padding-bottom: 12px;
+    }
+
+    .sidebar-label {
+        margin-top: 15px;
+    }
+
+    .tabs {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .tabs button {
+        width: auto;
+        flex: 1;
+        justify-content: center;
+        padding: 11px 8px;
+    }
+
+    .tabs button.active {
+        box-shadow: inset 0 -3px var(--blue);
+    }
+
+    .sidebar-bottom {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+
+    .sidebar-user {
+        flex: 1;
+        margin: 0;
+    }
+
+    .logout {
+        width: auto;
+    }
+
+    .workspace {
+        padding: 13px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .section {
+        padding: 15px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
-<body>
-<main>
 
-<header>
-  <h1>GTFL</h1>
-  <h2>Panel privado</h2>
-  <p>Glory Touch Football League</p>
-  <button id="login">Iniciar sesión con Discord</button>
-  <div id="status">Comprobando sesión...</div>
-</header>
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginScreen">
+    <div class="login-card">
+        <img src="logo.png" class="login-logo" alt="GTFL">
+        <h1>GTFL PANEL</h1>
+        <h2>Panel de administración</h2>
+        <p>Glory Touch Football League</p>
+        <p>Inicia sesión con tu cuenta de Discord para acceder al panel privado.</p>
+        <button id="login">Iniciar sesión con Discord</button>
+        <div id="status">Comprobando sesión...</div>
+    </div>
+</div>
+
+<!-- PANEL PRIVADO -->
 
 <section id="privatePanel" class="hidden">
 
-<header>
-  <h2>Acceso autorizado</h2>
-  <p id="identity"></p>
-  <p id="role"></p>
-  <button class="logout" id="logout">Cerrar sesión</button>
-</header>
+    <div class="app-shell">
 
-<div class="tabs">
-  <button id="matchesTab" class="active">Partidos</button>
-  <button id="reportsTab">Informes</button>
-  <button id="playersTab">Plantillas</button>
-</div>
+        <!-- BARRA LATERAL -->
 
-<section id="matchesArea" class="section">
-  <h2>Partidos de GTFL</h2>
-  <p>Reserva un partido y después selecciona qué tipo de informe quieres enviar.</p>
-  <div id="matches">Cargando partidos...</div>
+        <aside class="sidebar">
+
+            <div class="brand">
+                <img src="logo.png" alt="GTFL">
+                <div>
+                    <div class="brand-title">GTFL PANEL</div>
+                    <div class="brand-subtitle">ADMINISTRATION</div>
+                </div>
+            </div>
+
+            <div class="sidebar-label">GESTIÓN DE LIGA</div>
+
+            <nav class="tabs">
+                <button id="matchesTab" class="active">
+                    <span class="nav-icon">⚽</span>
+                    Partidos
+                </button>
+
+                <button id="reportsTab">
+                    <span class="nav-icon">📋</span>
+                    Informes
+                </button>
+
+                <button id="playersTab">
+                    <span class="nav-icon">👥</span>
+                    Plantillas
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <strong id="identity">Discord</strong>
+                    <span id="role">Acceso autorizado</span>
+                </div>
+
+                <button class="logout" id="logout">Cerrar sesión</button>
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO -->
+
+        <main class="workspace">
+
+            <div class="topbar">
+                <div>
+                    <h1>Panel de control</h1>
+                    <p>Gestión interna de Glory Touch Football League</p>
+                </div>
+                <div class="topbar-status" id="status"></div>
+            </div>
+
+            <!-- PARTIDOS -->
+
+            <section id="matchesArea" class="section">
+                <h2>Partidos de GTFL</h2>
+                <p>Reserva un partido y después selecciona qué tipo de informe quieres enviar.</p>
+                <div id="matches">Cargando partidos...</div>
+            </section>
+
+            <!-- INFORMES -->
+
+            <section id="reportsArea" class="section hidden">
+                <h2>Informes de partidos</h2>
+                <p>Dirección puede revisar y aprobar los resultados.</p>
+
+                <div id="pendingReports"></div>
+
+                <h3>Informes aprobados</h3>
+                <div id="approvedReports"></div>
+
+                <h3>Informes revertidos</h3>
+                <p>Historial de resultados que Dirección ha revertido.</p>
+                <div id="revertedReports"></div>
+            </section>
+
+            <!-- PLANTILLAS -->
+
+            <section id="playersArea" class="section hidden">
+                <h2>Gestión de plantillas</h2>
+                <p>Dirección puede administrar los jugadores de cada club.</p>
+
+                <div class="grid">
+                    <input id="newPlayerName" placeholder="Nombre del jugador">
+                    <select id="newPlayerClub"></select>
+                </div>
+
+                <input id="newPlayerDiscord" placeholder="Discord ID del jugador (opcional)">
+                <button class="success" id="addPlayer">Añadir jugador</button>
+
+                <h3>Jugadores registrados</h3>
+                <div id="playersList"></div>
+            </section>
+
+        </main>
+    </div>
 </section>
-
-<section id="reportsArea" class="section hidden">
-  <h2>Informes de partidos</h2>
-  <p>Dirección puede revisar y aprobar los resultados.</p>
-  <div id="pendingReports"></div>
-
-  <h3>Informes aprobados</h3>
-  <div id="approvedReports"></div>
-
-  <h3>Informes revertidos</h3>
-  <p>Historial de resultados que Dirección ha revertido.</p>
-  <div id="revertedReports"></div>
-</section>
-
-<section id="playersArea" class="section hidden">
-  <h2>Gestión de plantillas</h2>
-  <p>Dirección puede administrar los jugadores de cada club.</p>
-
-  <div class="grid">
-    <input id="newPlayerName" placeholder="Nombre del jugador">
-    <select id="newPlayerClub"></select>
-  </div>
-  <input id="newPlayerDiscord" placeholder="Discord ID del jugador (opcional)">
-  <button class="success" id="addPlayer">Añadir jugador</button>
-
-  <h3>Jugadores registrados</h3>
-  <div id="playersList"></div>
-</section>
-
-</section>
-</main>
 
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
@@ -282,7 +931,6 @@ function playerById(id) {
   );
 }
 
-// Nombre normal del jugador, no su usuario de Roblox.
 function playerDisplayName(player) {
   return player?.name ||
     player?.discord_name ||
@@ -290,7 +938,6 @@ function playerDisplayName(player) {
     "Jugador";
 }
 
-// Usuario de Roblox separado del nombre.
 function playerRobloxUsername(player) {
   return String(
     player?.roblox_username ||
@@ -379,7 +1026,6 @@ $("playersTab").onclick = () => showTab("players");
 
 async function copySubmittedActa(reportId,confirmation) {
   try {
-    // Recargamos los datos para obtener el informe recién creado.
     await refresh();
 
     const report = currentData?.reports?.find(
@@ -398,7 +1044,6 @@ async function copySubmittedActa(reportId,confirmation) {
       await navigator.clipboard.writeText(acta);
       alert(confirmation+"\n\nActa copiada. Ya puedes pegarla en Discord.");
     } catch(clipboardError) {
-      // Alternativa si el navegador bloquea el portapapeles.
       const area = document.createElement("textarea");
       area.value = acta;
       area.style.position = "fixed";
@@ -1395,7 +2040,6 @@ function renderReports() {
       }
     },"success"));
 
-    // REVERSIÓN: SOLO DIRECCIÓN
     if(canApprove) {
       card.appendChild(button("Revertir resultado",async () => {
         const reason = prompt(
@@ -1437,7 +2081,6 @@ function renderReports() {
     approvedContainer.appendChild(card);
   });
 
-  // HISTORIAL DE RESULTADOS REVERTIDOS
   if(!reverted.length) {
     revertedContainer.appendChild(
       text("p","Todavía no hay informes revertidos.")
@@ -1652,12 +2295,13 @@ async function checkAccess() {
   const {data,error} = await supabase.auth.getSession();
 
   if(error || !data.session) {
-    $("login").classList.remove("hidden");
+    $("loginScreen").classList.remove("hidden");
+    $("privatePanel").classList.add("hidden");
     $("status").textContent = "Inicia sesión con Discord.";
     return;
   }
 
-  $("login").classList.add("hidden");
+  $("loginScreen").classList.add("hidden");
   $("status").textContent = "Comprobando permisos...";
 
   try {
@@ -1681,11 +2325,14 @@ async function checkAccess() {
 
     await refresh();
   } catch(error) {
+    $("privatePanel").classList.add("hidden");
+    $("loginScreen").classList.remove("hidden");
     $("status").textContent = error.message;
   }
 }
 
 checkAccess();
 </script>
+
 </body>
 </html>
