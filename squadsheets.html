@@ -219,24 +219,25 @@ main{
 
 .staff-line{
     min-height:30px;
-    display:flex;
+    display:grid;
+    grid-template-columns:145px minmax(0,1fr);
     align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    font-size:13px;
+    gap:10px;
+    font-size:12px;
 }
 
 .staff-label{
     color:#b5c5e4;
     white-space:nowrap;
-    font-weight:500;
+    font-weight:600;
 }
 
 .staff-name{
     color:#fff;
-    font-weight:800;
-    text-align:right;
+    font-weight:700;
+    text-align:left;
     overflow-wrap:anywhere;
+    line-height:1.6;
 }
 
 .staff-name.vacant{
@@ -255,8 +256,8 @@ main{
     min-height:53px;
     display:flex;
     align-items:center;
-    gap:11px;
-    padding:8px 0;
+    gap:13px;
+    padding:8px 8px;
     border:0;
     border-bottom:1px solid rgba(255,255,255,.12);
     background:transparent;
@@ -285,11 +286,22 @@ main{
 
 .player-name{
     min-width:0;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding-left:5px;
     color:#f0f4ff;
     font-size:13px;
     font-weight:600;
     line-height:1.5;
     overflow-wrap:anywhere;
+}
+
+.player-name::before{
+    content:"-";
+    color:#8fa4ca;
+    font-weight:800;
+    flex-shrink:0;
 }
 
 .empty{
@@ -526,6 +538,11 @@ main{
     .club-header h2{
         font-size:17px;
     }
+
+    .staff-line{
+        grid-template-columns:120px minmax(0,1fr);
+        font-size:11px;
+    }
 }
 </style>
 </head>
@@ -641,11 +658,6 @@ function getPlayerRole(player){
 
 function getRobloxUsername(player){
 
-    /*
-       Primero utiliza los campos que contienen
-       directamente el username de Roblox.
-    */
-
     const explicitUsername =
         player.robloxUsername ||
         player.roblox_username ||
@@ -658,15 +670,6 @@ function getRobloxUsername(player){
             .trim()
             .replace(/^@/,"");
     }
-
-    /*
-       Si no existe, busca el texto entre paréntesis.
-
-       Ejemplos:
-       Hugo (Tortitasconfresa)
-       ade (@adebenitrill)
-       Dici3mbre (@uzzazac)
-    */
 
     const possibleNames = [
         player.discordName,
@@ -696,14 +699,6 @@ function getRobloxUsername(player){
         }
     }
 
-    /*
-       Si no hay paréntesis, prueba el nombre completo
-       siempre que tenga formato de username de Roblox.
-
-       Ejemplo:
-       Angeluigi7
-    */
-
     for(const value of possibleNames){
 
         const text = String(value).trim();
@@ -729,11 +724,6 @@ function getPlayerDisplayName(player){
     if(!robloxUsername){
         return discordName;
     }
-
-    /*
-       Si ya viene con el username entre paréntesis,
-       no lo vuelve a repetir.
-    */
 
     if(
         String(discordName).includes(`(${robloxUsername})`) ||
@@ -849,12 +839,6 @@ async function getRobloxAvatarUrl(id){
     if(avatarCache.has(cacheKey)){
         return avatarCache.get(cacheKey);
     }
-
-    /*
-       Roblox puede devolver Pending antes de tener
-       preparada la miniatura. Por eso se vuelve
-       a consultar unas veces antes de rendirse.
-    */
 
     for(let attempt=0;attempt<3;attempt++){
 
@@ -1016,7 +1000,7 @@ function createStaffLine(label,players){
 
         nameElement.textContent = players
             .map(getPlayerDisplayName)
-            .join(", ");
+            .join(" - ");
 
     }else{
 
@@ -1048,11 +1032,6 @@ function renderPlayer(player){
     avatar.className = "avatar";
     avatar.alt = "";
     avatar.style.display = "none";
-
-    /*
-       Si no encuentra avatar, elimina la imagen.
-       El nombre sigue apareciendo normalmente.
-    */
 
     avatar.onerror = ()=>{
         avatar.remove();
@@ -1146,12 +1125,6 @@ function renderClubs(){
         list.className = "players-list";
 
         if(players.length){
-
-            /*
-               IMPORTANTE:
-               No excluimos managers ni asistentes.
-               Todos aparecen también en la lista inferior.
-            */
 
             players.forEach(player=>{
                 list.appendChild(renderPlayer(player));
@@ -1367,7 +1340,8 @@ async function loadSquads(){
 
         console.log("GTFL clubes:",data.clubs);
         console.log("GTFL jugadores:",data.players);
-       console.log("DATOS COMPLETOS JUGADOR:", JSON.stringify(data.players[0], null, 2));
+        console.log("DATOS COMPLETOS JUGADOR:", JSON.stringify(data.players[0], null, 2));
+
         renderClubs();
 
         $("status").textContent = data.clubs.length
