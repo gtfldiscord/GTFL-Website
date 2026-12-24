@@ -275,15 +275,26 @@ main{
     background:rgba(96,165,250,.09);
 }
 
-.avatar{
+/* RECUADRO DEL AVATAR */
+
+.avatar-box{
     width:36px;
     height:36px;
     min-width:36px;
-    border-radius:3px;
-    object-fit:cover;
+    min-height:36px;
     flex-shrink:0;
+    border-radius:3px;
     background:#263963;
+    border:1px solid #405783;
+    overflow:hidden;
+}
+
+.avatar{
+    width:100%;
+    height:100%;
     display:block;
+    object-fit:cover;
+    background:transparent;
 }
 
 .player-name{
@@ -907,23 +918,21 @@ function loadRobloxAvatar(player,image){
         player.robloxAvatarUrl ||
         player.roblox_avatar_url;
 
+    /* El elemento siempre permanece visible. */
+    image.style.display = "block";
+
+    image.onerror = ()=>{
+        image.removeAttribute("src");
+        image.style.display = "block";
+    };
+
     if(!imageUrl || !image.isConnected){
-        image.remove();
         return;
     }
 
-    image.onload = ()=>{
-        if(image.isConnected){
-            image.style.display = "block";
-        }
-    };
-
-    image.onerror = ()=>{
-    image.removeAttribute("src");
-    image.style.display = "block";
-};
     image.src = imageUrl;
 }
+
 /* CLUBES Y ROLES */
 
 function clubFor(id){
@@ -1000,19 +1009,27 @@ function renderPlayer(player){
     button.className = "player";
     button.type = "button";
 
-    const name = document.createElement("span");
+    /* CONTENEDOR FIJO DEL AVATAR */
 
-    name.className = "player-name";
-    name.textContent = getPlayerDisplayName(player);
+    const avatarBox = document.createElement("div");
+
+    avatarBox.className = "avatar-box";
 
     const avatar = document.createElement("img");
 
     avatar.className = "avatar";
     avatar.alt = "";
-   
 
+    avatarBox.appendChild(avatar);
 
-    button.append(avatar,name);
+    /* NOMBRE */
+
+    const name = document.createElement("span");
+
+    name.className = "player-name";
+    name.textContent = getPlayerDisplayName(player);
+
+    button.append(avatarBox,name);
 
     loadRobloxAvatar(player,avatar);
 
@@ -1221,10 +1238,6 @@ async function openProfile(player){
     $("profileModal").classList.add("open");
 
     const profileImage = $("profileAvatar");
-
-    profileImage.onerror = ()=>{
-        profileImage.remove();
-    };
 
     loadRobloxAvatar(player,profileImage);
 
