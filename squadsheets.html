@@ -500,10 +500,36 @@ async function getRobloxId(username){
 }
 
 async function getPlayerRobloxId(player){
-  if(player.robloxId) return String(player.robloxId);
+  const id =
+    player.robloxId ||
+    player.roblox_id;
 
-  const username = player.robloxUsername || player.robloxDisplayName;
+  if(id) return String(id);
+
+  let username =
+    player.robloxUsername ||
+    player.roblox_username ||
+    player.robloxDisplayName ||
+    player.roblox_display_name ||
+    player.robloxName ||
+    player.roblox_name ||
+    "";
+
+  if(!username){
+    const discord =
+      player.discordName ||
+      player.discord_name ||
+      player.discordUsername ||
+      player.discord_username ||
+      player.name ||
+      "";
+
+    const match = String(discord).match(/\(@?([^)]+)\)/);
+    if(match) username = match[1];
+  }
+
   return await getRobloxId(username);
+}
 }
 
 async function getRobloxAvatarUrl(id){
@@ -536,9 +562,25 @@ async function getRobloxAvatarUrl(id){
 }
 
 async function loadRobloxAvatar(player,image){
-  if(player.robloxAvatarUrl){
-    image.src = player.robloxAvatarUrl;
+  const savedAvatar =
+    player.robloxAvatarUrl ||
+    player.roblox_avatar_url;
+
+  if(savedAvatar){
+    image.src = savedAvatar;
     image.style.visibility = "visible";
+    return;
+  }
+
+  const id = await getPlayerRobloxId(player);
+  if(!id) return;
+
+  const imageUrl = await getRobloxAvatarUrl(id);
+  if(!imageUrl) return;
+
+  image.src = imageUrl;
+  image.style.visibility = "visible";
+}
     return;
   }
 
