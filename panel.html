@@ -1170,6 +1170,24 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .match-admin-status{display:none!important}
 @media(max-width:850px){.match-admin-body{grid-template-columns:minmax(0,1fr) 110px auto;gap:8px}.match-admin-team-name{font-size:12px}.match-admin-crest{width:38px;height:38px}}
 
+
+/* Partidos: filas compactas inspiradas en ATF Admin */
+.match-admin-top{display:none!important}
+.match-admin-body{display:grid;grid-template-columns:minmax(0,1fr) 135px 190px;align-items:center;gap:18px;min-height:59px}
+.matchday-block{margin-top:24px;overflow:visible;background:transparent;border:0;border-radius:0}
+.matchday-header{padding:0 0 10px;background:transparent;border:0}
+.match-admin-card{padding:0 16px;min-height:60px;display:flex;flex-direction:column;justify-content:center;background:#101f43;border:1px solid #263b68;border-bottom:0;border-radius:0}
+.match-admin-card:first-of-type{border-radius:5px 5px 0 0}
+.match-admin-card:last-child{border-bottom:1px solid #263b68;border-radius:0 0 5px 5px}
+.match-row-meta{min-width:110px;text-align:left;justify-self:center}
+.match-row-state{font-size:12px;font-weight:800;color:#dbe7ff;white-space:nowrap}
+.match-row-state.fft{color:#f87171}
+.match-row-date{margin-top:3px;color:#a8b8d7;font-size:11px;white-space:nowrap}
+.match-admin-status{display:none!important}
+.matchday-counter{display:none}
+@media(max-width:850px){.match-admin-body{grid-template-columns:minmax(0,1fr) 110px auto;gap:8px}.match-admin-team-name{font-size:12px}.match-admin-crest{width:38px;height:38px}}
+@media(max-width:650px){.match-admin-body{grid-template-columns:1fr;gap:8px;padding:10px 0}.match-row-meta{justify-self:start}.match-admin-actions{justify-content:flex-end;padding:8px 0 0;border-top:1px solid #263b68}}
+
 </style>
 </head>
 
