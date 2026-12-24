@@ -278,10 +278,12 @@ main{
 .avatar{
     width:36px;
     height:36px;
+    min-width:36px;
     border-radius:3px;
     object-fit:cover;
     flex-shrink:0;
     background:#263963;
+    display:block;
 }
 
 .player-name{
@@ -925,10 +927,10 @@ async function loadRobloxAvatar(player,image){
         }
 
         image.onload = ()=>{
-            if(image.isConnected){
-                image.style.display = "block";
-            }
-        };
+    if(image.isConnected){
+        image.style.display = "block";
+    }
+};
 
         image.onerror = ()=>{
             image.remove();
@@ -1031,7 +1033,7 @@ function renderPlayer(player){
 
     avatar.className = "avatar";
     avatar.alt = "";
-    avatar.style.display = "none";
+   
 
     avatar.onerror = ()=>{
         avatar.remove();
