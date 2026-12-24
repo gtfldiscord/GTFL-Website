@@ -1073,7 +1073,7 @@ players=playerRes.error?[]:(playerRes.data||[]);
 renderStandings();
 renderFixtures();
 renderStatistics();
-
+await loadCopaDevils();
 setStatus("standings-status",
 `Clasificación actualizada. ${clubs.length} clubes cargados.`,
 "success");
@@ -1409,7 +1409,104 @@ document.getElementById("clean-stat").textContent=
 cleanText||"Todavía no hay porterías a cero.";
 
 }
+// ===============================
+// COPA DEVILS
+// ===============================
 
+function renderDevilsMatch(match) {
+    const home = findClub(match.home_club_id);
+    const away = findClub(match.away_club_id);
+
+    const homeName = home?.name || "Por determinar";
+    const awayName = away?.name || "Por determinar";
+
+    const homeLogo = home ? logoForClub(homeName) : "logo.png";
+    const awayLogo = away ? logoForClub(awayName) : "logo.png";
+
+    const played = match.played === true;
+
+    const homeWinner = played && Number(match.home_score) > Number(match.away_score);
+    const awayWinner = played && Number(match.away_score) > Number(match.home_score);
+
+    return `
+        <div class="devils-match">
+            <div class="devils-team ${homeWinner ? "winner" : ""} ${!home ? "pending-team" : ""}">
+                <div class="devils-team-info">
+                    <img src="${homeLogo}" alt="">
+                    <span class="devils-team-name">${homeName}</span>
+                </div>
+                <span class="devils-score">${played ? match.home_score : "-"}</span>
+            </div>
+
+            <div class="devils-team ${awayWinner ? "winner" : ""} ${!away ? "pending-team" : ""}">
+                <div class="devils-team-info">
+                    <img src="${awayLogo}" alt="">
+                    <span class="devils-team-name">${awayName}</span>
+                </div>
+                <span class="devils-score">${played ? match.away_score : "-"}</span>
+            </div>
+
+            <div class="devils-match-status">
+                ${played ? "FINALIZADO" : "PENDIENTE"}
+            </div>
+        </div>
+    `;
+}
+
+async function loadCopaDevils() {
+    try {
+        const { data, error } = await supabase
+            .from("copa_devils_matches")
+            .select(`
+                id,
+                round,
+                match_number,
+                home_club_id,
+                away_club_id,
+                home_score,
+                away_score,
+                played,
+                updated_at
+            `)
+            .order("match_number", { ascending: true });
+
+        if (error) throw error;
+
+        const matches = data || [];
+
+        const quarters = matches
+            .filter(m => m.round === "cuartos")
+            .sort((a, b) => a.match_number - b.match_number);
+
+        const semis = matches
+            .filter(m => m.round === "semifinales")
+            .sort((a, b) => a.match_number - b.match_number);
+
+        const final = matches
+            .filter(m => m.round === "final");
+
+        document.getElementById("devils-quarterfinals").innerHTML =
+            quarters.length
+                ? quarters.map(renderDevilsMatch).join("")
+                : "<p>No hay partidos registrados.</p>";
+
+        document.getElementById("devils-semifinals").innerHTML =
+            semis.length
+                ? semis.map(renderDevilsMatch).join("")
+                : "<p>Esperando resultados de cuartos...</p>";
+
+        document.getElementById("devils-final").innerHTML =
+            final.length
+                ? final.map(renderDevilsMatch).join("")
+                : "<p>Esperando resultados de semifinales...</p>";
+
+        setStatus("devils-status", "Cuadro actualizado.", "success");
+
+    } catch (error) {
+        console.error("Error cargando Copa Devils:", error);
+        setStatus("devils-status", "No se pudo cargar el cuadro de Copa Devils.", "error");
+    }
+}
 /* CAMBIAR COMPETICIÓN */
 window.selectCompetition=function(id,button){
 
@@ -1421,7 +1518,7 @@ document.querySelectorAll(".competition")
 
 document.getElementById(id).classList.add("active");
 button.classList.add("active");
-
+if (id === "copa-devils") loadCopaDevils();
 };
 
 /* CAMBIAR PESTAÑA */
