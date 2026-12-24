@@ -981,6 +981,196 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
     .calendar-toolbar h3{font-size:15px}
     .calendar-bottom{grid-template-columns:1fr}
 }
+/* ALINEACIONES · ATF ADMIN */
+
+.lineup-panel{
+    margin:20px 0;
+    padding:18px;
+    background:#0b1423;
+    border:1px solid #263750;
+    border-radius:12px;
+}
+
+.lineup-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:15px;
+}
+
+.lineup-heading h3{
+    font-size:17px;
+    color:#fff;
+}
+
+.lineup-controls{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+}
+
+.lineup-controls select{
+    min-width:145px;
+}
+
+.lineup-sides{
+    display:flex;
+    gap:8px;
+    margin-bottom:15px;
+}
+
+.lineup-side-button{
+    flex:1;
+    padding:10px;
+    border:1px solid #34465f;
+    border-radius:7px;
+    background:#152238;
+    color:#cbd5e1;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.lineup-side-button.active{
+    background:#2463bd;
+    border-color:#3987f6;
+    color:white;
+}
+
+.lineup-pitch{
+    position:relative;
+    overflow:hidden;
+    padding:22px 12px;
+    min-height:390px;
+    border:2px solid rgba(255,255,255,.55);
+    border-radius:9px;
+    background:
+        linear-gradient(90deg,transparent 49.7%,rgba(255,255,255,.2) 49.7%,rgba(255,255,255,.2) 50.3%,transparent 50.3%),
+        repeating-linear-gradient(
+            0deg,
+            #17613e 0,
+            #17613e 65px,
+            #1b7048 65px,
+            #1b7048 130px
+        );
+}
+
+.lineup-pitch::before{
+    content:"";
+    position:absolute;
+    width:125px;
+    height:65px;
+    border:1px solid rgba(255,255,255,.4);
+    border-top:0;
+    left:50%;
+    top:0;
+    transform:translateX(-50%);
+}
+
+.lineup-pitch::after{
+    content:"";
+    position:absolute;
+    width:125px;
+    height:65px;
+    border:1px solid rgba(255,255,255,.4);
+    border-bottom:0;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%);
+}
+
+.lineup-rows{
+    position:relative;
+    z-index:1;
+    min-height:340px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-around;
+    gap:15px;
+}
+
+.lineup-row{
+    display:flex;
+    justify-content:space-evenly;
+    align-items:center;
+    gap:7px;
+}
+
+.lineup-position{
+    width:min(145px,24%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+}
+
+.lineup-position-label{
+    color:white;
+    font-size:10px;
+    font-weight:900;
+    text-shadow:0 1px 3px #000;
+}
+
+.lineup-position select{
+    width:100%;
+    min-width:0;
+    padding:7px 4px;
+    border:1px solid rgba(255,255,255,.5);
+    border-radius:6px;
+    background:#101c2c;
+    color:white;
+    font-size:11px;
+}
+
+.lineup-bench{
+    margin-top:17px;
+    padding:13px;
+    border:1px solid #263750;
+    border-radius:8px;
+    background:#111d30;
+}
+
+.lineup-bench h4{
+    margin-bottom:9px;
+    color:#dbeafe;
+    font-size:13px;
+}
+
+.lineup-bench-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+}
+
+.lineup-bench-player{
+    padding:6px 9px;
+    border-radius:6px;
+    background:#1b2b43;
+    color:#dbeafe;
+    font-size:12px;
+}
+
+.lineup-empty{
+    color:#94a3b8;
+    font-size:12px;
+}
+
+.lineup-note{
+    margin-top:10px;
+    color:#94a3b8;
+    font-size:11px;
+}
+
+@media(max-width:600px){
+    .lineup-panel{padding:12px}
+    .lineup-pitch{padding:18px 5px;min-height:350px}
+    .lineup-rows{min-height:310px;gap:12px}
+    .lineup-position{width:25%}
+    .lineup-position select{font-size:9px;padding:6px 2px}
+    .lineup-position-label{font-size:9px}
+}
 </style>
 </head>
 
@@ -2277,9 +2467,251 @@ function renderMatches(){
             },"danger");
 
             modeButtons.append(normalButton,fftButton);
+           // ======================================
+// ALINEACIONES VISUALES
+// ======================================
 
+const lineupPanel=document.createElement("section");
+lineupPanel.className="lineup-panel";
+
+const lineupHeading=document.createElement("div");
+lineupHeading.className="lineup-heading";
+
+lineupHeading.appendChild(
+    text("h3","Alineaciones del encuentro")
+);
+
+const formationSelect=makeSelect([
+    {value:"4-3-3",label:"4-3-3"},
+    {value:"4-4-2",label:"4-4-2"},
+    {value:"4-2-3-1",label:"4-2-3-1"},
+    {value:"3-4-3",label:"3-4-3"}
+],"Formación");
+
+const lineupControls=document.createElement("div");
+lineupControls.className="lineup-controls";
+lineupControls.appendChild(formationSelect);
+
+const sideButtons=document.createElement("div");
+sideButtons.className="lineup-sides";
+
+const homeButton=button(
+    match.home_name||"Local",
+    ()=>setLineupSide("home"),
+    "secondary"
+);
+homeButton.classList.add("lineup-side-button","active");
+
+const awayButton=button(
+    match.away_name||"Visitante",
+    ()=>setLineupSide("away"),
+    "secondary"
+);
+awayButton.classList.add("lineup-side-button");
+
+sideButtons.append(homeButton,awayButton);
+
+const pitch=document.createElement("div");
+pitch.className="lineup-pitch";
+
+const pitchRows=document.createElement("div");
+pitchRows.className="lineup-rows";
+pitch.appendChild(pitchRows);
+
+const bench=document.createElement("div");
+bench.className="lineup-bench";
+
+const benchTitle=text("h4","Banquillo");
+const benchList=document.createElement("div");
+benchList.className="lineup-bench-list";
+
+bench.append(benchTitle,benchList);
+
+const lineupNote=text(
+    "p",
+    "Previsualización temporal. Los cambios no se guardan en Supabase ni forman parte del acta.",
+    "lineup-note"
+);
+
+lineupPanel.append(
+    lineupHeading,
+    lineupControls,
+    sideButtons,
+    pitch,
+    bench,
+    lineupNote
+);
+
+const formations={
+    "4-3-3":[
+        ["EI","DC","ED"],
+        ["MC","MC","MC"],
+        ["LI","DFC","DFC","LD"],
+        ["POR"]
+    ],
+    "4-4-2":[
+        ["DC","DC"],
+        ["MI","MC","MC","MD"],
+        ["LI","DFC","DFC","LD"],
+        ["POR"]
+    ],
+    "4-2-3-1":[
+        ["DC"],
+        ["EI","MCO","ED"],
+        ["MCD","MCD"],
+        ["LI","DFC","DFC","LD"],
+        ["POR"]
+    ],
+    "3-4-3":[
+        ["EI","DC","ED"],
+        ["MI","MC","MC","MD"],
+        ["DFC","DFC","DFC"],
+        ["POR"]
+    ]
+};
+
+const lineupSelections={
+    home:{},
+    away:{}
+};
+
+let activeLineupSide="home";
+
+function lineupClubPlayers(side){
+    const clubId=Number(
+        side==="home"
+            ?match.home_club_id
+            :match.away_club_id
+    );
+
+    return (currentData.players||[]).filter(player=>
+        player.active!==false&&
+        Number(player.club_id)===clubId
+    );
+}
+
+function setLineupSide(side){
+    activeLineupSide=side;
+
+    homeButton.classList.toggle("active",side==="home");
+    awayButton.classList.toggle("active",side==="away");
+
+    renderLineup();
+}
+
+function renderLineup(){
+    pitchRows.replaceChildren();
+    benchList.replaceChildren();
+
+    const formation=formationSelect.value||"4-3-3";
+    const rows=formations[formation]||formations["4-3-3"];
+
+    const players=lineupClubPlayers(activeLineupSide);
+    const selections=lineupSelections[activeLineupSide];
+
+    const selectedIds=Object.values(selections)
+        .filter(Boolean)
+        .map(String);
+
+    rows.forEach((positions,rowIndex)=>{
+        const row=document.createElement("div");
+        row.className="lineup-row";
+
+        positions.forEach((position,positionIndex)=>{
+            const slotKey=rowIndex+"-"+positionIndex;
+
+            const slot=document.createElement("div");
+            slot.className="lineup-position";
+
+            const label=text(
+                "span",
+                position,
+                "lineup-position-label"
+            );
+
+            const options=[
+                {value:"",label:"— Jugador —"},
+                ...players.map(player=>({
+                    value:String(player.id),
+                    label:playerDisplayName(player)
+                }))
+            ];
+
+            const playerSelect=makeSelect(
+                options,
+                "Seleccionar jugador"
+            );
+
+            playerSelect.value=selections[slotKey]||"";
+
+            playerSelect.addEventListener("change",()=>{
+                const newValue=playerSelect.value;
+
+                if(newValue){
+                    const duplicate=Object.entries(selections)
+                        .some(([key,value])=>
+                            key!==slotKey&&String(value)===newValue
+                        );
+
+                    if(duplicate){
+                        alert("Ese jugador ya está colocado en el once.");
+                        playerSelect.value=selections[slotKey]||"";
+                        return;
+                    }
+                }
+
+                selections[slotKey]=newValue;
+                renderLineup();
+            });
+
+            slot.append(label,playerSelect);
+            row.appendChild(slot);
+        });
+
+        pitchRows.appendChild(row);
+    });
+
+    const currentSelected=Object.values(selections)
+        .filter(Boolean)
+        .map(String);
+
+    const substitutes=players.filter(player=>
+        !currentSelected.includes(String(player.id))
+    );
+
+    if(!players.length){
+        benchList.appendChild(text(
+            "span",
+            "No hay jugadores activos registrados en esta plantilla.",
+            "lineup-empty"
+        ));
+    }else if(!substitutes.length){
+        benchList.appendChild(text(
+            "span",
+            "No quedan jugadores en el banquillo.",
+            "lineup-empty"
+        ));
+    }else{
+        substitutes.forEach(player=>{
+            benchList.appendChild(text(
+                "span",
+                playerDisplayName(player),
+                "lineup-bench-player"
+            ));
+        });
+    }
+
+    benchTitle.textContent=
+        "Banquillo · "+substitutes.length+" jugadores";
+}
+
+formationSelect.value="4-3-3";
+formationSelect.addEventListener("change",renderLineup);
+
+renderLineup();
             editor.append(
                 editorHeading,
+                lineupPanel,
                 text(
                     "p",
                     "Selecciona el tipo de informe que vas a realizar.",
