@@ -1,1391 +1,1132 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>GTFL | Reglamento Oficial</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            color: white;
-            min-height: 100vh;
-
-            background:
-                linear-gradient(
-                    rgba(5, 5, 5, 0.82),
-                    rgba(5, 5, 5, 0.92)
-                ),
-                url("background.jpg") center center / cover fixed no-repeat;
-        }
-
-        /* =========================
-           HEADER
-        ========================= */
-
-        .header {
-            width: 100%;
-            border-bottom: 1px solid rgba(255,255,255,0.12);
-            background: rgba(0,0,0,0.55);
-            backdrop-filter: blur(14px);
-        }
-
-        .header-inner {
-            max-width: 1250px;
-            margin: auto;
-            padding: 22px 30px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 25px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .brand img {
-            width: 55px;
-            height: 55px;
-            object-fit: contain;
-        }
-
-        .brand-text h1 {
-            font-size: 20px;
-            letter-spacing: 2px;
-        }
-
-        .brand-text p {
-            margin-top: 4px;
-            font-size: 10px;
-            letter-spacing: 1.5px;
-            opacity: 0.5;
-        }
-
-        /* =========================
-           HEADER RIGHT
-        ========================= */
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .language-selector {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .language-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-
-            border: 1px solid rgba(255,255,255,0.18);
-            background: rgba(255,255,255,0.06);
-            color: rgba(255,255,255,0.65);
-
-            padding: 10px 14px;
-
-            border-radius: 7px;
-
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 13px;
-            font-weight: 600;
-
-            cursor: pointer;
-
-            transition: 0.2s ease;
-        }
-
-        .language-button img {
-            width: 20px;
-            height: 14px;
-            min-width: 20px;
-            object-fit: cover;
-            display: block;
-            border-radius: 2px;
-        }
-
-        .language-button:hover {
-            background: rgba(255,255,255,0.12);
-            color: white;
-        }
-
-        .language-button.active {
-            background: rgba(255,255,255,0.16);
-            color: white;
-            border-color: rgba(255,255,255,0.35);
-        }
-
-        .home-button {
-            color: white;
-            text-decoration: none;
-
-            padding: 10px 18px;
-
-            border: 1px solid rgba(255,255,255,0.18);
-            border-radius: 7px;
-
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1px;
-
-            background: rgba(255,255,255,0.06);
-
-            transition: 0.2s ease;
-        }
-
-        .home-button:hover {
-            background: rgba(255,255,255,0.13);
-        }
-
-        /* =========================
-           LAYOUT
-        ========================= */
-
-        .layout {
-            max-width: 1250px;
-            margin: auto;
-            padding: 55px 30px 80px;
-
-            display: grid;
-            grid-template-columns: 270px 1fr;
-            gap: 45px;
-            align-items: start;
-        }
-
-        /* =========================
-           SIDEBAR
-        ========================= */
-
-        .sidebar {
-            position: sticky;
-            top: 25px;
-
-            padding: 22px;
-
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 10px;
-
-            background: rgba(0,0,0,0.38);
-            backdrop-filter: blur(12px);
-        }
-
-        .sidebar-title {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            opacity: 0.45;
-
-            margin-bottom: 18px;
-        }
-
-        .sidebar a {
-            display: block;
-
-            padding: 13px 12px;
-
-            color: rgba(255,255,255,0.7);
-            text-decoration: none;
-
-            border-left: 2px solid transparent;
-
-            font-size: 13px;
-            line-height: 1.4;
-
-            transition: 0.2s ease;
-        }
-
-        .sidebar a:hover {
-            color: white;
-            background: rgba(255,255,255,0.06);
-            border-left-color: white;
-        }
-
-        .sidebar-number {
-            display: block;
-
-            margin-bottom: 3px;
-
-            font-size: 9px;
-            letter-spacing: 1.5px;
-            opacity: 0.4;
-        }
-
-        /* =========================
-           CONTENT
-        ========================= */
-
-        .content-header {
-            margin-bottom: 45px;
-        }
-
-        .content-header .small-title {
-            font-size: 11px;
-            letter-spacing: 3px;
-            opacity: 0.4;
-            margin-bottom: 12px;
-        }
-
-        .content-header h2 {
-            font-size: 38px;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
-        }
-
-        .content-header p {
-            max-width: 720px;
-
-            font-size: 14px;
-            line-height: 1.8;
-            opacity: 0.55;
-        }
-
-        /* =========================
-           SECTIONS
-        ========================= */
-
-        .regulation-section {
-            margin-bottom: 42px;
-            scroll-margin-top: 30px;
-        }
-
-        .section-heading {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-
-            padding-bottom: 16px;
-            margin-bottom: 5px;
-
-            border-bottom: 1px solid rgba(255,255,255,0.16);
-        }
-
-        .section-number {
-            font-size: 12px;
-            letter-spacing: 2px;
-            opacity: 0.4;
-        }
-
-        .section-heading h3 {
-            font-size: 21px;
-            letter-spacing: 1px;
-        }
-
-        /* =========================
-           ARTICLES
-        ========================= */
-
-        .article {
-            padding: 27px 5px;
-
-            border-bottom: 1px solid rgba(255,255,255,0.07);
-
-            scroll-margin-top: 30px;
-        }
-
-        .article:last-child {
-            border-bottom: none;
-        }
-
-        .article-number {
-            margin-bottom: 8px;
-
-            font-size: 10px;
-            letter-spacing: 1.5px;
-            opacity: 0.35;
-        }
-
-        .article h4 {
-            margin-bottom: 13px;
-
-            font-size: 16px;
-            font-weight: 700;
-        }
-
-        .article p {
-            font-size: 14px;
-            line-height: 1.85;
-            color: rgba(255,255,255,0.68);
-        }
-
-        .article strong {
-            color: rgba(255,255,255,0.92);
-        }
-
-        .article ul {
-            margin: 15px 0 0 20px;
-        }
-
-        .article li {
-            margin-bottom: 8px;
-
-            font-size: 14px;
-            line-height: 1.7;
-
-            color: rgba(255,255,255,0.68);
-        }
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        .footer {
-            max-width: 1250px;
-            margin: auto;
-
-            padding: 25px 30px 45px;
-
-            border-top: 1px solid rgba(255,255,255,0.1);
-
-            text-align: center;
-
-            font-size: 10px;
-            letter-spacing: 2px;
-            opacity: 0.35;
-        }
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 850px) {
-
-            .header-inner {
-                padding: 18px 20px;
-                flex-wrap: wrap;
-            }
-
-            .header-actions {
-                width: 100%;
-                justify-content: space-between;
-            }
-
-            .layout {
-                display: block;
-                padding: 35px 20px 60px;
-            }
-
-            .sidebar {
-                position: relative;
-                top: auto;
-                margin-bottom: 45px;
-            }
-
-            .sidebar a {
-                display: inline-block;
-                width: 49%;
-            }
-
-            .content-header h2 {
-                font-size: 30px;
-            }
-        }
-
-        @media (max-width: 500px) {
-
-            .brand-text h1 {
-                font-size: 16px;
-            }
-
-            .brand-text p {
-                font-size: 8px;
-            }
-
-            .brand img {
-                width: 45px;
-                height: 45px;
-            }
-
-            .language-button {
-                padding: 9px 11px;
-                font-size: 12px;
-            }
-
-            .language-button img {
-                width: 18px;
-                height: 12px;
-                min-width: 18px;
-            }
-
-            .home-button {
-                padding: 9px 12px;
-                font-size: 10px;
-            }
-
-            .sidebar a {
-                width: 100%;
-            }
-
-            .content-header h2 {
-                font-size: 27px;
-            }
-
-            .section-heading h3 {
-                font-size: 18px;
-            }
-
-            .article h4 {
-                font-size: 15px;
-            }
-
-            .article p,
-            .article li {
-                font-size: 13px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GTFL | Reglamento Oficial</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #e8efff;
+    background: #07122e;
+}
+
+/* HEADER */
+
+.main-header {
+    width: 100%;
+    min-height: 75px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #050d22;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.main-nav a {
+    position: relative;
+    padding: 28px 0;
+    color: #aab9d7;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #ffffff;
+}
+
+.main-nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 17px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #5798ff;
+}
+
+.discord-button {
+    padding: 12px 18px;
+    border: 1px solid #477fd5;
+    border-radius: 5px;
+    background: rgba(67,132,230,0.12);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.discord-button:hover {
+    background: #2869c5;
+}
+
+/* MAIN */
+
+.page-container {
+    max-width: 1470px;
+    margin: auto;
+    padding: 65px 55px 90px;
+}
+
+/* INTRO */
+
+.content-header {
+    margin-bottom: 45px;
+}
+
+.small-title {
+    margin-bottom: 12px;
+    color: #70aaff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.content-header h1 {
+    margin-bottom: 12px;
+    color: #e5edff;
+    font-size: clamp(45px, 6vw, 76px);
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.content-header p {
+    max-width: 650px;
+    color: #aab9d7;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* LANGUAGE */
+
+.language-selector {
+    display: flex;
+    gap: 7px;
+    margin-top: 16px;
+}
+
+.language-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border: 1px solid #263963;
+    border-radius: 4px;
+    background: transparent;
+    color: #aab9d7;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.language-button img {
+    width: 17px;
+    height: 12px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.language-button:hover {
+    border-color: #5798ff;
+    color: white;
+}
+
+.language-button.active {
+    background: rgba(68,132,230,0.18);
+    border-color: #5798ff;
+    color: white;
+}
+
+/* REGULATION LAYOUT */
+
+.regulation-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 45px;
+    align-items: start;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: sticky;
+    top: 25px;
+    padding-left: 14px;
+    border-left: 3px solid #263d75;
+}
+
+.sidebar-title {
+    display: none;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 0;
+    color: #aab9d7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    padding-left: 7px;
+    color: #70aaff;
+}
+
+.sidebar-number {
+    display: none;
+}
+
+/* CATEGORIES */
+
+.content {
+    min-width: 0;
+}
+
+.regulation-section {
+    margin: 0;
+    border-top: 1px solid #263963;
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 23px 5px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.section-heading::-webkit-details-marker {
+    display: none;
+}
+
+.section-heading::marker {
+    content: "";
+}
+
+.section-heading::after {
+    content: "▾";
+    margin-left: auto;
+    color: #dce7ff;
+    font-size: 15px;
+    transition: transform 0.2s;
+}
+
+.regulation-section[open] .section-heading::after {
+    transform: rotate(180deg);
+}
+
+.section-number {
+    display: none;
+}
+
+.section-heading h3 {
+    color: #edf3ff;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    transition: color 0.2s;
+}
+
+.regulation-section[open] .section-heading h3 {
+    color: #70aaff;
+}
+
+/* ARTICLES */
+
+.article {
+    padding: 23px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    scroll-margin-top: 30px;
+}
+
+.article:last-child {
+    border-bottom: none;
+}
+
+.article-number {
+    margin-bottom: 8px;
+    color: #70aaff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+}
+
+.article h4 {
+    margin-bottom: 13px;
+    color: #e8efff;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.article p {
+    color: #aab9d7;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.article strong {
+    color: #ffffff;
+}
+
+.article ul {
+    margin: 15px 0 0 25px;
+}
+
+.article li {
+    margin-bottom: 8px;
+    color: #aab9d7;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.footer {
+    max-width: 1470px;
+    margin: auto;
+    padding: 25px 30px 45px;
+    border-top: 1px solid #263963;
+    color: #8192b5;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media (max-width: 1000px) {
+    .main-header {
+        flex-wrap: wrap;
+        padding: 12px 25px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .main-nav a {
+        padding: 12px 0;
+    }
+
+    .main-nav a.active::after {
+        bottom: 4px;
+    }
+
+    .regulation-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 30px;
+    }
+}
+
+@media (max-width: 750px) {
+    .page-container {
+        padding: 40px 25px 60px;
+    }
+
+    .regulation-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .sidebar {
+        position: relative;
+        top: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 20px;
+    }
+
+    .sidebar a {
+        width: auto;
+        font-size: 13px;
+    }
+
+    .content-header h1 {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 500px) {
+    .main-header {
+        padding: 12px 18px;
+    }
+
+    .main-nav {
+        gap: 14px;
+    }
+
+    .main-nav a {
+        font-size: 10px;
+    }
+
+    .discord-button {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .page-container {
+        padding: 35px 18px 50px;
+    }
+
+    .content-header h1 {
+        font-size: 38px;
+    }
+
+    .content-header p {
+        font-size: 14px;
+    }
+
+    .section-heading h3 {
+        font-size: 19px;
+    }
+
+    .article h4 {
+        font-size: 15px;
+    }
+
+    .article p,
+    .article li {
+        font-size: 13px;
+    }
+
+    .language-button {
+        padding: 10px 11px;
+        font-size: 12px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header class="header">
+<header class="main-header">
 
-    <div class="header-inner">
+    <a href="index.html" class="brand">
+        <img src="logo-transparente.png" alt="GTFL">
+    </a>
 
-        <div class="brand">
+    <nav class="main-nav">
+        <a href="index.html">INICIO</a>
+        <a href="noticias.html">NOTICIAS</a>
+        <a href="liga.html">LIGA</a>
+        <a href="squadsheets.html">SQUADSHEETS</a>
+        <a href="reglamento.html" class="active">REGLAMENTO</a>
+    </nav>
 
-            <img src="logo.png" alt="GTFL Logo">
+    <a href="https://discord.gg/dz94xTadxc"
+       class="discord-button"
+       target="_blank">
+        NUESTRO DISCORD
+    </a>
 
-            <div class="brand-text">
-                <h1>GTFL</h1>
-                <p>GLORY TOUCH FOOTBALL LEAGUE</p>
-            </div>
+</header>
 
+<main class="page-container">
+
+    <div class="content-header">
+
+        <div class="small-title"
+             data-es="DOCUMENTACIÓN OFICIAL"
+             data-en="OFFICIAL DOCUMENTATION">
+            DOCUMENTACIÓN OFICIAL
         </div>
 
-        <div class="header-actions">
+        <h1 data-es="Reglamento"
+            data-en="Regulations">
+            Reglamento
+        </h1>
 
-            <div class="language-selector">
+        <p
+            data-es="Normativa oficial de la Glory Touch Football League. Consulta las reglas de participación, competición, conducta y funcionamiento de la liga."
+            data-en="Official regulations of the Glory Touch Football League. Read the rules governing participation, competition, conduct and the operation of the league.">
+            Normativa oficial de la Glory Touch Football League. Consulta las reglas de participación, competición, conducta y funcionamiento de la liga.
+        </p>
 
-                <button
-                    id="esButton"
+        <div class="language-selector">
+
+            <button id="esButton"
                     class="language-button active"
                     onclick="setLanguage('es')">
+                <img src="espana.png" alt="Español">
+                Español
+            </button>
 
-                    <img src="espana.png" alt="Español">
-
-                    Español
-
-                </button>
-
-                <button
-                    id="enButton"
+            <button id="enButton"
                     class="language-button"
                     onclick="setLanguage('en')">
-
-                    <img src="inglaterra.png" alt="English">
-
-                    English
-
-                </button>
-
-            </div>
-
-            <a href="index.html" class="home-button">
-                <span data-es="INICIO" data-en="HOME">INICIO</span>
-            </a>
+                <img src="inglaterra.png" alt="English">
+                English
+            </button>
 
         </div>
 
     </div>
 
-</header>
+    <div class="regulation-layout">
 
+        <aside class="sidebar">
 
-<main class="layout">
+            <div class="sidebar-title">REGLAMENTO</div>
 
-    <aside class="sidebar">
+            <a href="#normas">
+                <span data-es="Normas Generales" data-en="General Rules">Normas Generales</span>
+            </a>
 
-        <div
-            class="sidebar-title"
-            data-es="REGLAMENTO"
-            data-en="REGULATIONS">
-            REGLAMENTO
-        </div>
+            <a href="#cuentas">
+                <span data-es="Cuentas y Seguridad" data-en="Accounts & Security">Cuentas y Seguridad</span>
+            </a>
 
-        <a href="#normas">
-            <span class="sidebar-number">01</span>
-            <span data-es="Normas Generales" data-en="General Rules">
-                Normas Generales
-            </span>
-        </a>
+            <a href="#clubes">
+                <span data-es="Clubes y Jugadores" data-en="Clubs & Players">Clubes y Jugadores</span>
+            </a>
 
-        <a href="#cuentas">
-            <span class="sidebar-number">02</span>
-            <span data-es="Cuentas y Seguridad" data-en="Accounts & Security">
-                Cuentas y Seguridad
-            </span>
-        </a>
+            <a href="#partidos">
+                <span data-es="Partidos" data-en="Matches">Partidos</span>
+            </a>
 
-        <a href="#clubes">
-            <span class="sidebar-number">03</span>
-            <span data-es="Clubes y Jugadores" data-en="Clubs & Players">
-                Clubes y Jugadores
-            </span>
-        </a>
+            <a href="#conducta">
+                <span data-es="Conducta" data-en="Conduct">Conducta</span>
+            </a>
 
-        <a href="#partidos">
-            <span class="sidebar-number">04</span>
-            <span data-es="Partidos" data-en="Matches">
-                Partidos
-            </span>
-        </a>
+        </aside>
 
-        <a href="#conducta">
-            <span class="sidebar-number">05</span>
-            <span data-es="Conducta" data-en="Conduct">
-                Conducta
-            </span>
-        </a>
+        <section class="content">
 
-    </aside>
+            <!-- 01 NORMAS GENERALES -->
 
+            <details class="regulation-section" id="normas" open>
 
-    <section class="content">
+                <summary class="section-heading">
+                    <span class="section-number">01</span>
+                    <h3 data-es="NORMAS GENERALES" data-en="GENERAL RULES">NORMAS GENERALES</h3>
+                </summary>
 
-        <div class="content-header">
+                <article class="article">
 
-            <div
-                class="small-title"
-                data-es="DOCUMENTACIÓN OFICIAL"
-                data-en="OFFICIAL DOCUMENTATION">
-                DOCUMENTACIÓN OFICIAL
-            </div>
+                    <div class="article-number">ARTÍCULO 01</div>
 
-            <h2
-                data-es="Reglamento Oficial"
-                data-en="Official Regulations">
-                Reglamento Oficial
-            </h2>
+                    <h4 data-es="Aplicación del reglamento" data-en="Application of the Regulations">Aplicación del reglamento</h4>
 
-            <p
-                data-es="Normativa oficial de la Glory Touch Football League. Este reglamento establece las normas de participación, competición, conducta y funcionamiento de la liga."
-                data-en="Official regulations of the Glory Touch Football League. These regulations establish the rules governing participation, competition, conduct and the operation of the league.">
-                Normativa oficial de la Glory Touch Football League.
-                Este reglamento establece las normas de participación,
-                competición, conducta y funcionamiento de la liga.
-            </p>
+                    <p>
+                        <span data-es="Cualquier incumplimiento de las normas establecidas por la GTFL podrá conllevar sanciones disciplinarias."
+                              data-en="Any violation of the rules established by GTFL may result in disciplinary sanctions.">
+                            Cualquier incumplimiento de las normas establecidas por la GTFL podrá conllevar sanciones disciplinarias.
+                        </span>
 
-        </div>
+                        <br><br>
 
+                        <span data-es="Las infracciones especialmente graves, como amenazas de muerte, acoso grave, filtración de información privada, publicación de IPs, doxxing, publicación de contenido pornográfico, NSFW, gore o CP, podrán resultar en un baneo permanente de la comunidad."
+                              data-en="Particularly serious offences, such as death threats, severe harassment, leaking private information, publishing IP addresses, doxxing, pornographic content, NSFW, gore or CSAM, may result in a permanent ban from the community.">
+                            Las infracciones especialmente graves, como amenazas de muerte, acoso grave, filtración de información privada, publicación de IPs, doxxing, publicación de contenido pornográfico, NSFW, gore o CP, podrán resultar en un <strong>baneo permanente</strong> de la comunidad.
+                        </span>
 
-        <!-- 01 -->
+                        <br><br>
 
-        <section class="regulation-section" id="normas">
+                        <span data-es="La publicación de fotografías de otras personas únicamente estará permitida cuando exista consentimiento de la persona afectada. La difusión de fotografías privadas sin consentimiento podrá ser sancionada."
+                              data-en="Publishing photographs of other people is only permitted when the person concerned has given consent. Sharing private photographs without consent may be sanctioned.">
+                            La publicación de fotografías de otras personas únicamente estará permitida cuando exista <strong>consentimiento de la persona afectada</strong>. La difusión de fotografías privadas sin consentimiento podrá ser sancionada.
+                        </span>
+                    </p>
 
-            <div class="section-heading">
-                <span class="section-number">01</span>
+                </article>
 
-                <h3
-                    data-es="NORMAS GENERALES"
-                    data-en="GENERAL RULES">
-                    NORMAS GENERALES
-                </h3>
-            </div>
+                <article class="article">
 
+                    <div class="article-number">ARTÍCULO 02</div>
 
-            <article class="article">
+                    <h4 data-es="Autoridad de la competición" data-en="Competition Authority">Autoridad de la competición</h4>
 
-                <div class="article-number">ARTÍCULO 01</div>
+                    <p>
+                        <span data-es="La GTFL tomará como referencia gran parte del reglamento utilizado por ATF, adaptándolo a las necesidades y funcionamiento de Glory Touch Football League."
+                              data-en="GTFL will use a large part of the regulations used by ATF as a reference, adapting them to the needs and operation of Glory Touch Football League.">
+                            La GTFL tomará como referencia gran parte del reglamento utilizado por <strong>ATF</strong>, adaptándolo a las necesidades y funcionamiento de Glory Touch Football League.
+                        </span>
 
-                <h4
-                    data-es="Aplicación del reglamento"
-                    data-en="Application of the Regulations">
-                    Aplicación del reglamento
-                </h4>
+                        <br><br>
 
-                <p>
+                        <span data-es="En aquellas situaciones no contempladas específicamente por este reglamento, la organización podrá tomar una decisión basándose en los criterios y normas aplicables de ATF."
+                              data-en="In situations not specifically covered by these regulations, the organization may make a decision based on the applicable ATF criteria and rules.">
+                            En aquellas situaciones no contempladas específicamente por este reglamento, la organización podrá tomar una decisión basándose en los criterios y normas aplicables de ATF.
+                        </span>
+                    </p>
 
-                    <span
-                        data-es="Cualquier incumplimiento de las normas establecidas por la GTFL podrá conllevar sanciones disciplinarias."
-                        data-en="Any violation of the rules established by GTFL may result in disciplinary sanctions.">
-                        Cualquier incumplimiento de las normas establecidas por la GTFL podrá conllevar sanciones disciplinarias.
-                    </span>
+                </article>
 
-                    <br><br>
+                <article class="article">
 
-                    <span
-                        data-es="Las infracciones especialmente graves, como amenazas de muerte, acoso grave, filtración de información privada, publicación de IPs, doxxing, publicación de contenido pornográfico, NSFW, gore o CP, podrán resultar en un baneo permanente de la comunidad."
-                        data-en="Particularly serious offences, such as death threats, severe harassment, leaking private information, publishing IP addresses, doxxing, pornographic content, NSFW, gore or CSAM, may result in a permanent ban from the community.">
-                        Las infracciones especialmente graves, como amenazas de muerte, acoso grave, filtración de información privada, publicación de IPs, doxxing, publicación de contenido pornográfico, NSFW, gore o CP, podrán resultar en un <strong>baneo permanente</strong> de la comunidad.
-                    </span>
+                    <div class="article-number">ARTÍCULO 03</div>
 
-                    <br><br>
+                    <h4 data-es="Cumplimiento de las normas" data-en="Compliance with the Rules">Cumplimiento de las normas</h4>
 
-                    <span
-                        data-es="La publicación de fotografías de otras personas únicamente estará permitida cuando exista consentimiento de la persona afectada. La difusión de fotografías privadas sin consentimiento podrá ser sancionada."
-                        data-en="Publishing photographs of other people is only permitted when the person concerned has given consent. Sharing private photographs without consent may be sanctioned.">
-                        La publicación de fotografías de otras personas únicamente estará permitida cuando exista <strong>consentimiento de la persona afectada</strong>. La difusión de fotografías privadas sin consentimiento podrá ser sancionada.
-                    </span>
+                    <p>
+                        <span data-es="El desconocimiento de una norma no exime de su cumplimiento."
+                              data-en="Ignorance of a rule does not exempt anyone from complying with it.">
+                            El desconocimiento de una norma no exime de su cumplimiento.
+                        </span>
 
-                </p>
+                        <br><br>
 
-            </article>
+                        <span data-es="El incumplimiento de cualquier norma podrá conllevar advertencias, sanciones, suspensiones, expulsiones o baneos dependiendo de la gravedad de la infracción."
+                              data-en="Violations may result in warnings, sanctions, suspensions, expulsions or bans depending on the severity of the offence.">
+                            El incumplimiento de cualquier norma podrá conllevar advertencias, sanciones, suspensiones, expulsiones o baneos dependiendo de la gravedad de la infracción.
+                        </span>
+                    </p>
 
+                </article>
 
-            <article class="article">
+            </details>
 
-                <div class="article-number">ARTÍCULO 02</div>
+            <!-- 02 CUENTAS Y SEGURIDAD -->
 
-                <h4
-                    data-es="Autoridad de la competición"
-                    data-en="Competition Authority">
-                    Autoridad de la competición
-                </h4>
+            <details class="regulation-section" id="cuentas">
 
-                <p>
+                <summary class="section-heading">
+                    <span class="section-number">02</span>
+                    <h3 data-es="CUENTAS Y SEGURIDAD" data-en="ACCOUNTS & SECURITY">CUENTAS Y SEGURIDAD</h3>
+                </summary>
 
-                    <span
-                        data-es="La GTFL tomará como referencia gran parte del reglamento utilizado por ATF, adaptándolo a las necesidades y funcionamiento de Glory Touch Football League."
-                        data-en="GTFL will use a large part of the regulations used by ATF as a reference, adapting them to the needs and operation of Glory Touch Football League.">
-                        La GTFL tomará como referencia gran parte del reglamento utilizado por <strong>ATF</strong>, adaptándolo a las necesidades y funcionamiento de Glory Touch Football League.
-                    </span>
+                <article class="article">
 
-                    <br><br>
+                    <div class="article-number">ARTÍCULO 04</div>
 
-                    <span
-                        data-es="En aquellas situaciones no contempladas específicamente por este reglamento, la organización podrá tomar una decisión basándose en los criterios y normas aplicables de ATF."
-                        data-en="In situations not specifically covered by these regulations, the organization may make a decision based on the applicable ATF criteria and rules.">
-                        En aquellas situaciones no contempladas específicamente por este reglamento, la organización podrá tomar una decisión basándose en los criterios y normas aplicables de ATF.
-                    </span>
+                    <h4 data-es="Cuenta registrada" data-en="Registered Account">Cuenta registrada</h4>
 
-                </p>
+                    <p>
+                        <span data-es="Los jugadores únicamente podrán disputar partidos oficiales utilizando la cuenta que tengan registrada y verificada mediante Double Counter y Bloxlink."
+                              data-en="Players may only participate in official matches using the account registered and verified through Double Counter and Bloxlink.">
+                            Los jugadores únicamente podrán disputar partidos oficiales utilizando la cuenta que tengan registrada y verificada mediante <strong>Double Counter y Bloxlink</strong>.
+                        </span>
 
-            </article>
+                        <br><br>
 
+                        <span data-es="Si un jugador participa en un partido oficial utilizando una cuenta diferente a la registrada, el encuentro podrá ser declarado FFT a favor del equipo rival."
+                              data-en="If a player participates in an official match using an account different from their registered account, the match may be declared an FFT in favor of the opposing team.">
+                            Si un jugador participa en un partido oficial utilizando una cuenta diferente a la registrada, el encuentro podrá ser declarado <strong>FFT a favor del equipo rival</strong>.
+                        </span>
+                    </p>
 
-            <article class="article">
+                </article>
 
-                <div class="article-number">ARTÍCULO 03</div>
+                <article class="article">
 
-                <h4
-                    data-es="Cumplimiento de las normas"
-                    data-en="Compliance with the Rules">
-                    Cumplimiento de las normas
-                </h4>
+                    <div class="article-number">ARTÍCULO 05</div>
 
-                <p>
+                    <h4>Alt Accounts</h4>
 
-                    <span
-                        data-es="El desconocimiento de una norma no exime de su cumplimiento."
-                        data-en="Ignorance of a rule does not exempt anyone from complying with it.">
-                        El desconocimiento de una norma no exime de su cumplimiento.
-                    </span>
+                    <p>
+                        <span data-es="No está permitido utilizar cuentas alternativas para disputar partidos oficiales, obtener ventajas competitivas o evitar sanciones."
+                              data-en="The use of alternate accounts to participate in official matches, gain competitive advantages or evade sanctions is prohibited.">
+                            No está permitido utilizar cuentas alternativas para disputar partidos oficiales, obtener ventajas competitivas o evitar sanciones.
+                        </span>
 
-                    <br><br>
+                        <br><br>
 
-                    <span
-                        data-es="El incumplimiento de cualquier norma podrá conllevar advertencias, sanciones, suspensiones, expulsiones o baneos dependiendo de la gravedad de la infracción."
-                        data-en="Violations may result in warnings, sanctions, suspensions, expulsions or bans depending on the severity of the offence.">
-                        El incumplimiento de cualquier norma podrá conllevar advertencias, sanciones, suspensiones, expulsiones o baneos dependiendo de la gravedad de la infracción.
-                    </span>
+                        <span data-es="El uso de una cuenta alternativa podrá conllevar una sanción disciplinaria."
+                              data-en="The use of an alternate account may result in a disciplinary sanction.">
+                            El uso de una cuenta alternativa podrá conllevar una sanción disciplinaria.
+                        </span>
+                    </p>
 
-                </p>
+                </article>
 
-            </article>
+                <article class="article">
+
+                    <div class="article-number">ARTÍCULO 06</div>
+
+                    <h4>Account Sharing</h4>
+
+                    <p>
+                        <span data-es="El intercambio o préstamo de cuentas entre usuarios estará prohibido."
+                              data-en="Sharing or lending accounts between users is prohibited.">
+                            El intercambio o préstamo de cuentas entre usuarios estará prohibido.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="El Account Sharing podrá resultar en una multa económica y un baneo permanente, dependiendo de las circunstancias del caso."
+                              data-en="Account sharing may result in an economic fine and permanent ban, depending on the circumstances of the case.">
+                            El <strong>Account Sharing</strong> podrá resultar en una <strong>multa económica y un baneo permanente</strong>, dependiendo de las circunstancias del caso.
+                        </span>
+                    </p>
+
+                </article>
+
+                <article class="article">
+
+                    <div class="article-number">ARTÍCULO 07</div>
+
+                    <h4>Double Counter</h4>
+
+                    <p>
+                        <span data-es="Todo jugador deberá estar verificado mediante Double Counter para poder participar en partidos oficiales."
+                              data-en="Every player must be verified through Double Counter to participate in official matches.">
+                            Todo jugador deberá estar verificado mediante <strong>Double Counter</strong> para poder participar en partidos oficiales.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Un jugador que no cumpla con la verificación requerida no podrá disputar el encuentro."
+                              data-en="A player who does not meet the required verification cannot participate in the match.">
+                            Un jugador que no cumpla con la verificación requerida no podrá disputar el encuentro.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Si participa igualmente, el partido podrá ser declarado FFT a favor del equipo rival."
+                              data-en="If they participate anyway, the match may be declared an FFT in favor of the opposing team.">
+                            Si participa igualmente, el partido podrá ser declarado <strong>FFT a favor del equipo rival</strong>.
+                        </span>
+                    </p>
+
+                </article>
+
+            </details>
+
+            <!-- 03 CLUBES Y JUGADORES -->
+
+            <details class="regulation-section" id="clubes">
+
+                <summary class="section-heading">
+                    <span class="section-number">03</span>
+                    <h3 data-es="CLUBES Y JUGADORES" data-en="CLUBS & PLAYERS">CLUBES Y JUGADORES</h3>
+                </summary>
+
+                <article class="article">
+
+                    <div class="article-number">ARTÍCULO 08</div>
+
+                    <h4 data-es="Inscripción" data-en="Registration">Inscripción</h4>
+
+                    <p>
+                        <span data-es="Los clubes interesados en participar en la GTFL deberán realizar su inscripción mediante los sistemas de postulación habilitados por la organización, incluyendo tickets o formularios de postulación cuando estos estén disponibles."
+                              data-en="Clubs interested in participating in GTFL must register through the application systems provided by the organization, including tickets or application forms when available.">
+                            Los clubes interesados en participar en la GTFL deberán realizar su inscripción mediante los sistemas de postulación habilitados por la organización, incluyendo tickets o formularios de postulación cuando estos estén disponibles.
+                        </span>
+                    </p>
+
+                </article>
+
+                <article class="article">
+
+                    <div class="article-number">ARTÍCULO 09</div>
+
+                    <h4 data-es="Plantillas" data-en="Squads">Plantillas</h4>
+
+                    <p>
+                        <span data-es="Las plantillas de la GTFL tendrán un máximo de 13 jugadores."
+                              data-en="GTFL squads will have a maximum of 13 players.">
+                            Las plantillas de la GTFL tendrán un máximo de <strong>13 jugadores</strong>.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Una vez alcanzado el límite establecido, no podrán añadirse nuevos jugadores a la Squad Sheet hasta que exista una plaza disponible."
+                              data-en="Once the established limit is reached, no additional players may be added to the Squad Sheet until a place becomes available.">
+                            Una vez alcanzado el límite establecido, no podrán añadirse nuevos jugadores a la Squad Sheet hasta que exista una plaza disponible.
+                        </span>
+                    </p>
+
+                </article>
+
+                <article class="article">
+
+                    <div class="article-number">ARTÍCULO 10</div>
+
+                    <h4 data-es="Transferencias" data-en="Transfers">Transferencias</h4>
+
+                    <p>
+                        <span data-es="Los fichajes podrán realizarse mediante el sistema oficial de GTFL Bot."
+                              data-en="Transfers may be carried out through the official GTFL Bot system.">
+                            Los fichajes podrán realizarse mediante el sistema oficial de <strong>GTFL Bot</strong>.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="El equipo interesado podrá enviar una oferta al jugador mediante el sistema correspondiente."
+                              data-en="The interested team may send an offer to the player through the corresponding system.">
+                            El equipo interesado podrá enviar una oferta al jugador mediante el sistema correspondiente.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Los releases podrán realizarse por causas como:"
+                              data-en="Releases may be carried out for reasons such as:">
+                            Los releases podrán realizarse por causas como:
+                        </span>
+                    </p>
+
+                    <ul>
+                        <li data-es="Baneo." data-en="Ban.">Baneo.</li>
+                        <li>Force Release.</li>
+                        <li data-es="Otras causas contempladas por la organización."
+                            data-en="Other reasons established by the organization.">
+                            Otras causas contempladas por la organización.
+                        </li>
+                    </ul>
+
+                    <p>
+                        <br>
+
+                        <span data-es="El Force Release tendrá un coste de 29 Robux."
+                              data-en="Force Release will have a cost of 29 Robux.">
+                            El <strong>Force Release tendrá un coste de 29 Robux</strong>.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="También podrán existir transferencias económicas entre clubes cuando estas se realicen mediante los sistemas y condiciones establecidos por la GTFL."
+                              data-en="Financial transfers between clubs may also exist when carried out through the systems and conditions established by GTFL.">
+                            También podrán existir transferencias económicas entre clubes cuando estas se realicen mediante los sistemas y condiciones establecidos por la GTFL.
+                        </span>
+                    </p>
+
+                </article>
+
+            </details>
+
+            <!-- 04 PARTIDOS -->
+
+            <details class="regulation-section" id="partidos">
+
+                <summary class="section-heading">
+                    <span class="section-number">04</span>
+                    <h3 data-es="PARTIDOS" data-en="MATCHES">PARTIDOS</h3>
+                </summary>
+
+                <article class="article">
+
+                    <div class="article-number">ARTÍCULO 11</div>
+
+                    <h4 data-es="Desarrollo del partido" data-en="Match Procedure">Desarrollo del partido</h4>
+
+                    <p>
+                        <span data-es="La GTFL seguirá como referencia las reglas de partido utilizadas por ATF."
+                              data-en="GTFL will use the match rules used by ATF as a reference.">
+                            La GTFL seguirá como referencia las reglas de partido utilizadas por ATF.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Cuando un gol sea concedido por el árbitro, será considerado válido siempre que no exista una infracción previa que invalide la jugada."
+                              data-en="When a goal is awarded by the referee, it will be considered valid provided there was no prior infringement that invalidates the play.">
+                            Cuando un gol sea concedido por el árbitro, será considerado válido siempre que no exista una infracción previa que invalide la jugada.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Cada equipo dispondrá de un máximo de 3 sustituciones durante el tiempo reglamentario."
+                              data-en="Each team will have a maximum of 3 substitutions during regular time.">
+                            Cada equipo dispondrá de un máximo de <strong>3 sustituciones</strong> durante el tiempo reglamentario.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="En caso de tiempo extra, cada equipo dispondrá de 1 sustitución adicional."
+                              data-en="In extra time, each team will have 1 additional substitution.">
+                            En caso de tiempo extra, cada equipo dispondrá de <strong>1 sustitución adicional</strong>.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Un jugador sustituido no podrá volver a entrar al terreno de juego durante el mismo partido."
+                              data-en="A substituted player may not return to the pitch during the same match.">
+                            Un jugador sustituido no podrá volver a entrar al terreno de juego durante el mismo partido.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Los jugadores expulsados mediante tarjeta roja no podrán continuar participando en el encuentro."
+                              data-en="Players sent off with a red card may not continue participating in the match.">
+                            Los jugadores expulsados mediante tarjeta roja no podrán continuar participando en el encuentro.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Todos los jugadores deberán respetar el procedimiento establecido para el saque inicial."
+                              data-en="All players must respect the established kickoff procedure.">
+                            Todos los jugadores deberán respetar el procedimiento establecido para el <strong>saque inicial</strong>.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="El mínimo necesario para comenzar un partido será de 5 jugadores por equipo."
+                              data-en="A minimum of 5 players per team is required to start a match.">
+                            El mínimo necesario para comenzar un partido será de <strong>5 jugadores por equipo</strong>.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="El código de acceso al servidor será compartido entre 20 y 10 minutos antes de la hora programada del encuentro."
+                              data-en="The server access code will be shared between 20 and 10 minutes before the scheduled match time.">
+                            El código de acceso al servidor será compartido entre <strong>20 y 10 minutos antes</strong> de la hora programada del encuentro.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Una vez llegada la hora oficial del partido, se concederá un máximo de 10 minutos de espera para que los jugadores puedan incorporarse."
+                              data-en="Once the official match time has arrived, a maximum waiting period of 10 minutes will be granted for players to join.">
+                            Una vez llegada la hora oficial del partido, se concederá un máximo de <strong>10 minutos de espera</strong> para que los jugadores puedan incorporarse.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Si un equipo no alcanza el mínimo de jugadores necesario dentro de dicho plazo, podrá ser sancionado con FFT a favor del equipo rival."
+                              data-en="If a team does not reach the required minimum number of players within this period, an FFT may be awarded to the opposing team.">
+                            Si un equipo no alcanza el mínimo de jugadores necesario dentro de dicho plazo, podrá ser sancionado con <strong>FFT a favor del equipo rival</strong>.
+                        </span>
+                    </p>
+
+                </article>
+
+                <article class="article">
+
+                    <div class="article-number">ARTÍCULO 12</div>
+
+                    <h4 data-es="Árbitros" data-en="Referees">Árbitros</h4>
+
+                    <p>
+                        <span data-es="Los árbitros deberán conocer y utilizar correctamente los comandos y sistemas necesarios para desempeñar su función."
+                              data-en="Referees must know and correctly use the commands and systems required to perform their duties.">
+                            Los árbitros deberán conocer y utilizar correctamente los comandos y sistemas necesarios para desempeñar su función.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Los árbitros que desarrollen correctamente su trabajo podrán recibir recompensas por parte de la organización."
+                              data-en="Referees who perform their work correctly may receive rewards from the organization.">
+                            Los árbitros que desarrollen correctamente su trabajo podrán recibir <strong>recompensas</strong> por parte de la organización.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Los resultados deberán ser enviados dentro del plazo establecido."
+                              data-en="Results must be submitted within the established deadline.">
+                            Los resultados deberán ser enviados dentro del plazo establecido.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Los árbitros dispondrán de un máximo de 2 días para completar y subir los resultados correspondientes."
+                              data-en="Referees will have a maximum of 2 days to complete and upload the corresponding results.">
+                            Los árbitros dispondrán de un máximo de <strong>2 días</strong> para completar y subir los resultados correspondientes.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="El incumplimiento de estos plazos podrá resultar en una advertencia, sanción o medida disciplinaria superior."
+                              data-en="Failure to meet these deadlines may result in a warning, sanction or further disciplinary action.">
+                            El incumplimiento de estos plazos podrá resultar en una advertencia, sanción o medida disciplinaria superior.
+                        </span>
+                    </p>
+
+                </article>
+
+                <article class="article">
+
+                    <div class="article-number">ARTÍCULO 13</div>
+
+                    <h4 data-es="Resultados y actas" data-en="Results and Match Reports">Resultados y actas</h4>
+
+                    <p>
+                        <span data-es="Los resultados oficiales deberán registrarse en la web oficial de GTFL en un plazo inferior a 24 horas desde la finalización del encuentro."
+                              data-en="Official results must be registered on the official GTFL website within 24 hours of the end of the match.">
+                            Los resultados oficiales deberán registrarse en la <strong>web oficial de GTFL</strong> en un plazo inferior a <strong>24 horas</strong> desde la finalización del encuentro.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="La publicación correspondiente en Discord deberá realizarse en un plazo máximo de 2 días."
+                              data-en="The corresponding Discord publication must be made within a maximum of 2 days.">
+                            La publicación correspondiente en Discord deberá realizarse en un plazo máximo de <strong>2 días</strong>.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Los árbitros deberán informar de cualquier sanción, tarjeta, expulsión o incidencia producida durante el encuentro."
+                              data-en="Referees must report any sanction, card, sending-off or incident that occurred during the match.">
+                            Los árbitros deberán informar de cualquier sanción, tarjeta, expulsión o incidencia producida durante el encuentro.
+                        </span>
+                    </p>
+
+                </article>
+
+            </details>
+
+            <!-- 05 CONDUCTA -->
+
+            <details class="regulation-section" id="conducta">
+
+                <summary class="section-heading">
+                    <span class="section-number">05</span>
+                    <h3 data-es="CONDUCTA" data-en="CONDUCT">CONDUCTA</h3>
+                </summary>
+
+                <article class="article">
+
+                    <div class="article-number">ARTÍCULO 14</div>
+
+                    <h4 data-es="Conducta de los participantes" data-en="Participant Conduct">Conducta de los participantes</h4>
+
+                    <p>
+                        <span data-es="Los participantes deberán mantener una conducta adecuada durante los encuentros."
+                              data-en="Participants must maintain appropriate conduct during matches.">
+                            Los participantes deberán mantener una conducta adecuada durante los encuentros.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Las faltas de respeto u otras conductas ofensivas podrán ser sancionadas mediante:"
+                              data-en="Disrespectful or otherwise offensive behavior may be sanctioned with:">
+                            Las faltas de respeto u otras conductas ofensivas podrán ser sancionadas mediante:
+                        </span>
+                    </p>
+
+                    <ul>
+                        <li data-es="Advertencia." data-en="Warning.">Advertencia.</li>
+                        <li data-es="Tarjeta amarilla." data-en="Yellow card.">Tarjeta amarilla.</li>
+                        <li data-es="Tarjeta roja." data-en="Red card.">Tarjeta roja.</li>
+                        <li data-es="Otras medidas disciplinarias en casos graves o reiterados."
+                            data-en="Other disciplinary measures in serious or repeated cases.">
+                            Otras medidas disciplinarias en casos graves o reiterados.
+                        </li>
+                    </ul>
+
+                    <p>
+                        <br>
+                        <span data-es="Todos los participantes deberán respetar las normas de la competición y las decisiones arbitrales."
+                              data-en="All participants must respect the competition rules and refereeing decisions.">
+                            Todos los participantes deberán respetar las normas de la competición y las decisiones arbitrales.
+                        </span>
+                    </p>
+
+                </article>
+
+                <article class="article">
+
+                    <div class="article-number">ARTÍCULO 15</div>
+
+                    <h4 data-es="Abuso y acoso" data-en="Abuse and Harassment">Abuso y acoso</h4>
+
+                    <p>
+                        <span data-es="No se permitirá el abuso, acoso o comportamiento gravemente ofensivo hacia otros participantes."
+                              data-en="Abuse, harassment or seriously offensive behavior towards other participants will not be permitted.">
+                            No se permitirá el abuso, acoso o comportamiento gravemente ofensivo hacia otros participantes.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="Los casos que presenten una gravedad considerable deberán ser comunicados mediante ticket para que puedan ser revisados por la organización."
+                              data-en="Serious cases should be reported through a ticket so they can be reviewed by the organization.">
+                            Los casos que presenten una gravedad considerable deberán ser comunicados mediante <strong>ticket</strong> para que puedan ser revisados por la organización.
+                        </span>
+                    </p>
+
+                </article>
+
+                <article class="article">
+
+                    <div class="article-number">ARTÍCULO 16</div>
+
+                    <h4 data-es="Trampas y exploits" data-en="Cheating and Exploits">Trampas y exploits</h4>
+
+                    <p>
+                        <span data-es="La GTFL utilizará como referencia las normas y sanciones aplicables de ATF, debido a que la competición utilizará la Match Pitch de ATF."
+                              data-en="GTFL will use the applicable ATF rules and sanctions as a reference because the competition will use the ATF Match Pitch.">
+                            La GTFL utilizará como referencia las normas y sanciones aplicables de <strong>ATF</strong>, debido a que la competición utilizará la <strong>Match Pitch de ATF</strong>.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="No se tomarán automáticamente como referencia las sanciones de otras ligas."
+                              data-en="Sanctions from other leagues will not automatically be used as a reference.">
+                            No se tomarán automáticamente como referencia las sanciones de otras ligas.
+                        </span>
+
+                        <br><br>
+
+                        <span data-es="El uso de exploits, trampas, bugs o cualquier método destinado a obtener una ventaja injusta podrá ser sancionado de acuerdo con las normas aplicables de ATF y las decisiones de la organización GTFL."
+                              data-en="The use of exploits, cheats, bugs or any method intended to gain an unfair advantage may be sanctioned according to the applicable ATF rules and decisions of the GTFL organization.">
+                            El uso de exploits, trampas, bugs o cualquier método destinado a obtener una ventaja injusta podrá ser sancionado de acuerdo con las normas aplicables de ATF y las decisiones de la organización GTFL.
+                        </span>
+                    </p>
+
+                </article>
+
+            </details>
 
         </section>
 
-
-        <!-- 02 -->
-
-        <section class="regulation-section" id="cuentas">
-
-            <div class="section-heading">
-                <span class="section-number">02</span>
-
-                <h3
-                    data-es="CUENTAS Y SEGURIDAD"
-                    data-en="ACCOUNTS & SECURITY">
-                    CUENTAS Y SEGURIDAD
-                </h3>
-            </div>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 04</div>
-
-                <h4
-                    data-es="Cuenta registrada"
-                    data-en="Registered Account">
-                    Cuenta registrada
-                </h4>
-
-                <p>
-
-                    <span
-                        data-es="Los jugadores únicamente podrán disputar partidos oficiales utilizando la cuenta que tengan registrada y verificada mediante Double Counter y Bloxlink."
-                        data-en="Players may only participate in official matches using the account registered and verified through Double Counter and Bloxlink.">
-                        Los jugadores únicamente podrán disputar partidos oficiales utilizando la cuenta que tengan registrada y verificada mediante <strong>Double Counter y Bloxlink</strong>.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Si un jugador participa en un partido oficial utilizando una cuenta diferente a la registrada, el encuentro podrá ser declarado FFT a favor del equipo rival."
-                        data-en="If a player participates in an official match using an account different from their registered account, the match may be declared an FFT in favor of the opposing team.">
-                        Si un jugador participa en un partido oficial utilizando una cuenta diferente a la registrada, el encuentro podrá ser declarado <strong>FFT a favor del equipo rival</strong>.
-                    </span>
-
-                </p>
-
-            </article>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 05</div>
-
-                <h4>Alt Accounts</h4>
-
-                <p>
-
-                    <span
-                        data-es="No está permitido utilizar cuentas alternativas para disputar partidos oficiales, obtener ventajas competitivas o evitar sanciones."
-                        data-en="The use of alternate accounts to participate in official matches, gain competitive advantages or evade sanctions is prohibited.">
-                        No está permitido utilizar cuentas alternativas para disputar partidos oficiales, obtener ventajas competitivas o evitar sanciones.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="El uso de una cuenta alternativa podrá conllevar una sanción disciplinaria."
-                        data-en="The use of an alternate account may result in a disciplinary sanction.">
-                        El uso de una cuenta alternativa podrá conllevar una sanción disciplinaria.
-                    </span>
-
-                </p>
-
-            </article>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 06</div>
-
-                <h4>Account Sharing</h4>
-
-                <p>
-
-                    <span
-                        data-es="El intercambio o préstamo de cuentas entre usuarios estará prohibido."
-                        data-en="Sharing or lending accounts between users is prohibited.">
-                        El intercambio o préstamo de cuentas entre usuarios estará prohibido.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="El Account Sharing podrá resultar en una multa económica y un baneo permanente, dependiendo de las circunstancias del caso."
-                        data-en="Account sharing may result in an economic fine and permanent ban, depending on the circumstances of the case.">
-                        El <strong>Account Sharing</strong> podrá resultar en una <strong>multa económica y un baneo permanente</strong>, dependiendo de las circunstancias del caso.
-                    </span>
-
-                </p>
-
-            </article>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 07</div>
-
-                <h4>Double Counter</h4>
-
-                <p>
-
-                    <span
-                        data-es="Todo jugador deberá estar verificado mediante Double Counter para poder participar en partidos oficiales."
-                        data-en="Every player must be verified through Double Counter to participate in official matches.">
-                        Todo jugador deberá estar verificado mediante <strong>Double Counter</strong> para poder participar en partidos oficiales.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Un jugador que no cumpla con la verificación requerida no podrá disputar el encuentro."
-                        data-en="A player who does not meet the required verification cannot participate in the match.">
-                        Un jugador que no cumpla con la verificación requerida no podrá disputar el encuentro.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Si participa igualmente, el partido podrá ser declarado FFT a favor del equipo rival."
-                        data-en="If they participate anyway, the match may be declared an FFT in favor of the opposing team.">
-                        Si participa igualmente, el partido podrá ser declarado <strong>FFT a favor del equipo rival</strong>.
-                    </span>
-
-                </p>
-
-            </article>
-
-        </section>
-
-
-        <!-- 03 -->
-
-        <section class="regulation-section" id="clubes">
-
-            <div class="section-heading">
-                <span class="section-number">03</span>
-
-                <h3
-                    data-es="CLUBES Y JUGADORES"
-                    data-en="CLUBS & PLAYERS">
-                    CLUBES Y JUGADORES
-                </h3>
-            </div>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 08</div>
-
-                <h4
-                    data-es="Inscripción"
-                    data-en="Registration">
-                    Inscripción
-                </h4>
-
-                <p>
-
-                    <span
-                        data-es="Los clubes interesados en participar en la GTFL deberán realizar su inscripción mediante los sistemas de postulación habilitados por la organización, incluyendo tickets o formularios de postulación cuando estos estén disponibles."
-                        data-en="Clubs interested in participating in GTFL must register through the application systems provided by the organization, including tickets or application forms when available.">
-                        Los clubes interesados en participar en la GTFL deberán realizar su inscripción mediante los sistemas de postulación habilitados por la organización, incluyendo tickets o formularios de postulación cuando estos estén disponibles.
-                    </span>
-
-                </p>
-
-            </article>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 09</div>
-
-                <h4
-                    data-es="Plantillas"
-                    data-en="Squads">
-                    Plantillas
-                </h4>
-
-                <p>
-
-                    <span
-                        data-es="Las plantillas de la GTFL tendrán un máximo de 13 jugadores."
-                        data-en="GTFL squads will have a maximum of 13 players.">
-                        Las plantillas de la GTFL tendrán un máximo de <strong>13 jugadores</strong>.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Una vez alcanzado el límite establecido, no podrán añadirse nuevos jugadores a la Squad Sheet hasta que exista una plaza disponible."
-                        data-en="Once the established limit is reached, no additional players may be added to the Squad Sheet until a place becomes available.">
-                        Una vez alcanzado el límite establecido, no podrán añadirse nuevos jugadores a la Squad Sheet hasta que exista una plaza disponible.
-                    </span>
-
-                </p>
-
-            </article>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 10</div>
-
-                <h4
-                    data-es="Transferencias"
-                    data-en="Transfers">
-                    Transferencias
-                </h4>
-
-                <p>
-
-                    <span
-                        data-es="Los fichajes podrán realizarse mediante el sistema oficial de GTFL Bot."
-                        data-en="Transfers may be carried out through the official GTFL Bot system.">
-                        Los fichajes podrán realizarse mediante el sistema oficial de <strong>GTFL Bot</strong>.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="El equipo interesado podrá enviar una oferta al jugador mediante el sistema correspondiente."
-                        data-en="The interested team may send an offer to the player through the corresponding system.">
-                        El equipo interesado podrá enviar una oferta al jugador mediante el sistema correspondiente.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Los releases podrán realizarse por causas como:"
-                        data-en="Releases may be carried out for reasons such as:">
-                        Los releases podrán realizarse por causas como:
-                    </span>
-
-                </p>
-
-                <ul>
-
-                    <li
-                        data-es="Baneo."
-                        data-en="Ban.">
-                        Baneo.
-                    </li>
-
-                    <li>Force Release.</li>
-
-                    <li
-                        data-es="Otras causas contempladas por la organización."
-                        data-en="Other reasons established by the organization.">
-                        Otras causas contempladas por la organización.
-                    </li>
-
-                </ul>
-
-                <p>
-
-                    <br>
-
-                    <span
-                        data-es="El Force Release tendrá un coste de 29 Robux."
-                        data-en="Force Release will have a cost of 29 Robux.">
-                        El <strong>Force Release tendrá un coste de 29 Robux</strong>.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="También podrán existir transferencias económicas entre clubes cuando estas se realicen mediante los sistemas y condiciones establecidos por la GTFL."
-                        data-en="Financial transfers between clubs may also exist when carried out through the systems and conditions established by GTFL.">
-                        También podrán existir transferencias económicas entre clubes cuando estas se realicen mediante los sistemas y condiciones establecidos por la GTFL.
-                    </span>
-
-                </p>
-
-            </article>
-
-        </section>
-
-
-        <!-- 04 -->
-
-        <section class="regulation-section" id="partidos">
-
-            <div class="section-heading">
-                <span class="section-number">04</span>
-
-                <h3
-                    data-es="PARTIDOS"
-                    data-en="MATCHES">
-                    PARTIDOS
-                </h3>
-            </div>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 11</div>
-
-                <h4
-                    data-es="Desarrollo del partido"
-                    data-en="Match Procedure">
-                    Desarrollo del partido
-                </h4>
-
-                <p>
-
-                    <span
-                        data-es="La GTFL seguirá como referencia las reglas de partido utilizadas por ATF."
-                        data-en="GTFL will use the match rules used by ATF as a reference.">
-                        La GTFL seguirá como referencia las reglas de partido utilizadas por ATF.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Cuando un gol sea concedido por el árbitro, será considerado válido siempre que no exista una infracción previa que invalide la jugada."
-                        data-en="When a goal is awarded by the referee, it will be considered valid provided there was no prior infringement that invalidates the play.">
-                        Cuando un gol sea concedido por el árbitro, será considerado válido siempre que no exista una infracción previa que invalide la jugada.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Cada equipo dispondrá de un máximo de 3 sustituciones durante el tiempo reglamentario."
-                        data-en="Each team will have a maximum of 3 substitutions during regular time.">
-                        Cada equipo dispondrá de un máximo de <strong>3 sustituciones</strong> durante el tiempo reglamentario.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="En caso de tiempo extra, cada equipo dispondrá de 1 sustitución adicional."
-                        data-en="In extra time, each team will have 1 additional substitution.">
-                        En caso de tiempo extra, cada equipo dispondrá de <strong>1 sustitución adicional</strong>.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Un jugador sustituido no podrá volver a entrar al terreno de juego durante el mismo partido."
-                        data-en="A substituted player may not return to the pitch during the same match.">
-                        Un jugador sustituido no podrá volver a entrar al terreno de juego durante el mismo partido.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Los jugadores expulsados mediante tarjeta roja no podrán continuar participando en el encuentro."
-                        data-en="Players sent off with a red card may not continue participating in the match.">
-                        Los jugadores expulsados mediante tarjeta roja no podrán continuar participando en el encuentro.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Todos los jugadores deberán respetar el procedimiento establecido para el saque inicial."
-                        data-en="All players must respect the established kickoff procedure.">
-                        Todos los jugadores deberán respetar el procedimiento establecido para el <strong>saque inicial</strong>.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="El mínimo necesario para comenzar un partido será de 5 jugadores por equipo."
-                        data-en="A minimum of 5 players per team is required to start a match.">
-                        El mínimo necesario para comenzar un partido será de <strong>5 jugadores por equipo</strong>.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="El código de acceso al servidor será compartido entre 20 y 10 minutos antes de la hora programada del encuentro."
-                        data-en="The server access code will be shared between 20 and 10 minutes before the scheduled match time.">
-                        El código de acceso al servidor será compartido entre <strong>20 y 10 minutos antes</strong> de la hora programada del encuentro.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Una vez llegada la hora oficial del partido, se concederá un máximo de 10 minutos de espera para que los jugadores puedan incorporarse."
-                        data-en="Once the official match time has arrived, a maximum waiting period of 10 minutes will be granted for players to join.">
-                        Una vez llegada la hora oficial del partido, se concederá un máximo de <strong>10 minutos de espera</strong> para que los jugadores puedan incorporarse.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Si un equipo no alcanza el mínimo de jugadores necesario dentro de dicho plazo, podrá ser sancionado con FFT a favor del equipo rival."
-                        data-en="If a team does not reach the required minimum number of players within this period, an FFT may be awarded to the opposing team.">
-                        Si un equipo no alcanza el mínimo de jugadores necesario dentro de dicho plazo, podrá ser sancionado con <strong>FFT a favor del equipo rival</strong>.
-                    </span>
-
-                </p>
-
-            </article>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 12</div>
-
-                <h4
-                    data-es="Árbitros"
-                    data-en="Referees">
-                    Árbitros
-                </h4>
-
-                <p>
-
-                    <span
-                        data-es="Los árbitros deberán conocer y utilizar correctamente los comandos y sistemas necesarios para desempeñar su función."
-                        data-en="Referees must know and correctly use the commands and systems required to perform their duties.">
-                        Los árbitros deberán conocer y utilizar correctamente los comandos y sistemas necesarios para desempeñar su función.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Los árbitros que desarrollen correctamente su trabajo podrán recibir recompensas por parte de la organización."
-                        data-en="Referees who perform their work correctly may receive rewards from the organization.">
-                        Los árbitros que desarrollen correctamente su trabajo podrán recibir <strong>recompensas</strong> por parte de la organización.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Los resultados deberán ser enviados dentro del plazo establecido."
-                        data-en="Results must be submitted within the established deadline.">
-                        Los resultados deberán ser enviados dentro del plazo establecido.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Los árbitros dispondrán de un máximo de 2 días para completar y subir los resultados correspondientes."
-                        data-en="Referees will have a maximum of 2 days to complete and upload the corresponding results.">
-                        Los árbitros dispondrán de un máximo de <strong>2 días</strong> para completar y subir los resultados correspondientes.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="El incumplimiento de estos plazos podrá resultar en una advertencia, sanción o medida disciplinaria superior."
-                        data-en="Failure to meet these deadlines may result in a warning, sanction or further disciplinary action.">
-                        El incumplimiento de estos plazos podrá resultar en una advertencia, sanción o medida disciplinaria superior.
-                    </span>
-
-                </p>
-
-            </article>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 13</div>
-
-                <h4
-                    data-es="Resultados y actas"
-                    data-en="Results and Match Reports">
-                    Resultados y actas
-                </h4>
-
-                <p>
-
-                    <span
-                        data-es="Los resultados oficiales deberán registrarse en la web oficial de GTFL en un plazo inferior a 24 horas desde la finalización del encuentro."
-                        data-en="Official results must be registered on the official GTFL website within 24 hours of the end of the match.">
-                        Los resultados oficiales deberán registrarse en la <strong>web oficial de GTFL</strong> en un plazo inferior a <strong>24 horas</strong> desde la finalización del encuentro.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="La publicación correspondiente en Discord deberá realizarse en un plazo máximo de 2 días."
-                        data-en="The corresponding Discord publication must be made within a maximum of 2 days.">
-                        La publicación correspondiente en Discord deberá realizarse en un plazo máximo de <strong>2 días</strong>.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Los árbitros deberán informar de cualquier sanción, tarjeta, expulsión o incidencia producida durante el encuentro."
-                        data-en="Referees must report any sanction, card, sending-off or incident that occurred during the match.">
-                        Los árbitros deberán informar de cualquier sanción, tarjeta, expulsión o incidencia producida durante el encuentro.
-                    </span>
-
-                </p>
-
-            </article>
-
-        </section>
-
-
-        <!-- 05 -->
-
-        <section class="regulation-section" id="conducta">
-
-            <div class="section-heading">
-                <span class="section-number">05</span>
-
-                <h3
-                    data-es="CONDUCTA"
-                    data-en="CONDUCT">
-                    CONDUCTA
-                </h3>
-            </div>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 14</div>
-
-                <h4
-                    data-es="Conducta de los participantes"
-                    data-en="Participant Conduct">
-                    Conducta de los participantes
-                </h4>
-
-                <p>
-
-                    <span
-                        data-es="Los participantes deberán mantener una conducta adecuada durante los encuentros."
-                        data-en="Participants must maintain appropriate conduct during matches.">
-                        Los participantes deberán mantener una conducta adecuada durante los encuentros.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Las faltas de respeto u otras conductas ofensivas podrán ser sancionadas mediante:"
-                        data-en="Disrespectful or otherwise offensive behavior may be sanctioned with:">
-                        Las faltas de respeto u otras conductas ofensivas podrán ser sancionadas mediante:
-                    </span>
-
-                </p>
-
-                <ul>
-
-                    <li
-                        data-es="Advertencia."
-                        data-en="Warning.">
-                        Advertencia.
-                    </li>
-
-                    <li
-                        data-es="Tarjeta amarilla."
-                        data-en="Yellow card.">
-                        Tarjeta amarilla.
-                    </li>
-
-                    <li
-                        data-es="Tarjeta roja."
-                        data-en="Red card.">
-                        Tarjeta roja.
-                    </li>
-
-                    <li
-                        data-es="Otras medidas disciplinarias en casos graves o reiterados."
-                        data-en="Other disciplinary measures in serious or repeated cases.">
-                        Otras medidas disciplinarias en casos graves o reiterados.
-                    </li>
-
-                </ul>
-
-                <p>
-
-                    <br>
-
-                    <span
-                        data-es="Todos los participantes deberán respetar las normas de la competición y las decisiones arbitrales."
-                        data-en="All participants must respect the competition rules and refereeing decisions.">
-                        Todos los participantes deberán respetar las normas de la competición y las decisiones arbitrales.
-                    </span>
-
-                </p>
-
-            </article>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 15</div>
-
-                <h4
-                    data-es="Abuso y acoso"
-                    data-en="Abuse and Harassment">
-                    Abuso y acoso
-                </h4>
-
-                <p>
-
-                    <span
-                        data-es="No se permitirá el abuso, acoso o comportamiento gravemente ofensivo hacia otros participantes."
-                        data-en="Abuse, harassment or seriously offensive behavior towards other participants will not be permitted.">
-                        No se permitirá el abuso, acoso o comportamiento gravemente ofensivo hacia otros participantes.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="Los casos que presenten una gravedad considerable deberán ser comunicados mediante ticket para que puedan ser revisados por la organización."
-                        data-en="Serious cases should be reported through a ticket so they can be reviewed by the organization.">
-                        Los casos que presenten una gravedad considerable deberán ser comunicados mediante <strong>ticket</strong> para que puedan ser revisados por la organización.
-                    </span>
-
-                </p>
-
-            </article>
-
-
-            <article class="article">
-
-                <div class="article-number">ARTÍCULO 16</div>
-
-                <h4
-                    data-es="Trampas y exploits"
-                    data-en="Cheating and Exploits">
-                    Trampas y exploits
-                </h4>
-
-                <p>
-
-                    <span
-                        data-es="La GTFL utilizará como referencia las normas y sanciones aplicables de ATF, debido a que la competición utilizará la Match Pitch de ATF."
-                        data-en="GTFL will use the applicable ATF rules and sanctions as a reference because the competition will use the ATF Match Pitch.">
-                        La GTFL utilizará como referencia las normas y sanciones aplicables de <strong>ATF</strong>, debido a que la competición utilizará la <strong>Match Pitch de ATF</strong>.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="No se tomarán automáticamente como referencia las sanciones de otras ligas."
-                        data-en="Sanctions from other leagues will not automatically be used as a reference.">
-                        No se tomarán automáticamente como referencia las sanciones de otras ligas.
-                    </span>
-
-                    <br><br>
-
-                    <span
-                        data-es="El uso de exploits, trampas, bugs o cualquier método destinado a obtener una ventaja injusta podrá ser sancionado de acuerdo con las normas aplicables de ATF y las decisiones de la organización GTFL."
-                        data-en="The use of exploits, cheats, bugs or any method intended to gain an unfair advantage may be sanctioned according to the applicable ATF rules and decisions of the GTFL organization.">
-                        El uso de exploits, trampas, bugs o cualquier método destinado a obtener una ventaja injusta podrá ser sancionado de acuerdo con las normas aplicables de ATF y las decisiones de la organización GTFL.
-                    </span>
-
-                </p>
-
-            </article>
-
-        </section>
-
-    </section>
+    </div>
 
 </main>
-
 
 <footer class="footer">
     GTFL — GLORY TOUCH FOOTBALL LEAGUE
 </footer>
 
-
 <script>
-
 function setLanguage(language) {
 
     const elements = document.querySelectorAll("[data-es][data-en]");
 
     elements.forEach(element => {
-
         const text = element.getAttribute("data-" + language);
 
         if (text) {
             element.innerHTML = text;
         }
-
     });
 
     document.documentElement.lang = language;
@@ -1403,7 +1144,6 @@ function setLanguage(language) {
     localStorage.setItem("gtfl-language", language);
 }
 
-
 const savedLanguage = localStorage.getItem("gtfl-language");
 
 if (savedLanguage === "en") {
@@ -1411,7 +1151,6 @@ if (savedLanguage === "en") {
 } else {
     setLanguage("es");
 }
-
 </script>
 
 </body>
