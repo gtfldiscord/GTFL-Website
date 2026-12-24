@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -512,14 +513,14 @@ tbody tr:hover {
     color: #8295bd;
 }
 
-/* COPA DEVILS */
+/* CABECERA COPA DEVILS */
 
 .devils-header {
     display: flex;
     align-items: center;
     gap: 18px;
     padding: 22px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     background: #101c35;
     border: 1px solid #263858;
     border-radius: 7px;
@@ -543,11 +544,59 @@ tbody tr:hover {
     letter-spacing: 1px;
 }
 
+/* ESTADO DEL CUADRO */
+
+.devils-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 15px 18px;
+    background: #101c35;
+    border: 1px solid #263858;
+    border-radius: 6px;
+}
+
+.devils-progress-text {
+    font-size: 11px;
+    color: #a9bad9;
+}
+
+.devils-progress-text strong {
+    color: #ffffff;
+}
+
+.devils-progress-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #8db7ff;
+    padding: 7px 10px;
+    border: 1px solid #34517e;
+    border-radius: 3px;
+}
+
+/* CUADRO ELIMINATORIO */
+
+.devils-bracket-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding: 5px 3px 15px;
+}
+
 .devils-bracket {
     display: grid;
-    grid-template-columns: repeat(3, minmax(230px, 1fr));
-    gap: 18px;
+    grid-template-columns: minmax(245px, 1fr) minmax(245px, 1fr) minmax(245px, 1fr);
+    gap: 42px;
+    min-width: 880px;
     align-items: center;
+}
+
+.devils-round {
+    min-width: 0;
+    position: relative;
 }
 
 .devils-round h3 {
@@ -559,12 +608,21 @@ tbody tr:hover {
     border-bottom: 1px solid #304365;
 }
 
+/* TARJETAS DE LOS PARTIDOS */
+
 .devils-match {
+    position: relative;
     background: #101c35;
     border: 1px solid #263858;
     border-radius: 6px;
     padding: 13px;
     margin-bottom: 15px;
+    transition: .2s;
+}
+
+.devils-match:hover {
+    border-color: #527dc5;
+    background: #142340;
 }
 
 .devils-match-number {
@@ -573,8 +631,6 @@ tbody tr:hover {
     margin-bottom: 10px;
     letter-spacing: 1px;
 }
-
-/* FECHA DE LOS PARTIDOS DE COPA DEVILS */
 
 .devils-match-date {
     font-size: 10px;
@@ -591,6 +647,7 @@ tbody tr:hover {
     padding: 8px 0;
     font-size: 11px;
     font-weight: 700;
+    min-height: 43px;
 }
 
 .devils-team + .devils-team {
@@ -647,6 +704,61 @@ tbody tr:hover {
     letter-spacing: .5px;
 }
 
+.devils-match-status.finished {
+    color: #9be5b0;
+}
+
+.devils-match-status.waiting {
+    color: #8295bd;
+}
+
+.devils-match-status.live {
+    color: #8db7ff;
+}
+
+/* CONEXIONES ENTRE RONDAS */
+
+.devils-round.quarters .devils-match::after,
+.devils-round.semifinals .devils-match::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -43px;
+    width: 42px;
+    height: 1px;
+    background: #5274a8;
+}
+
+.devils-round.quarters .devils-match:nth-of-type(2)::before,
+.devils-round.quarters .devils-match:nth-of-type(4)::before {
+    content: "";
+    position: absolute;
+    right: -22px;
+    top: -15px;
+    height: calc(100% + 15px);
+    width: 1px;
+    background: #5274a8;
+}
+
+.devils-round.semifinals .devils-match::before {
+    content: "";
+    position: absolute;
+    right: -22px;
+    top: -15px;
+    height: calc(100% + 15px);
+    width: 1px;
+    background: #5274a8;
+}
+
+.devils-round.final .devils-match {
+    border-color: #527dc5;
+    background: #142340;
+}
+
+.devils-round.final .devils-match-number {
+    color: #8db7ff;
+}
+
 /* RESPONSIVE */
 
 @media(max-width:950px) {
@@ -672,16 +784,6 @@ tbody tr:hover {
 
     .discord-button {
         margin-left: auto;
-    }
-}
-
-@media(max-width:850px) {
-    .devils-bracket {
-        grid-template-columns: 1fr;
-    }
-
-    .devils-round {
-        width: 100%;
     }
 }
 
@@ -721,6 +823,19 @@ tbody tr:hover {
 
     .brand-subtitle {
         font-size: 7px;
+    }
+
+    .devils-header {
+        padding: 15px;
+    }
+
+    .devils-header img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .devils-header h2 {
+        font-size: 17px;
     }
 }
 
@@ -901,23 +1016,34 @@ tbody tr:hover {
             Cargando eliminatorias...
         </div>
 
-        <div class="devils-bracket">
-
-            <div class="devils-round">
-                <h3>CUARTOS DE FINAL</h3>
-                <div id="devils-quarterfinals"></div>
+        <div class="devils-progress">
+            <div class="devils-progress-text" id="devils-progress-text">
+                Calculando clasificación de referencia...
             </div>
-
-            <div class="devils-round">
-                <h3>SEMIFINALES</h3>
-                <div id="devils-semifinals"></div>
+            <div class="devils-progress-label" id="devils-progress-label">
+                CLASIFICACIÓN PROVISIONAL
             </div>
+        </div>
 
-            <div class="devils-round">
-                <h3>FINAL</h3>
-                <div id="devils-final"></div>
+        <div class="devils-bracket-scroll">
+            <div class="devils-bracket">
+
+                <div class="devils-round quarters">
+                    <h3>CUARTOS DE FINAL</h3>
+                    <div id="devils-quarterfinals"></div>
+                </div>
+
+                <div class="devils-round semifinals">
+                    <h3>SEMIFINALES</h3>
+                    <div id="devils-semifinals"></div>
+                </div>
+
+                <div class="devils-round final">
+                    <h3>FINAL</h3>
+                    <div id="devils-final"></div>
+                </div>
+
             </div>
-
         </div>
 
     </div>
@@ -960,6 +1086,9 @@ let fixtures = [];
 let reports = [];
 let events = [];
 let players = [];
+let devilsMatches = [];
+
+/* UTILIDADES */
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -1045,138 +1174,9 @@ function getOfficialScore(report) {
     };
 }
 
-/* CARGAR DATOS */
+/* CALCULAR CLASIFICACIÓN */
 
-async function loadLeague() {
-    setStatus("standings-status", "Cargando clasificación...");
-    setStatus("fixtures-status", "Cargando partidos...");
-
-    try {
-        const [clubsRes, fixturesRes] = await Promise.all([
-            supabase
-                .from("clubs")
-                .select("id,name")
-                .order("id", { ascending: true }),
-
-            supabase
-                .from("fixtures")
-                .select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
-                .order("id", { ascending: true })
-        ]);
-
-        if (clubsRes.error) throw clubsRes.error;
-        if (fixturesRes.error) throw fixturesRes.error;
-
-        clubs = clubsRes.data || [];
-
-        const copaFixtures = (fixturesRes.data || []).filter(f => {
-            const competition = String(f.competition || "").trim().toLowerCase();
-            return competition.includes("copa") && competition.includes("gtfl");
-        });
-
-        /* ELIMINAR DUPLICADOS */
-
-        const uniqueFixtures = new Map();
-
-        copaFixtures.forEach(f => {
-            const key = [f.jornada, f.home_club_id, f.away_club_id].join("-");
-
-            if (!uniqueFixtures.has(key)) {
-                uniqueFixtures.set(key, f);
-            }
-        });
-
-        fixtures = [...uniqueFixtures.values()];
-
-        /* ACTAS APROBADAS */
-
-        const reportsRes = await supabase
-            .from("public_approved_match_reports")
-            .select("id,fixture_id,home_score,away_score,fft_home,fft_away")
-            .order("id", { ascending: false });
-
-        if (reportsRes.error) throw reportsRes.error;
-
-        const latestReports = new Map();
-
-        (reportsRes.data || []).forEach(r => {
-            const key = String(r.fixture_id);
-
-            if (!latestReports.has(key)) {
-                latestReports.set(key, r);
-            }
-        });
-
-        reports = [...latestReports.values()];
-
-        /* EVENTOS Y JUGADORES */
-
-        const [eventRes, playerRes] = await Promise.all([
-            supabase
-                .from("public_approved_match_events")
-                .select("id,report_id,fixture_id,event_type,minute,player_id,club_id,assist_player_id,stoppage_time,own_goal"),
-
-            supabase
-                .from("players")
-                .select("*")
-        ]);
-
-        events = eventRes.error ? [] : (eventRes.data || []);
-        players = playerRes.error ? [] : (playerRes.data || []);
-
-        renderStandings();
-        renderFixtures();
-        renderStatistics();
-
-        setStatus(
-            "standings-status",
-            `Clasificación actualizada. ${clubs.length} clubes cargados.`,
-            "success"
-        );
-
-        setStatus(
-            "fixtures-status",
-            `${fixtures.length} partidos de Copa GTFL cargados.`,
-            "success"
-        );
-
-    } catch (error) {
-        console.error("Error cargando GTFL:", error);
-
-        const msg = error?.message || "Error desconocido al conectar con Supabase.";
-
-        setStatus("standings-status", "Error: " + msg, "error");
-        setStatus("fixtures-status", "Error: " + msg, "error");
-
-        document.getElementById("standings-body").innerHTML =
-            '<tr><td colspan="10">No se pudieron cargar los datos.</td></tr>';
-
-        document.getElementById("fixtures-container").innerHTML = "";
-
-        document.getElementById("scorers-stat").textContent =
-            "No se pudieron cargar las estadísticas.";
-
-        document.getElementById("assists-stat").textContent =
-            "No se pudieron cargar las estadísticas.";
-
-        document.getElementById("cards-stat").textContent =
-            "No se pudieron cargar las estadísticas.";
-
-        document.getElementById("clean-stat").textContent =
-            "No se pudieron cargar las estadísticas.";
-    }
-}
-
-/* CLASIFICACIÓN */
-
-function renderStandings() {
-    const body = document.getElementById("standings-body");
-
-    if (!clubs.length) {
-        body.innerHTML = '<tr><td colspan="10">No hay clubes registrados.</td></tr>';
-        return;
-    }
-
+function calculateStandings() {
     const table = new Map();
 
     clubs.forEach(c => table.set(String(c.id), {
@@ -1253,13 +1253,160 @@ function renderStandings() {
         }
     });
 
-    const ranking = [...table.values()].sort((a, b) =>
+    return [...table.values()].sort((a, b) =>
         b.points - a.points ||
         (b.gf - b.ga) - (a.gf - a.ga) ||
         b.gf - a.gf ||
         b.won - a.won ||
         a.club.name.localeCompare(b.club.name)
     );
+}
+
+/* CARGAR DATOS */
+
+async function loadLeague() {
+    setStatus("standings-status", "Cargando clasificación...");
+    setStatus("fixtures-status", "Cargando partidos...");
+
+    try {
+        const [clubsRes, fixturesRes] = await Promise.all([
+            supabase
+                .from("clubs")
+                .select("id,name")
+                .order("id", { ascending: true }),
+
+            supabase
+                .from("fixtures")
+                .select("id,competition,jornada,home_club_id,away_club_id,match_date,status,home_score,away_score")
+                .order("id", { ascending: true })
+        ]);
+
+        if (clubsRes.error) throw clubsRes.error;
+        if (fixturesRes.error) throw fixturesRes.error;
+
+        clubs = clubsRes.data || [];
+
+        const copaFixtures = (fixturesRes.data || []).filter(f => {
+            const competition = String(f.competition || "").trim().toLowerCase();
+            const jornada = Number(f.jornada);
+
+            return competition.includes("copa") &&
+                competition.includes("gtfl") &&
+                jornada >= 1 &&
+                jornada <= 7;
+        });
+
+        /* ELIMINAR DUPLICADOS */
+
+        const uniqueFixtures = new Map();
+
+        copaFixtures.forEach(f => {
+            const key = [
+                f.jornada,
+                f.home_club_id,
+                f.away_club_id
+            ].join("-");
+
+            if (!uniqueFixtures.has(key)) {
+                uniqueFixtures.set(key, f);
+            }
+        });
+
+        fixtures = [...uniqueFixtures.values()];
+
+        /* ACTAS APROBADAS */
+
+        const reportsRes = await supabase
+            .from("public_approved_match_reports")
+            .select("id,fixture_id,home_score,away_score,fft_home,fft_away")
+            .order("id", { ascending: false });
+
+        if (reportsRes.error) throw reportsRes.error;
+
+        const latestReports = new Map();
+
+        (reportsRes.data || []).forEach(r => {
+            const key = String(r.fixture_id);
+
+            if (!latestReports.has(key)) {
+                latestReports.set(key, r);
+            }
+        });
+
+        reports = [...latestReports.values()];
+
+        /* EVENTOS Y JUGADORES */
+
+        const [eventRes, playerRes] = await Promise.all([
+            supabase
+                .from("public_approved_match_events")
+                .select("id,report_id,fixture_id,event_type,minute,player_id,club_id,assist_player_id,stoppage_time,own_goal"),
+
+            supabase
+                .from("players")
+                .select("*")
+        ]);
+
+        events = eventRes.error ? [] : (eventRes.data || []);
+        players = playerRes.error ? [] : (playerRes.data || []);
+
+        renderStandings();
+        renderFixtures();
+        renderStatistics();
+        renderDevilsBracket();
+
+        setStatus(
+            "standings-status",
+            `Clasificación actualizada. ${clubs.length} clubes cargados.`,
+            "success"
+        );
+
+        setStatus(
+            "fixtures-status",
+            `${fixtures.length} partidos de Copa GTFL cargados.`,
+            "success"
+        );
+
+    } catch (error) {
+        console.error("Error cargando GTFL:", error);
+
+        const msg = error?.message || "Error desconocido al conectar con Supabase.";
+
+        setStatus("standings-status", "Error: " + msg, "error");
+        setStatus("fixtures-status", "Error: " + msg, "error");
+
+        document.getElementById("standings-body").innerHTML =
+            '<tr><td colspan="10">No se pudieron cargar los datos.</td></tr>';
+
+        document.getElementById("fixtures-container").innerHTML = "";
+
+        document.getElementById("scorers-stat").textContent =
+            "No se pudieron cargar las estadísticas.";
+
+        document.getElementById("assists-stat").textContent =
+            "No se pudieron cargar las estadísticas.";
+
+        document.getElementById("cards-stat").textContent =
+            "No se pudieron cargar las estadísticas.";
+
+        document.getElementById("clean-stat").textContent =
+            "No se pudieron cargar las estadísticas.";
+
+        setStatus("devils-status", "No se pudo calcular la clasificación de Copa Devils.", "error");
+    }
+}
+
+/* MOSTRAR CLASIFICACIÓN */
+
+function renderStandings() {
+    const body = document.getElementById("standings-body");
+
+    if (!clubs.length) {
+        body.innerHTML = '<tr><td colspan="10">No hay clubes registrados.</td></tr>';
+        return;
+    }
+
+    const ranking = calculateStandings();
 
     body.innerHTML = ranking.map((t, i) => {
         const diff = t.gf - t.ga;
@@ -1463,6 +1610,8 @@ function renderStatistics() {
 
 /* COPA DEVILS */
 
+/* Normalizar nombres de rondas guardados en Supabase */
+
 function normalizeDevilsRound(value) {
     const round = String(value || "")
         .trim()
@@ -1479,30 +1628,75 @@ function normalizeDevilsRound(value) {
         return "cuartos";
     }
 
-    if (
-        round.includes("semi")
-    ) {
+    if (round.includes("semi")) {
         return "semifinales";
     }
 
-    if (
-        round === "final" ||
-        round.includes("final")
-    ) {
+    if (round === "final" || round.includes("final")) {
         return "final";
     }
 
     return round;
 }
 
-/* MOSTRAR PARTIDO DE COPA DEVILS CON SU FECHA */
+/* COMPROBAR SI HAN TERMINADO LAS SIETE JORNADAS */
 
-function renderDevilsMatch(match) {
+function getDevilsProgress() {
+    const total = fixtures.length;
+
+    const completed = fixtures.filter(f =>
+        getApprovedReport(f.id)
+    ).length;
+
+    return {
+        total,
+        completed,
+        complete: total > 0 && completed === total
+    };
+}
+
+/* OBTENER GANADOR DE UN PARTIDO */
+
+function getDevilsWinner(match) {
+    if (!match || match.played !== true) return null;
+
+    const homeScore = Number(match.home_score);
+    const awayScore = Number(match.away_score);
+
+    if (homeScore > awayScore) {
+        return match.home_club_id;
+    }
+
+    if (awayScore > homeScore) {
+        return match.away_club_id;
+    }
+
+    return null;
+}
+
+/* CREAR PARTIDO DE UNA RONDA */
+
+function createDevilsMatch(round, number, homeId, awayId) {
+    return {
+        round,
+        match_number: number,
+        home_club_id: homeId ?? null,
+        away_club_id: awayId ?? null,
+        home_score: null,
+        away_score: null,
+        played: false,
+        match_date: null
+    };
+}
+
+/* MOSTRAR TARJETA DE UN PARTIDO */
+
+function renderDevilsMatch(match, options = {}) {
     const home = findClub(match.home_club_id);
     const away = findClub(match.away_club_id);
 
-    const homeName = home?.name || "Por determinar";
-    const awayName = away?.name || "Por determinar";
+    const homeName = home?.name || options.homeLabel || "Por determinar";
+    const awayName = away?.name || options.awayLabel || "Por determinar";
 
     const homeLogo = home ? logoForClub(homeName) : "logo.png";
     const awayLogo = away ? logoForClub(awayName) : "logo.png";
@@ -1515,22 +1709,43 @@ function renderDevilsMatch(match) {
     const awayWinner = played &&
         Number(match.away_score) > Number(match.home_score);
 
+    let matchStatus = "PENDIENTE";
+    let statusClass = "waiting";
+
+    if (played && (homeWinner || awayWinner)) {
+        matchStatus = "FINALIZADO";
+        statusClass = "finished";
+    } else if (played) {
+        matchStatus = "RESULTADO EMPATADO";
+        statusClass = "live";
+    }
+
+    const dateHTML = match.match_date
+        ? `<div class="devils-match-date">${formatDate(match.match_date)}</div>`
+        : "";
+
+    const homeScore = played
+        ? escapeHTML(match.home_score)
+        : "-";
+
+    const awayScore = played
+        ? escapeHTML(match.away_score)
+        : "-";
+
     return `
         <div class="devils-match">
             <div class="devils-match-number">
                 PARTIDO ${escapeHTML(match.match_number ?? match.id ?? "")}
             </div>
 
-            <div class="devils-match-date">
-                ${formatDate(match.match_date)}
-            </div>
+            ${dateHTML}
 
             <div class="devils-team ${homeWinner ? "winner" : ""} ${!home ? "pending-team" : ""}">
                 <div class="devils-team-info">
                     <img src="${escapeHTML(homeLogo)}" alt="">
                     <span class="devils-team-name">${escapeHTML(homeName)}</span>
                 </div>
-                <span class="devils-score">${played ? escapeHTML(match.home_score) : "-"}</span>
+                <span class="devils-score">${homeScore}</span>
             </div>
 
             <div class="devils-team ${awayWinner ? "winner" : ""} ${!away ? "pending-team" : ""}">
@@ -1538,82 +1753,236 @@ function renderDevilsMatch(match) {
                     <img src="${escapeHTML(awayLogo)}" alt="">
                     <span class="devils-team-name">${escapeHTML(awayName)}</span>
                 </div>
-                <span class="devils-score">${played ? escapeHTML(match.away_score) : "-"}</span>
+                <span class="devils-score">${awayScore}</span>
             </div>
 
-            <div class="devils-match-status">
-                ${played ? "FINALIZADO" : "PENDIENTE"}
+            <div class="devils-match-status ${statusClass}">
+                ${matchStatus}
             </div>
         </div>
     `;
 }
 
-async function loadCopaDevils() {
-    const status = document.getElementById("devils-status");
+/* CREAR LAS SEMIFINALES A PARTIR DE LOS CUARTOS */
 
-    if (status) {
-        setStatus("devils-status", "Cargando eliminatorias...");
+function buildSemifinalPlaceholders(quarters) {
+    const q1 = quarters[0];
+    const q2 = quarters[1];
+    const q3 = quarters[2];
+    const q4 = quarters[3];
+
+    const winner1 = getDevilsWinner(q1);
+    const winner2 = getDevilsWinner(q2);
+    const winner3 = getDevilsWinner(q3);
+    const winner4 = getDevilsWinner(q4);
+
+    return [
+        createDevilsMatch(
+            "semifinales",
+            1,
+            winner1,
+            winner2
+        ),
+        createDevilsMatch(
+            "semifinales",
+            2,
+            winner3,
+            winner4
+        )
+    ];
+}
+
+/* CREAR FINAL A PARTIR DE LAS SEMIFINALES */
+
+function buildFinalPlaceholder(semis) {
+    const winner1 = getDevilsWinner(semis[0]);
+    const winner2 = getDevilsWinner(semis[1]);
+
+    return createDevilsMatch(
+        "final",
+        1,
+        winner1,
+        winner2
+    );
+}
+
+/* RENDERIZAR CUADRO COMPLETO */
+
+function renderDevilsBracket() {
+    const quarterContainer = document.getElementById("devils-quarterfinals");
+    const semiContainer = document.getElementById("devils-semifinals");
+    const finalContainer = document.getElementById("devils-final");
+
+    if (!quarterContainer || !semiContainer || !finalContainer) return;
+
+    if (clubs.length < 8) {
+        quarterContainer.innerHTML =
+            '<p class="section-description">Se necesitan ocho clubes para generar los cuartos.</p>';
+
+        semiContainer.innerHTML = "";
+        finalContainer.innerHTML = "";
+
+        setStatus("devils-status", "No hay ocho clubes disponibles para generar la Copa Devils.", "error");
+        return;
     }
 
-    try {
-        /*
-         * Se consulta la tabla completa para incluir match_date.
-         * El orden se realiza después en JavaScript.
-         */
+    const ranking = calculateStandings();
+    const progress = getDevilsProgress();
 
+    const savedQuarters = devilsMatches
+        .filter(m => normalizeDevilsRound(m.round) === "cuartos")
+        .sort((a, b) =>
+            Number(a.match_number ?? a.id ?? 0) -
+            Number(b.match_number ?? b.id ?? 0)
+        );
+
+    const savedSemis = devilsMatches
+        .filter(m => normalizeDevilsRound(m.round) === "semifinales")
+        .sort((a, b) =>
+            Number(a.match_number ?? a.id ?? 0) -
+            Number(b.match_number ?? b.id ?? 0)
+        );
+
+    const savedFinals = devilsMatches
+        .filter(m => normalizeDevilsRound(m.round) === "final")
+        .sort((a, b) =>
+            Number(a.match_number ?? a.id ?? 0) -
+            Number(b.match_number ?? b.id ?? 0)
+        );
+
+    /*
+       ORDEN DE CUARTOS:
+       1.º contra 8.º
+       4.º contra 5.º
+       3.º contra 6.º
+       2.º contra 7.º
+    */
+
+    const rankingPairs = [
+        [ranking[0]?.club.id, ranking[7]?.club.id],
+        [ranking[3]?.club.id, ranking[4]?.club.id],
+        [ranking[2]?.club.id, ranking[5]?.club.id],
+        [ranking[1]?.club.id, ranking[6]?.club.id]
+    ];
+
+    /*
+       Si Dirección ya ha guardado los cuatro cuartos,
+       se muestran los emparejamientos guardados.
+       Si todavía no existen, se calcula el cuadro provisional.
+    */
+
+    let quarters;
+
+    if (savedQuarters.length >= 4) {
+        quarters = savedQuarters.slice(0, 4);
+    } else {
+        quarters = rankingPairs.map((pair, index) =>
+            createDevilsMatch(
+                "cuartos",
+                index + 1,
+                pair[0],
+                pair[1]
+            )
+        );
+    }
+
+    /*
+       Si Dirección ha guardado semifinales,
+       se muestran esos partidos.
+       Si todavía no existen, se muestran los ganadores
+       de cuartos cuando estén disponibles.
+    */
+
+    let semis;
+
+    if (savedSemis.length >= 2) {
+        semis = savedSemis.slice(0, 2);
+    } else {
+        semis = buildSemifinalPlaceholders(quarters);
+    }
+
+    /*
+       La final se muestra con los ganadores de semifinales
+       o con los equipos guardados por Dirección.
+    */
+
+    let finals;
+
+    if (savedFinals.length >= 1) {
+        finals = savedFinals.slice(0, 1);
+    } else {
+        finals = [buildFinalPlaceholder(semis)];
+    }
+
+    quarterContainer.innerHTML = quarters.map((match, index) =>
+        renderDevilsMatch(match, {
+            homeLabel: `Puesto ${[1, 4, 3, 2][index]}`,
+            awayLabel: `Puesto ${[8, 5, 6, 7][index]}`
+        })
+    ).join("");
+
+    semiContainer.innerHTML = semis.map((match, index) =>
+        renderDevilsMatch(match, {
+            homeLabel: `Ganador C${index === 0 ? 1 : 3}`,
+            awayLabel: `Ganador C${index === 0 ? 2 : 4}`
+        })
+    ).join("");
+
+    finalContainer.innerHTML = finals.map(match =>
+        renderDevilsMatch(match, {
+            homeLabel: "Ganador semifinal 1",
+            awayLabel: "Ganador semifinal 2"
+        })
+    ).join("");
+
+    /* PROGRESO DE LA CLASIFICACIÓN */
+
+    const progressText = document.getElementById("devils-progress-text");
+    const progressLabel = document.getElementById("devils-progress-label");
+
+    if (progress.complete) {
+        progressText.innerHTML =
+            `<strong>Clasificación definitiva.</strong> Los ${progress.total} partidos tienen acta aprobada.`;
+
+        progressLabel.textContent = "CLASIFICACIÓN DEFINITIVA";
+
+    } else {
+        progressText.innerHTML =
+            `<strong>Clasificación provisional.</strong> ${progress.completed} de ${progress.total} partidos tienen acta aprobada.`;
+
+        progressLabel.textContent = "CLASIFICACIÓN PROVISIONAL";
+    }
+
+    if (devilsMatches.length) {
+        setStatus(
+            "devils-status",
+            `Cuadro actualizado. ${devilsMatches.length} partidos de Copa Devils registrados.`,
+            "success"
+        );
+    } else {
+        setStatus(
+            "devils-status",
+            "Los cruces se calculan provisionalmente con la clasificación de Copa GTFL. Dirección registrará los partidos definitivos al terminar las siete jornadas.",
+            ""
+        );
+    }
+}
+
+/* CARGAR PARTIDOS GUARDADOS DE COPA DEVILS */
+
+async function loadCopaDevils() {
+    setStatus("devils-status", "Cargando eliminatorias...");
+
+    try {
         const { data, error } = await supabase
             .from("copa_devils_matches")
             .select("*");
 
         if (error) throw error;
 
-        const matches = data || [];
+        devilsMatches = data || [];
 
-        const sortedMatches = [...matches].sort((a, b) =>
-            Number(a.match_number ?? a.id ?? 0) -
-            Number(b.match_number ?? b.id ?? 0)
-        );
-
-        const quarters = sortedMatches.filter(m =>
-            normalizeDevilsRound(m.round) === "cuartos"
-        );
-
-        const semis = sortedMatches.filter(m =>
-            normalizeDevilsRound(m.round) === "semifinales"
-        );
-
-        const finals = sortedMatches.filter(m =>
-            normalizeDevilsRound(m.round) === "final"
-        );
-
-        document.getElementById("devils-quarterfinals").innerHTML =
-            quarters.length
-                ? quarters.map(renderDevilsMatch).join("")
-                : '<p class="section-description">No hay partidos de cuartos registrados.</p>';
-
-        document.getElementById("devils-semifinals").innerHTML =
-            semis.length
-                ? semis.map(renderDevilsMatch).join("")
-                : '<p class="section-description">Esperando resultados de cuartos...</p>';
-
-        document.getElementById("devils-final").innerHTML =
-            finals.length
-                ? finals.map(renderDevilsMatch).join("")
-                : '<p class="section-description">Esperando resultados de semifinales...</p>';
-
-        if (!matches.length) {
-            setStatus(
-                "devils-status",
-                "La tabla está conectada, pero todavía no hay partidos registrados.",
-                ""
-            );
-        } else {
-            setStatus(
-                "devils-status",
-                `Cuadro actualizado. ${matches.length} partidos encontrados.`,
-                "success"
-            );
-        }
+        renderDevilsBracket();
 
     } catch (error) {
         console.error("Error cargando Copa Devils:", error);
