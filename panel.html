@@ -9,14 +9,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-    --bg:#080d18;
-    --sidebar:#0c1423;
-    --panel:#111c2e;
-    --panel-light:#17243a;
-    --border:#263650;
-    --blue:#3987f6;
-    --blue-light:#60a5fa;
-    --text:#f1f5f9;
+    --bg:#07112d;
+    --sidebar:#091735;
+    --panel:#101f43;
+    --panel-light:#142750;
+    --border:#263b68;
+    --blue:#70a7ff;
+    --blue-light:#9bc2ff;
+    --text:#e8efff;
     --muted:#94a3b8;
     --green:#16a34a;
     --red:#b91c1c;
@@ -351,18 +351,12 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 }
 
 .match-admin-crest{
-    width:43px;
-    height:43px;
-    flex-shrink:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:#172b46;
-    border:1px solid #354761;
-    border-radius:9px;
-    color:#93c5fd;
-    font-size:13px;
-    font-weight:900;
+    width:48px;height:48px;flex-shrink:0;object-fit:contain;
+    padding:4px;background:#fff;border:1px solid #344b79;border-radius:50%;
+}
+.match-admin-crest.fallback{
+    display:flex;align-items:center;justify-content:center;background:#172b46;
+    color:#9bc2ff;font-size:13px;font-weight:900;
 }
 
 .match-admin-team-name{
@@ -437,13 +431,14 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 }
 
 .match-admin-actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    margin-top:15px;
-    padding-top:13px;
-    border-top:1px solid #263650;
+    display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;
+    margin-top:13px;padding-top:11px;border-top:1px solid #263b68;
 }
+.match-admin-actions button{min-width:38px;min-height:34px;padding:8px 11px;border-radius:6px;font-size:11px}
+.match-action-copy{background:#203d70!important}
+.match-action-lineup{background:#263b68!important}
+.match-action-edit{background:#3978d6!important}
+.match-resolved{display:flex;align-items:center;gap:7px;margin-left:auto;color:#a8b8d7;font-size:11px;font-weight:bold}
 
 .match-admin-actions button{
     padding:9px 12px;
@@ -1466,6 +1461,7 @@ let currentUser = null;
 let isReferee = false;
 let canApprove = false;
 let currentData = null;
+let autoOpenMatchEditorId = null;
 let calendarDate = new Date();
 let mediaBackgroundImage = null;
 let currentMediaTemplate = "match";
@@ -2186,28 +2182,27 @@ function renderMatches(){
             .toUpperCase();
     }
 
-    function createTeam(name,side){
+    function createTeam(name,side,clubId){
         const team=document.createElement("div");
         team.className="match-admin-team"+(side==="away"?" away":"");
-
-        const crest=text(
-            "div",
-            initials(name),
-            "match-admin-crest"
-        );
-
-        const teamName=text(
-            "div",
-            name||"Equipo",
-            "match-admin-team-name"
-        );
-
-        if(side==="away"){
-            team.append(teamName,crest);
+        const club=(currentData.clubs||[]).find(c=>Number(c.id)===Number(clubId));
+        const logoUrl=club&&(club.logo_url||club.logo||club.image_url||club.crest_url||club.logo_path);
+        let crest;
+        if(logoUrl){
+            crest=document.createElement("img");
+            crest.className="match-admin-crest";
+            crest.src=logoUrl;
+            crest.alt=name||"Escudo";
+            crest.onerror=()=>{
+                const fallback=text("div",initials(name),"match-admin-crest fallback");
+                crest.replaceWith(fallback);
+            };
         }else{
-            team.append(crest,teamName);
+            crest=text("div",initials(name),"match-admin-crest fallback");
         }
-
+        const teamName=text("div",name||"Equipo","match-admin-team-name");
+        if(side==="away")team.append(teamName,crest);
+        else team.append(crest,teamName);
         return team;
     }
 
@@ -2245,8 +2240,8 @@ function renderMatches(){
         const main=document.createElement("div");
         main.className="match-admin-main";
 
-        const home=createTeam(match.home_name,"home");
-        const away=createTeam(match.away_name,"away");
+        const home=createTeam(match.home_name,"home",match.home_club_id);
+        const away=createTeam(match.away_name,"away",match.away_club_id);
 
         const score=document.createElement("div");
         score.className="match-admin-score";
@@ -2306,12 +2301,16 @@ function renderMatches(){
         actions.className="match-admin-actions";
 
         if(!owner&&isReferee){
-            actions.appendChild(button(
-                "Reservar partido",
-                async()=>{
-                    await perform("lock",{fixtureId:match.id});
+            actions.appendChild(button("Editar",async()=>{
+                try{
+                    await callPanel("lock",{fixtureId:match.id});
+                    autoOpenMatchEditorId=String(match.id);
+                    await refresh();
+                }catch(error){
+                    alert(error.message||"Otro árbitro ya ha reservado este partido.");
+                    await refresh();
                 }
-            ));
+            },"match-action-edit"));
         }
 
         if(owner===currentUser&&isReferee){
@@ -2721,55 +2720,24 @@ renderLineup();
                 formContainer
             );
 
-            const openEditor=button(
-                "Abrir acta",
-                ()=>{
-                    editor.classList.toggle("hidden");
-                }
-            );
-
-           actions.appendChild(openEditor);
+            const openEditor=button("Editar acta",()=>{
+                editor.classList.toggle("hidden");
+            },"match-action-edit");
+            const exportLineup=button("Exportar alineación",()=>{
+                editor.classList.remove("hidden");
+                lineupPanel.scrollIntoView({behavior:"smooth",block:"center"});
+            },"match-action-lineup");
+            actions.appendChild(exportLineup);
+            actions.appendChild(openEditor);
+            if(String(autoOpenMatchEditorId)===String(match.id)){
+                editor.classList.remove("hidden");
+                autoOpenMatchEditorId=null;
+            }
         }
 
         if(owner&&owner!==currentUser){
-            statuses.appendChild(text(
-                "span",
-                "Árbitro: "+owner,
-                "match-status-pill reserved"
-            ));
-        }
-
-        if(canApprove&&owner){
-            actions.appendChild(button(
-                "Desbloquear",
-                async()=>{
-                    if(confirm("¿Desbloquear este partido?")){
-                        await perform("unlock",{fixtureId:match.id});
-                    }
-                },
-                "danger"
-            ));
-
-            const target=document.createElement("input");
-            target.placeholder="ID Discord del árbitro";
-
-            actions.appendChild(target);
-
-            actions.appendChild(button(
-                "Reasignar",
-                async()=>{
-                    if(!target.value.trim()){
-                        alert("Introduce el ID de Discord del árbitro.");
-                        return;
-                    }
-
-                    await perform("reassign",{
-                        fixtureId:match.id,
-                        targetDiscordId:target.value.trim()
-                    });
-                },
-                "secondary"
-            ));
+            const resolved=text("span","🔒 Resuelto por otro","match-resolved");
+            actions.replaceChildren(resolved);
         }
 
         if(report&&report.status==="pending"){
@@ -2780,6 +2748,12 @@ renderLineup();
             ));
         }
 
+        if(report&&report.id&&!(owner&&owner!==currentUser)){
+            const copyActa=button("Copiar para Discord",async()=>{
+                await copySubmittedActa(report.id,"Acta preparada.");
+            },"match-action-copy");
+            actions.prepend(copyActa);
+        }
         card.append(top,main,statuses,actions);
 
 if(editor){
@@ -2860,28 +2834,11 @@ return card;
                 header.className="matchday-header";
 
                 const heading=document.createElement("div");
-
                 heading.append(
-                    text(
-                        "div",
-                        group.competition,
-                        "matchday-title"
-                    ),
-                    text(
-                        "div",
-                        group.day==="Sin jornada"
-                            ?"Partidos sin jornada"
-                            :"Jornada "+group.day,
-                        "matchday-subtitle"
-                    )
+                    text("div",String(group.day==="Sin jornada"?"PARTIDOS SIN JORNADA":"JORNADA "+group.day).toUpperCase()+" · "+group.competition.toUpperCase(),"matchday-title")
                 );
 
-                const badge=text(
-                    "span",
-                    group.matches.length+" PARTIDOS",
-                    "matchday-counter"
-                );
-
+                const badge=text("span",group.matches.length+" PARTIDOS","matchday-counter");
                 header.append(heading,badge);
                 section.appendChild(header);
 
