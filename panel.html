@@ -1188,6 +1188,13 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 @media(max-width:850px){.match-admin-body{grid-template-columns:minmax(0,1fr) 110px auto;gap:8px}.match-admin-team-name{font-size:12px}.match-admin-crest{width:38px;height:38px}}
 @media(max-width:650px){.match-admin-body{grid-template-columns:1fr;gap:8px;padding:10px 0}.match-row-meta{justify-self:start}.match-admin-actions{justify-content:flex-end;padding:8px 0 0;border-top:1px solid #263b68}}
 
+
+.match-admin-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap}
+.match-admin-actions button{width:34px;height:34px;min-width:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:transparent!important;border:1px solid transparent;border-radius:6px;color:#91baff;font-size:18px;line-height:1;box-shadow:none}
+.match-admin-actions button:hover:not(:disabled){background:#1b315d!important;border-color:#36558b;transform:none}
+.match-admin-actions button:disabled{opacity:.35;cursor:not-allowed}
+.match-admin-actions .match-resolved{font-size:11px;color:#b8c8e5;margin-left:2px}
+
 </style>
 </head>
 
@@ -2324,26 +2331,7 @@ function renderMatches(){
         const actions=document.createElement("div");
         actions.className="match-admin-actions";
 
-        if(!owner&&isReferee){
-            actions.appendChild(button("Editar",async()=>{
-                try{
-                    await callPanel("lock",{fixtureId:match.id});
-                    autoOpenMatchEditorId=String(match.id);
-                    await refresh();
-                }catch(error){
-                    alert(error.message||"Otro árbitro ya ha reservado este partido.");
-                    await refresh();
-                }
-            },"match-action-edit"));
-        }
-
         if(owner===currentUser&&isReferee){
-            actions.appendChild(text(
-                "span",
-                "Reservado por ti",
-                "match-status-pill reserved"
-            ));
-
             editor=document.createElement("div");
             editor.className="match-editor";
             editor.classList.add("hidden");
@@ -2744,17 +2732,6 @@ renderLineup();
                 formContainer
             );
 
-            const openEditor=button("✏️",()=>editor.classList.toggle("hidden"),"match-action-edit");
-            openEditor.title="Editar acta";
-            openEditor.setAttribute("aria-label","Editar acta");
-            const exportLineup=button("⚽",()=>{
-                editor.classList.remove("hidden");
-                lineupPanel.scrollIntoView({behavior:"smooth",block:"center"});
-            },"match-action-lineup");
-            exportLineup.title="Exportar alineación";
-            exportLineup.setAttribute("aria-label","Exportar alineación");
-            actions.appendChild(exportLineup);
-            actions.appendChild(openEditor);
             if(String(autoOpenMatchEditorId)===String(match.id)){
                 editor.classList.remove("hidden");
                 autoOpenMatchEditorId=null;
@@ -2774,13 +2751,61 @@ renderLineup();
             ));
         }
 
-        if(report&&report.id&&!(owner&&owner!==currentUser)){
-            const copyActa=button("📋",async()=>{
-                await copySubmittedActa(report.id,"Acta preparada.");
-            },"match-action-copy");
-            copyActa.title="Copiar para Discord";
-            copyActa.setAttribute("aria-label","Copiar para Discord");
-            actions.prepend(copyActa);
+        const copyActa=button("▢",async()=>{
+            if(report&&report.id) await copySubmittedActa(report.id,"Acta preparada.");
+        },"match-action-copy");
+        copyActa.title="Copiar para Discord";
+        copyActa.setAttribute("aria-label","Copiar para Discord");
+        copyActa.disabled=!(report&&report.id);
+        actions.appendChild(copyActa);
+
+        const exportLineup=button("▧",async()=>{
+            if(owner&&owner!==currentUser){
+                alert("Este partido está resuelto por otro árbitro.");
+                return;
+            }
+            if(!owner&&isReferee){
+                try{
+                    await callPanel("lock",{fixtureId:match.id});
+                    autoOpenMatchEditorId=String(match.id);
+                    await refresh();
+                }catch(error){
+                    alert(error.message||"Otro árbitro ya ha reservado este partido.");
+                    await refresh();
+                }
+                return;
+            }
+            if(editor){
+                editor.classList.remove("hidden");
+                editor.querySelector(".lineup-panel")?.scrollIntoView({behavior:"smooth",block:"center"});
+            }
+        },"match-action-lineup");
+        exportLineup.title="Exportar alineación";
+        exportLineup.setAttribute("aria-label","Exportar alineación");
+        actions.appendChild(exportLineup);
+
+        if(owner&&owner!==currentUser){
+            actions.appendChild(text("span","♙ Resuelto por otro","match-resolved"));
+        }else if(isReferee){
+            const openEditor=button("✎",async()=>{
+                if(owner===currentUser&&editor){
+                    editor.classList.toggle("hidden");
+                    return;
+                }
+                if(!owner){
+                    try{
+                        await callPanel("lock",{fixtureId:match.id});
+                        autoOpenMatchEditorId=String(match.id);
+                        await refresh();
+                    }catch(error){
+                        alert(error.message||"Otro árbitro ya ha reservado este partido.");
+                        await refresh();
+                    }
+                }
+            },"match-action-edit");
+            openEditor.title="Editar acta";
+            openEditor.setAttribute("aria-label","Editar acta");
+            actions.appendChild(openEditor);
         }
         const cardBody=document.createElement("div");
         cardBody.className="match-admin-body";
