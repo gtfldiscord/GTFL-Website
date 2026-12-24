@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GTFL | Competiciones</title>
+
 <style>
 * {
     margin: 0;
@@ -22,7 +23,7 @@ body {
 
 .main-header {
     width: 100%;
-    min-height: 60px;
+    min-height: 70px;
     padding: 0 5%;
     display: flex;
     align-items: center;
@@ -35,7 +36,9 @@ body {
 .brand {
     display: flex;
     align-items: center;
+    gap: 11px;
     flex-shrink: 0;
+    text-decoration: none;
 }
 
 .brand img {
@@ -44,12 +47,34 @@ body {
     object-fit: contain;
 }
 
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand-title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.brand-subtitle {
+    color: #8fa4ca;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
 .main-nav {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 27px;
-    height: 60px;
+    height: 70px;
 }
 
 .main-nav a {
@@ -242,6 +267,7 @@ body {
     border-radius: 5px;
     font-size: 12px;
     color: #a9bad9;
+    overflow-wrap: anywhere;
 }
 
 .status-message.error {
@@ -675,6 +701,20 @@ tbody tr:hover {
     }
 }
 
+@media(max-width:600px) {
+    .page {
+        padding: 20px 12px 40px;
+    }
+
+    .brand-title {
+        font-size: 12px;
+    }
+
+    .brand-subtitle {
+        font-size: 7px;
+    }
+}
+
 @media(max-width:500px) {
     .brand img {
         width: 40px;
@@ -694,12 +734,6 @@ tbody tr:hover {
         padding: 10px;
     }
 }
-
-@media(max-width:600px) {
-    .page {
-        padding: 20px 12px 40px;
-    }
-}
 </style>
 </head>
 
@@ -707,7 +741,11 @@ tbody tr:hover {
 
 <header class="main-header">
     <a href="index.html" class="brand">
-        <img src="logo.png" alt="GTFL">
+        <img src="logo-transparente.png" alt="GTFL">
+        <span class="brand-text">
+            <span class="brand-title">GLORY TOUCH</span>
+            <span class="brand-subtitle">FOOTBALL LEAGUE</span>
+        </span>
     </a>
 
     <nav class="main-nav">
@@ -758,6 +796,8 @@ tbody tr:hover {
         </div>
 
     </div>
+
+    <!-- COPA GTFL -->
 
     <div id="copa-gtfl" class="competition-content active">
 
@@ -836,6 +876,8 @@ tbody tr:hover {
 
     </div>
 
+    <!-- COPA DEVILS -->
+
     <div id="copa-devils" class="competition-content">
 
         <div class="devils-header">
@@ -870,6 +912,8 @@ tbody tr:hover {
         </div>
 
     </div>
+
+    <!-- RECOPA GTFL -->
 
     <div id="recopa-gtfl" class="competition-content">
         <div class="pending">
@@ -1068,16 +1112,12 @@ async function loadLeague() {
                 .select("*")
         ]);
 
-        /* LAS ESTADÍSTICAS NO DEBEN BLOQUEAR LA CLASIFICACIÓN */
-
         events = eventRes.error ? [] : (eventRes.data || []);
         players = playerRes.error ? [] : (playerRes.data || []);
 
         renderStandings();
         renderFixtures();
         renderStatistics();
-
-        await loadCopaDevils();
 
         setStatus(
             "standings-status",
@@ -1161,12 +1201,8 @@ function renderStandings() {
         home.gf += hs;
         away.gf += as;
 
-        /* 3 GOLES EN CONTRA PARA CADA EQUIPO SANCIONADO */
-
         home.ga += r.fft_home === true ? 3 : as;
         away.ga += r.fft_away === true ? 3 : hs;
-
-        /* DOBLE FFT: AMBOS PIERDEN Y NO SUMAN PUNTOS DE EMPATE */
 
         if (r.fft_home === true && r.fft_away === true) {
             home.lost++;
@@ -1195,8 +1231,6 @@ function renderStandings() {
                 home.points++;
                 away.points++;
             }
-
-            /* RESTAR UN PUNTO AL SANCIONADO */
 
             if (r.fft_home === true) {
                 home.sanctions++;
@@ -1383,8 +1417,6 @@ function renderStatistics() {
     document.getElementById("assists-stat").textContent = ranking(assists);
     document.getElementById("cards-stat").textContent = ranking(cards);
 
-    /* PORTERÍAS A CERO */
-
     const cleanMap = new Map();
 
     fixtures.forEach(f => {
@@ -1392,8 +1424,6 @@ function renderStatistics() {
         if (!r) return;
 
         const score = getOfficialScore(r);
-
-        /* EL EQUIPO SANCIONADO NO PUEDE CONSEGUIR PORTERÍA A CERO */
 
         if (!r.fft_home && score.away === 0) {
             cleanMap.set(
@@ -1424,6 +1454,38 @@ function renderStatistics() {
 
 /* COPA DEVILS */
 
+function normalizeDevilsRound(value) {
+    const round = String(value || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[_-]/g, " ")
+        .replace(/\s+/g, " ");
+
+    if (
+        round.includes("cuarto") ||
+        round.includes("quarter")
+    ) {
+        return "cuartos";
+    }
+
+    if (
+        round.includes("semi")
+    ) {
+        return "semifinales";
+    }
+
+    if (
+        round === "final" ||
+        round.includes("final")
+    ) {
+        return "final";
+    }
+
+    return round;
+}
+
 function renderDevilsMatch(match) {
     const home = findClub(match.home_club_id);
     const away = findClub(match.away_club_id);
@@ -1444,9 +1506,13 @@ function renderDevilsMatch(match) {
 
     return `
         <div class="devils-match">
+            <div class="devils-match-number">
+                PARTIDO ${escapeHTML(match.match_number ?? match.id ?? "")}
+            </div>
+
             <div class="devils-team ${homeWinner ? "winner" : ""} ${!home ? "pending-team" : ""}">
                 <div class="devils-team-info">
-                    <img src="${homeLogo}" alt="">
+                    <img src="${escapeHTML(homeLogo)}" alt="">
                     <span class="devils-team-name">${escapeHTML(homeName)}</span>
                 </div>
                 <span class="devils-score">${played ? escapeHTML(match.home_score) : "-"}</span>
@@ -1454,7 +1520,7 @@ function renderDevilsMatch(match) {
 
             <div class="devils-team ${awayWinner ? "winner" : ""} ${!away ? "pending-team" : ""}">
                 <div class="devils-team-info">
-                    <img src="${awayLogo}" alt="">
+                    <img src="${escapeHTML(awayLogo)}" alt="">
                     <span class="devils-team-name">${escapeHTML(awayName)}</span>
                 </div>
                 <span class="devils-score">${played ? escapeHTML(match.away_score) : "-"}</span>
@@ -1468,56 +1534,87 @@ function renderDevilsMatch(match) {
 }
 
 async function loadCopaDevils() {
+    const status = document.getElementById("devils-status");
+
+    if (status) {
+        setStatus("devils-status", "Cargando eliminatorias...");
+    }
+
     try {
+        /*
+         * Se consulta la tabla completa para evitar que una columna
+         * opcional o un campo añadido posteriormente rompa el cuadro.
+         * El orden se realiza después en JavaScript.
+         */
+
         const { data, error } = await supabase
             .from("copa_devils_matches")
-            .select(`
-                id,
-                round,
-                match_number,
-                home_club_id,
-                away_club_id,
-                home_score,
-                away_score,
-                played,
-                updated_at
-            `)
-            .order("match_number", { ascending: true });
+            .select("*");
 
         if (error) throw error;
 
         const matches = data || [];
 
-        const quarters = matches
-            .filter(m => m.round === "cuartos")
-            .sort((a, b) => a.match_number - b.match_number);
+        const sortedMatches = [...matches].sort((a, b) =>
+            Number(a.match_number ?? a.id ?? 0) -
+            Number(b.match_number ?? b.id ?? 0)
+        );
 
-        const semis = matches
-            .filter(m => m.round === "semifinales")
-            .sort((a, b) => a.match_number - b.match_number);
+        const quarters = sortedMatches.filter(m =>
+            normalizeDevilsRound(m.round) === "cuartos"
+        );
 
-        const final = matches.filter(m => m.round === "final");
+        const semis = sortedMatches.filter(m =>
+            normalizeDevilsRound(m.round) === "semifinales"
+        );
+
+        const finals = sortedMatches.filter(m =>
+            normalizeDevilsRound(m.round) === "final"
+        );
 
         document.getElementById("devils-quarterfinals").innerHTML =
             quarters.length
                 ? quarters.map(renderDevilsMatch).join("")
-                : "<p>No hay partidos registrados.</p>";
+                : '<p class="section-description">No hay partidos de cuartos registrados.</p>';
 
         document.getElementById("devils-semifinals").innerHTML =
             semis.length
                 ? semis.map(renderDevilsMatch).join("")
-                : "<p>Esperando resultados de cuartos...</p>";
+                : '<p class="section-description">Esperando resultados de cuartos...</p>';
 
         document.getElementById("devils-final").innerHTML =
-            final.length
-                ? final.map(renderDevilsMatch).join("")
-                : "<p>Esperando resultados de semifinales...</p>";
+            finals.length
+                ? finals.map(renderDevilsMatch).join("")
+                : '<p class="section-description">Esperando resultados de semifinales...</p>';
 
-        setStatus("devils-status", "Cuadro actualizado.", "success");
+        if (!matches.length) {
+            setStatus(
+                "devils-status",
+                "La tabla está conectada, pero todavía no hay partidos registrados.",
+                ""
+            );
+        } else {
+            setStatus(
+                "devils-status",
+                `Cuadro actualizado. ${matches.length} partidos encontrados.`,
+                "success"
+            );
+        }
 
     } catch (error) {
         console.error("Error cargando Copa Devils:", error);
-        setStatus("devils-status", "No se pudo cargar el cuadro de Copa Devils.", "error");
+
+        const message = error?.message || "Error desconocido.";
+
+        setStatus(
+            "devils-status",
+            "Error al cargar Copa Devils: " + message,
+            "error"
+        );
+
+        document.getElementById("devils-quarterfinals").innerHTML = "";
+        document.getElementById("devils-semifinals").innerHTML = "";
+        document.getElementById("devils-final").innerHTML = "";
     }
 }
 
@@ -1530,7 +1627,11 @@ window.selectCompetition = function(id, button) {
     document.querySelectorAll(".competition")
         .forEach(x => x.classList.remove("active"));
 
-    document.getElementById(id).classList.add("active");
+    const content = document.getElementById(id);
+
+    if (!content) return;
+
+    content.classList.add("active");
     button.classList.add("active");
 
     if (id === "copa-devils") {
@@ -1543,13 +1644,19 @@ window.selectCompetition = function(id, button) {
 window.showTab = function(id, button) {
     const parent = button.closest(".competition-content");
 
+    if (!parent) return;
+
     parent.querySelectorAll(".section")
         .forEach(x => x.classList.remove("active"));
 
     parent.querySelectorAll(".tab")
         .forEach(x => x.classList.remove("active"));
 
-    document.getElementById(id).classList.add("active");
+    const section = parent.querySelector("#" + id);
+
+    if (!section) return;
+
+    section.classList.add("active");
     button.classList.add("active");
 };
 
