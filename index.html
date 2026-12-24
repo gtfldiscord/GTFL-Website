@@ -1,211 +1,423 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>GTFL | Glory Touch Football League</title>
+<title>GTFL | Glory Touch Football League</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            min-height: 100vh;
-            font-family: Arial, Helvetica, sans-serif;
-            color: white;
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #eef3ff;
+    background: #080f20;
+}
 
-            background:
-                linear-gradient(
-                    rgba(0, 0, 0, 0.55),
-                    rgba(0, 0, 0, 0.78)
-                ),
-                url("background.jpg") center center / cover fixed no-repeat;
-        }
+/* NAVEGACIÓN */
 
-        .page {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 45px 20px;
-        }
+.main-header {
+    width: 100%;
+    min-height: 76px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: #070d20;
+    border-bottom: 1px solid #263858;
+    position: relative;
+    z-index: 10;
+}
 
-        .logo {
-            width: 190px;
-            max-width: 70%;
-            height: auto;
-            margin-bottom: 18px;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
 
-        .title {
-            font-size: 46px;
-            font-weight: 800;
-            letter-spacing: 5px;
-            text-align: center;
-        }
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
 
-        .subtitle {
-            margin-top: 10px;
-            font-size: 15px;
-            letter-spacing: 2px;
-            opacity: 0.7;
-            text-align: center;
-        }
+.brand span {
+    color: white;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
 
-        .navigation {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 14px;
-            margin-top: 50px;
-            max-width: 900px;
-        }
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    height: 76px;
+}
 
-        .nav-button {
-            min-width: 170px;
-            padding: 17px 25px;
+.main-nav a {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    color: #dce5f5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
 
-            color: white;
-            text-decoration: none;
-            text-align: center;
+.main-nav a:hover,
+.main-nav a.active {
+    color: white;
+}
 
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
+.main-nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #78aaff;
+}
 
-            background: rgba(255, 255, 255, 0.09);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 10px;
+.discord-button {
+    padding: 13px 18px;
+    border: 1px solid #8794b2;
+    border-radius: 3px;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
 
-            backdrop-filter: blur(10px);
+.discord-button:hover {
+    background: #172746;
+}
 
-            transition:
-                transform 0.2s ease,
-                background 0.2s ease,
-                border-color 0.2s ease;
-        }
+/* PORTADA */
 
-        .nav-button:hover {
-            transform: translateY(-4px);
-            background: rgba(255, 255, 255, 0.17);
-            border-color: rgba(255, 255, 255, 0.4);
-        }
+.hero {
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 70px 8%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 13, 35, .97) 0%,
+            rgba(5, 13, 35, .88) 45%,
+            rgba(5, 13, 35, .55) 100%
+        ),
+        url("background.jpg") center center / cover no-repeat;
+}
 
-        .info {
-            margin-top: 65px;
-            max-width: 650px;
-            text-align: center;
+.hero-content {
+    width: 55%;
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+}
 
-            padding: 25px;
+.hero-eyebrow {
+    color: #78aaff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
 
-            background: rgba(0, 0, 0, 0.28);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 12px;
+.hero-title {
+    font-size: clamp(42px, 5.5vw, 76px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
 
-            backdrop-filter: blur(8px);
-        }
+.hero-title span {
+    display: block;
+    color: #78aaff;
+    font-style: italic;
+}
 
-        .info h2 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
+.hero-description {
+    max-width: 540px;
+    margin-top: 25px;
+    color: #d0daec;
+    font-size: 16px;
+    line-height: 1.8;
+}
 
-        .info p {
-            font-size: 14px;
-            line-height: 1.7;
-            opacity: 0.75;
-        }
+.hero-highlight {
+    margin-top: 22px;
+    font-size: 21px;
+    font-weight: 800;
+}
 
-        .footer {
-            margin-top: auto;
-            padding-top: 70px;
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 32px;
+}
 
-            font-size: 12px;
-            letter-spacing: 1px;
-            opacity: 0.45;
+.hero-button {
+    min-width: 165px;
+    padding: 15px 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    border: 1px solid #8794b2;
+    border-radius: 3px;
+    color: white;
+    transition: .2s;
+}
 
-            text-align: center;
-        }
+.hero-button.primary {
+    color: #071126;
+    background: #eef3ff;
+    border-color: #eef3ff;
+}
 
-        @media (max-width: 600px) {
+.hero-button:hover {
+    transform: translateY(-3px);
+    background: #78aaff;
+    border-color: #78aaff;
+    color: #071126;
+}
 
-            .page {
-                padding: 35px 15px;
-            }
+/* ESCUDO */
 
-            .logo {
-                width: 145px;
-            }
+.hero-emblem {
+    width: 42%;
+    max-width: 550px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+}
 
-            .title {
-                font-size: 32px;
-                letter-spacing: 3px;
-            }
+.hero-emblem img {
+    width: 100%;
+    max-height: 570px;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, .6));
+}
 
-            .subtitle {
-                font-size: 12px;
-            }
+/* PIE */
 
-            .navigation {
-                width: 100%;
-                margin-top: 35px;
-            }
+.footer {
+    position: absolute;
+    bottom: 20px;
+    left: 8%;
+    color: #8295bd;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
 
-            .nav-button {
-                width: 90%;
-                max-width: 320px;
-            }
+/* MÓVIL */
 
-            .info {
-                margin-top: 45px;
-            }
-        }
-    </style>
+@media(max-width: 1000px) {
+    .main-header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 12px 20px;
+        gap: 12px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        height: 45px;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 25px;
+    }
+
+    .main-nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: calc(100vh - 130px);
+        padding: 60px 6%;
+    }
+
+    .hero-content {
+        width: 65%;
+    }
+
+    .hero-emblem {
+        width: 38%;
+        right: 2%;
+    }
+}
+
+@media(max-width: 650px) {
+    .brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand span {
+        font-size: 20px;
+    }
+
+    .discord-button {
+        font-size: 9px;
+        padding: 11px;
+    }
+
+    .hero {
+        min-height: 850px;
+        align-items: flex-start;
+        padding: 65px 25px 100px;
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-title {
+        font-size: 43px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-highlight {
+        font-size: 17px;
+    }
+
+    .hero-emblem {
+        position: relative;
+        width: 75%;
+        max-width: 300px;
+        right: auto;
+        top: auto;
+        transform: none;
+        margin: 35px auto 0;
+    }
+
+    .hero {
+        display: block;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-button {
+        width: 100%;
+    }
+
+    .footer {
+        left: 0;
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <main class="page">
+<header class="main-header">
 
-        <img
-            src="logo.png"
-            class="logo"
-            alt="GTFL Logo"
-        >
+    <a href="index.html" class="brand">
+       <img src="logo-transparente.png" alt="Escudo GTFL">
+        <span>GTFL</span>
+    </a>
 
-        <h1 class="title">GTFL</h1>
+    <nav class="main-nav">
+        <a href="index.html" class="active">INICIO</a>
+        <a href="noticias.html">NOTICIAS</a>
+        <a href="liga.html">LIGA</a>
+        <a href="squadsheets.html">SQUADSHEETS</a>
+        <a href="reglamento.html">REGLAMENTO</a>
+    </nav>
 
-        <p class="subtitle">
+    <a href="https://discord.gg/dz94xTadxc"
+       class="discord-button"
+       target="_blank"
+       rel="noopener noreferrer">
+        NUESTRO DISCORD
+    </a>
+
+</header>
+
+<main class="hero">
+
+    <section class="hero-content">
+
+        <div class="hero-eyebrow">
             GLORY TOUCH FOOTBALL LEAGUE
+        </div>
+
+        <h1 class="hero-title">
+            Glory Touch
+            <span>Football League</span>
+        </h1>
+
+        <p class="hero-description">
+            Bienvenido a la página oficial de GTFL.
+            Sigue las competiciones, consulta los resultados,
+            descubre los clubes y mantente al día con todas
+            las novedades de nuestra liga.
         </p>
 
-        <nav class="navigation">
-            <a href="rules.html" class="nav-button">RULES</a>
-            <a href="liga.html" class="nav-button">LIGA</a>
-            <a href="squads.html" class="nav-button">SQUADS</a>
-        </nav>
+        <h2 class="hero-highlight">
+            La competición empieza aquí.
+        </h2>
 
-        <section class="info">
+        <div class="hero-buttons">
+            <a href="liga.html" class="hero-button primary">
+                VER COMPETICIONES
+            </a>
 
-            <h2>Official GTFL Website</h2>
+            <a href="https://discord.gg/dz94xTadxc"
+               class="hero-button"
+               target="_blank"
+               rel="noopener noreferrer">
+                UNIRSE A DISCORD
+            </a>
+        </div>
 
-            <p>
-                Bienvenido a la web oficial de GTFL aquí podrás ver cosas importantes.
-                Información oficial, fixtures, las reglas entre otras.
-            </p>
+    </section>
 
-        </section>
+    <div class="hero-emblem">
+       <img src="logo-transparente.png" alt="Escudo GTFL">
+    </div>
 
-        <footer class="footer">
-            GTFL — GLORY TOUCH FOOTBALL LEAGUE
-        </footer>
+    <footer class="footer">
+        GTFL · GLORY TOUCH FOOTBALL LEAGUE
+    </footer>
 
-    </main>
+</main>
 
 </body>
 </html>
