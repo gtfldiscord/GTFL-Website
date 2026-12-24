@@ -2028,7 +2028,7 @@ function renderMatches(){
         const report=getReport(match);
         const status=getMatchStatus(match,report);
         const owner=match.locked_by_discord_id;
-
+        let editor=null;
         // CABECERA
 
         const top=document.createElement("div");
@@ -2131,7 +2131,7 @@ function renderMatches(){
                 "match-status-pill reserved"
             ));
 
-            const editor=document.createElement("div");
+            editor=document.createElement("div");
             editor.className="match-editor";
             editor.classList.add("hidden");
 
@@ -2296,8 +2296,7 @@ function renderMatches(){
                 }
             );
 
-            actions.appendChild(openEditor);
-            card.appendChild(editor);
+           actions.appendChild(openEditor);
         }
 
         if(owner&&owner!==currentUser){
@@ -2351,11 +2350,11 @@ function renderMatches(){
 
         card.append(top,main,statuses,actions);
 
-        if(owner===currentUser&&isReferee){
-            card.appendChild(editor);
-        }
+if(editor){
+    card.appendChild(editor);
+}
 
-        return card;
+return card;
     }
 
     function applyFilters(){
