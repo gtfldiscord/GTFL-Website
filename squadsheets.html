@@ -1367,7 +1367,7 @@ async function loadSquads(){
 
         console.log("GTFL clubes:",data.clubs);
         console.log("GTFL jugadores:",data.players);
-
+       console.log("DATOS COMPLETOS JUGADOR:", JSON.stringify(data.players[0], null, 2));
         renderClubs();
 
         $("status").textContent = data.clubs.length
