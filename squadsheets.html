@@ -912,27 +912,37 @@ async function getRobloxAvatarUrl(id){
 
 /* MOSTRAR AVATAR */
 
-function loadRobloxAvatar(player,image){
+async function loadRobloxAvatar(player,image){
 
-    const imageUrl =
-        player.robloxAvatarUrl ||
-        player.roblox_avatar_url;
+    if(!image || !image.isConnected) return;
 
-    /* El elemento siempre permanece visible. */
     image.style.display = "block";
 
     image.onerror = ()=>{
         image.removeAttribute("src");
-        image.style.display = "block";
     };
 
-    if(!imageUrl || !image.isConnected){
+    let imageUrl =
+        player.robloxAvatarUrl ||
+        player.roblox_avatar_url;
+
+    if(!imageUrl){
+
+        const robloxId =
+            player.robloxId ||
+            player.roblox_id;
+
+        if(robloxId){
+            imageUrl = await getRobloxAvatarUrl(robloxId);
+        }
+    }
+
+    if(!image.isConnected || !imageUrl){
         return;
     }
 
     image.src = imageUrl;
 }
-
 /* CLUBES Y ROLES */
 
 function clubFor(id){
