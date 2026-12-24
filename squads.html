@@ -1,185 +1,433 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GTFL | Squads</title>
+<title>GTFL | Squadsheets</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
 body{
   min-height:100vh;
   background:
-    linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.88)),
+    linear-gradient(rgba(0,0,0,.76),rgba(0,0,0,.90)),
     url("background.jpg") center/cover fixed;
   color:#fff;
   font-family:Arial,Helvetica,sans-serif;
 }
-header{
-  text-align:center;
-  padding:35px 15px 25px;
+
+/* HEADER */
+
+.main-header{
+  min-height:82px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  background:rgba(8,13,23,.96);
+  border-bottom:1px solid rgba(255,255,255,.09);
 }
-header img{width:105px;margin-bottom:12px}
-header h1{font-size:35px;letter-spacing:4px}
-header p{color:#9ca3af;margin-top:8px;letter-spacing:2px;font-size:12px}
-.back{
-  display:inline-block;
-  margin-top:20px;
-  color:#93c5fd;
+
+.brand img{
+  width:58px;
+  height:58px;
+  object-fit:contain;
+  display:block;
+}
+
+.main-nav{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  height:82px;
+}
+
+.main-nav a{
+  height:100%;
+  display:flex;
+  align-items:center;
+  color:#aab3c2;
   text-decoration:none;
-  font-size:13px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+  border-bottom:2px solid transparent;
+  transition:.2s;
+  white-space:nowrap;
 }
-main{max-width:1100px;margin:auto;padding:15px}
-#status{text-align:center;color:#9ca3af;padding:20px}
+
+.main-nav a:hover,
+.main-nav a.active{
+  color:white;
+  border-bottom-color:#60a5fa;
+}
+
+.discord-button{
+  padding:11px 17px;
+  background:#2563eb;
+  border-radius:5px;
+  color:white;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+
+.discord-button:hover{
+  background:#1d4ed8;
+}
+
+/* TÍTULO */
+
+.page-heading{
+  max-width:1100px;
+  margin:45px auto 25px;
+  padding:0 15px;
+}
+
+.page-heading h1{
+  font-size:30px;
+  letter-spacing:2px;
+}
+
+.page-heading p{
+  margin-top:9px;
+  color:#8995a8;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+/* CONTENIDO */
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:15px;
+}
+
+#status{
+  text-align:center;
+  color:#9ca3af;
+  padding:20px;
+}
+
 .clubs{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
+  gap:20px;
 }
+
 .club{
-  background:rgba(15,23,42,.92);
+  background:rgba(13,20,33,.96);
   border:1px solid #29364b;
-  border-radius:13px;
-  padding:18px;
+  border-radius:8px;
+  padding:20px;
   min-width:0;
+  transition:border-color .2s;
 }
+
+.club:hover{
+  border-color:#526987;
+}
+
 .club-header{
   display:flex;
   align-items:center;
-  gap:12px;
-  padding-bottom:14px;
-  border-bottom:1px solid #334155;
+  gap:13px;
+  padding-bottom:16px;
+  border-bottom:1px solid #344256;
   margin-bottom:15px;
 }
+
 .club-logo{
-  width:48px;height:48px;
+  width:52px;
+  height:52px;
   object-fit:contain;
 }
-.club-header h2{font-size:19px}
-.group{margin-top:17px}
+
+.club-header h2{
+  font-size:18px;
+  letter-spacing:.5px;
+}
+
+.group{
+  margin-top:19px;
+}
+
 .group h3{
-  color:#93c5fd;
-  font-size:12px;
-  letter-spacing:1.5px;
+  color:#8dbbfa;
+  font-size:11px;
+  letter-spacing:1.7px;
   text-transform:uppercase;
-  padding-bottom:8px;
+  padding-bottom:9px;
   border-bottom:1px solid #263449;
   margin-bottom:9px;
 }
+
 .player{
   display:flex;
   align-items:center;
-  gap:11px;
+  gap:12px;
   width:100%;
-  padding:9px;
+  padding:10px;
   border:0;
-  border-radius:8px;
+  border-radius:5px;
   background:transparent;
   color:white;
   text-align:left;
   cursor:pointer;
+  transition:background .2s;
 }
-.player:hover{background:#1e293b}
+
+.player:hover{
+  background:rgba(96,165,250,.10);
+}
+
 .avatar{
-  width:42px;height:42px;
+  width:44px;
+  height:44px;
   border-radius:50%;
   object-fit:cover;
   background:#263449;
+  border:1px solid #344256;
   flex-shrink:0;
 }
-.player-name{font-size:14px;font-weight:bold}
-.player-sub{font-size:11px;color:#94a3b8;margin-top:4px}
-.empty{font-size:12px;color:#64748b;padding:7px}
+
+.player-name{
+  font-size:13px;
+  font-weight:bold;
+}
+
+.player-sub{
+  font-size:11px;
+  color:#8995a8;
+  margin-top:4px;
+}
+
+.empty{
+  font-size:12px;
+  color:#64748b;
+  padding:9px;
+}
+
+/* PERFIL */
+
 .modal{
   display:none;
   position:fixed;
   inset:0;
   z-index:10;
-  background:rgba(0,0,0,.82);
+  background:rgba(0,0,0,.86);
   padding:20px;
   overflow-y:auto;
   align-items:center;
   justify-content:center;
 }
-.modal.open{display:flex}
+
+.modal.open{
+  display:flex;
+}
+
 .profile{
   width:100%;
   max-width:470px;
   background:#111827;
   border:1px solid #334155;
-  border-radius:15px;
+  border-radius:12px;
   padding:24px;
   position:relative;
   text-align:center;
 }
+
 .close{
   position:absolute;
-  right:13px;top:12px;
+  right:13px;
+  top:12px;
   background:#273449;
-  color:white;border:0;
-  border-radius:7px;
+  color:white;
+  border:0;
+  border-radius:5px;
   padding:8px 11px;
   cursor:pointer;
 }
+
 .profile-avatar{
-  width:105px;height:105px;
+  width:105px;
+  height:105px;
   border-radius:50%;
   object-fit:cover;
   background:#263449;
   margin:12px auto;
   display:block;
 }
-.profile h2{font-size:22px;margin-top:8px}
-.profile-role{color:#93c5fd;font-size:13px;margin-top:7px}
-.profile-club{color:#9ca3af;font-size:13px;margin-top:5px}
+
+.profile h2{
+  font-size:22px;
+  margin-top:8px;
+}
+
+.profile-role{
+  color:#93c5fd;
+  font-size:13px;
+  margin-top:7px;
+}
+
+.profile-club{
+  color:#9ca3af;
+  font-size:13px;
+  margin-top:5px;
+}
+
 .stats{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
   margin:22px 0;
 }
+
 .stat{
   background:#1e293b;
   padding:15px;
-  border-radius:9px;
+  border-radius:7px;
 }
-.stat strong{display:block;font-size:25px;color:#93c5fd}
-.stat span{font-size:11px;color:#9ca3af}
-.history{text-align:left;margin-top:15px}
-.history h3{font-size:13px;margin-bottom:10px;color:#93c5fd}
+
+.stat strong{
+  display:block;
+  font-size:25px;
+  color:#93c5fd;
+}
+
+.stat span{
+  font-size:11px;
+  color:#9ca3af;
+}
+
+.history{
+  text-align:left;
+  margin-top:15px;
+}
+
+.history h3{
+  font-size:13px;
+  margin-bottom:10px;
+  color:#93c5fd;
+}
+
 .history-item{
-  padding:8px 0;
+  padding:9px 0;
   border-bottom:1px solid #263449;
   font-size:13px;
   color:#cbd5e1;
 }
-.links{display:flex;gap:10px;margin-top:18px}
+
+.links{
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+}
+
 .links a{
   flex:1;
   padding:11px;
-  border-radius:8px;
+  border-radius:5px;
   background:#263449;
   color:white;
   text-decoration:none;
   font-size:12px;
 }
-.links a:hover{background:#334155}
-.error{color:#fca5a5;text-align:center;padding:20px}
+
+.links a:hover{
+  background:#334155;
+}
+
+.error{
+  color:#fca5a5;
+  text-align:center;
+  padding:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+  .main-header{
+    min-height:75px;
+    padding:12px 4%;
+    flex-wrap:wrap;
+  }
+
+  .main-nav{
+    order:3;
+    width:100%;
+    justify-content:center;
+    gap:17px;
+    overflow-x:auto;
+    height:40px;
+  }
+
+  .main-nav a{
+    font-size:10px;
+  }
+}
+
 @media(max-width:700px){
-  .clubs{grid-template-columns:1fr}
-  header h1{font-size:29px}
+  .clubs{
+    grid-template-columns:1fr;
+  }
+
+  .page-heading h1{
+    font-size:26px;
+  }
+}
+
+@media(max-width:500px){
+  .main-nav{
+    justify-content:flex-start;
+  }
+
+  .main-nav a{
+    white-space:nowrap;
+  }
+
+  .page-heading{
+    margin-top:32px;
+  }
+
+  .page-heading h1{
+    font-size:24px;
+  }
 }
 </style>
 </head>
 
 <body>
-<header>
-  <img src="logo.png" alt="GTFL">
-  <h1>GTFL SQUADS</h1>
-  <p>GLORY TOUCH FOOTBALL LEAGUE</p>
-  <a class="back" href="index.html">← VOLVER A LA WEB PRINCIPAL</a>
+
+<header class="main-header">
+  <a href="index.html" class="brand">
+    <img src="logo-transparente.png" alt="GTFL">
+  </a>
+
+  <nav class="main-nav">
+    <a href="index.html">INICIO</a>
+    <a href="noticias.html">NOTICIAS</a>
+    <a href="liga.html">LIGA</a>
+    <a href="squadsheets.html" class="active">SQUADSHEETS</a>
+    <a href="reglamento.html">REGLAMENTO</a>
+  </nav>
+
+  <a href="https://discord.gg/" class="discord-button">DISCORD</a>
 </header>
+
+<section class="page-heading">
+  <h1>SQUADSHEETS</h1>
+  <p>GLORY TOUCH FOOTBALL LEAGUE · TEMPORADA 1</p>
+</section>
 
 <main>
   <div id="status">Cargando plantillas...</div>
@@ -330,8 +578,6 @@ function renderPlayer(player){
 
   const discord=player.discordName || player.discordUsername || player.name || "";
 
-  // El nombre de Discord ya contiene el usuario de Roblox entre paréntesis.
-  // Por eso no lo volvemos a añadir.
   details.innerHTML=`
     <div class="player-name">${safe(discord)}</div>
     <div class="player-sub">${safe(player.role || "Jugador")}</div>
@@ -545,5 +791,6 @@ async function loadSquads(){
 
 loadSquads();
 </script>
+
 </body>
 </html>
