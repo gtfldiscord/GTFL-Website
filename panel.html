@@ -331,6 +331,9 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
     font-size:11px;
 }
 
+ .match-admin-body{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:22px;
+}
 .match-admin-main{
     display:grid;
     grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr);
@@ -378,14 +381,10 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
     letter-spacing:1px;
 }
 
-.match-admin-score span{
-    display:block;
-    margin-top:4px;
-    color:#64748b;
-    font-size:9px;
-    font-weight:bold;
-    letter-spacing:1px;
-}
+.match-admin-score span{display:block;margin-top:5px;color:#64748b;font-size:10px;font-weight:900;letter-spacing:1px}
+.match-admin-score .match-state-played{color:#4ade80}
+.match-admin-score .match-state-fft{color:#f87171}
+.match-admin-score .match-date-under{margin-top:7px;color:#94a3b8;font-size:10px;font-weight:500;letter-spacing:0}
 
 .match-admin-status{
     display:flex;
@@ -430,11 +429,8 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
     color:#93c5fd;
 }
 
-.match-admin-actions{
-    display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;
-    margin-top:13px;padding-top:11px;border-top:1px solid #263b68;
-}
-.match-admin-actions button{min-width:38px;min-height:34px;padding:8px 11px;border-radius:6px;font-size:11px}
+.match-admin-actions{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:7px;margin:0;padding:0 0 0 18px;border:0;border-left:1px solid #263b68}
+.match-admin-actions button{min-width:38px;width:38px;height:38px;padding:8px;border-radius:7px;font-size:16px}
 .match-action-copy{background:#203d70!important}
 .match-action-lineup{background:#263b68!important}
 .match-action-edit{background:#3978d6!important}
@@ -528,6 +524,8 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 }
 
 @media(max-width:650px){
+    .match-admin-body{grid-template-columns:1fr;gap:12px}
+    .match-admin-actions{justify-content:flex-end;padding:10px 0 0;border-left:0;border-top:1px solid #263b68}
     .match-admin-main{
         grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr);
         gap:5px;
@@ -2247,22 +2245,15 @@ function renderMatches(){
         score.className="match-admin-score";
 
         if(report){
-            score.appendChild(text(
-                "strong",
-                report.home_score+" - "+report.away_score
-            ));
-            score.appendChild(text(
-                "span",
-                report.is_reverted===true
-                    ?"REVERTIDO"
-                    :report.status==="approved"
-                        ?"RESULTADO"
-                        :"PENDIENTE"
-            ));
+            score.appendChild(text("strong",report.home_score+" - "+report.away_score));
+            const isFft=!!(report.fft_home||report.fft_away);
+            const state=report.is_reverted===true?"REVERTIDO":isFft?"FFT":report.status==="approved"?"JUGADO":"PENDIENTE";
+            score.appendChild(text("span",state,isFft?"match-state-fft":report.status==="approved"?"match-state-played":""));
         }else{
             score.appendChild(text("strong","VS"));
             score.appendChild(text("span","POR JUGAR"));
         }
+        score.appendChild(text("span",match.match_date?String(match.match_date).slice(0,10):"Fecha pendiente","match-date-under"));
 
         main.append(home,score,away);
 
@@ -2720,13 +2711,15 @@ renderLineup();
                 formContainer
             );
 
-            const openEditor=button("Editar acta",()=>{
-                editor.classList.toggle("hidden");
-            },"match-action-edit");
-            const exportLineup=button("Exportar alineación",()=>{
+            const openEditor=button("✏️",()=>editor.classList.toggle("hidden"),"match-action-edit");
+            openEditor.title="Editar acta";
+            openEditor.setAttribute("aria-label","Editar acta");
+            const exportLineup=button("⚽",()=>{
                 editor.classList.remove("hidden");
                 lineupPanel.scrollIntoView({behavior:"smooth",block:"center"});
             },"match-action-lineup");
+            exportLineup.title="Exportar alineación";
+            exportLineup.setAttribute("aria-label","Exportar alineación");
             actions.appendChild(exportLineup);
             actions.appendChild(openEditor);
             if(String(autoOpenMatchEditorId)===String(match.id)){
@@ -2749,12 +2742,17 @@ renderLineup();
         }
 
         if(report&&report.id&&!(owner&&owner!==currentUser)){
-            const copyActa=button("Copiar para Discord",async()=>{
+            const copyActa=button("📋",async()=>{
                 await copySubmittedActa(report.id,"Acta preparada.");
             },"match-action-copy");
+            copyActa.title="Copiar para Discord";
+            copyActa.setAttribute("aria-label","Copiar para Discord");
             actions.prepend(copyActa);
         }
-        card.append(top,main,statuses,actions);
+        const cardBody=document.createElement("div");
+        cardBody.className="match-admin-body";
+        cardBody.append(main,actions);
+        card.append(top,cardBody);
 
 if(editor){
     card.appendChild(editor);
