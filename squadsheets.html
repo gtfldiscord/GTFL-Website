@@ -914,30 +914,28 @@ async function getRobloxAvatarUrl(id){
 
 async function loadRobloxAvatar(player,image){
 
-    if(!image || !image.isConnected) return;
+    if(!image) return;
 
     image.style.display = "block";
 
-    image.onerror = ()=>{
-        image.removeAttribute("src");
-    };
-
-    let imageUrl =
+    const savedAvatar =
         player.robloxAvatarUrl ||
         player.roblox_avatar_url;
 
-    if(!imageUrl){
-
-        const robloxId =
-            player.robloxId ||
-            player.roblox_id;
-
-        if(robloxId){
-            imageUrl = await getRobloxAvatarUrl(robloxId);
-        }
+    if(savedAvatar){
+        image.src = savedAvatar;
+        return;
     }
 
-    if(!image.isConnected || !imageUrl){
+    const robloxId = await getPlayerRobloxId(player);
+
+    if(!robloxId || !image.isConnected){
+        return;
+    }
+
+    const imageUrl = await getRobloxAvatarUrl(robloxId);
+
+    if(!imageUrl || !image.isConnected){
         return;
     }
 
