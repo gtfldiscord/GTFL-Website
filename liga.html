@@ -574,6 +574,15 @@ tbody tr:hover {
     letter-spacing: 1px;
 }
 
+/* FECHA DE LOS PARTIDOS DE COPA DEVILS */
+
+.devils-match-date {
+    font-size: 10px;
+    color: #8db7ff;
+    margin-bottom: 8px;
+    letter-spacing: .5px;
+}
+
 .devils-team {
     display: flex;
     align-items: center;
@@ -1486,6 +1495,8 @@ function normalizeDevilsRound(value) {
     return round;
 }
 
+/* MOSTRAR PARTIDO DE COPA DEVILS CON SU FECHA */
+
 function renderDevilsMatch(match) {
     const home = findClub(match.home_club_id);
     const away = findClub(match.away_club_id);
@@ -1508,6 +1519,10 @@ function renderDevilsMatch(match) {
         <div class="devils-match">
             <div class="devils-match-number">
                 PARTIDO ${escapeHTML(match.match_number ?? match.id ?? "")}
+            </div>
+
+            <div class="devils-match-date">
+                ${formatDate(match.match_date)}
             </div>
 
             <div class="devils-team ${homeWinner ? "winner" : ""} ${!home ? "pending-team" : ""}">
@@ -1542,8 +1557,7 @@ async function loadCopaDevils() {
 
     try {
         /*
-         * Se consulta la tabla completa para evitar que una columna
-         * opcional o un campo añadido posteriormente rompa el cuadro.
+         * Se consulta la tabla completa para incluir match_date.
          * El orden se realiza después en JavaScript.
          */
 
