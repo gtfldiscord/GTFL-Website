@@ -41,13 +41,35 @@ body {
 .brand {
     display: flex;
     align-items: center;
+    gap: 12px;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .brand img {
     width: 55px;
     height: 55px;
     object-fit: contain;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand-text strong {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.brand-text span {
+    color: #8fa4ca;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
 .main-nav {
@@ -453,9 +475,14 @@ body {
 
 <header class="main-header">
 
-    <a href="index.html" class="brand">
-        <img src="logo-transparente.png" alt="GTFL">
-    </a>
+   <a href="index.html" class="brand">
+    <img src="logo-transparente.png" alt="GTFL">
+
+    <div class="brand-text">
+        <strong>GLORY TOUCH</strong>
+        <span>FOOTBALL LEAGUE</span>
+    </div>
+</a>
 
     <nav class="main-nav">
         <a href="index.html">INICIO</a>
