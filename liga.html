@@ -496,47 +496,335 @@ tbody tr:hover {
         height: 55px;
     }
 }
+/* =================================
+   NAVEGACIÓN PRINCIPAL GTFL - ATF
+================================= */
+
+.main-header {
+    width: 100%;
+    min-height: 60px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #070d20;
+    border-bottom: 1px solid #263858;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 27px;
+    height: 60px;
+}
+
+.main-nav a {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    color: #dce5f5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.main-nav a:hover {
+    color: #ffffff;
+}
+
+.main-nav a.active {
+    color: #ffffff;
+}
+
+.main-nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #78aaff;
+}
+
+.discord-button {
+    padding: 12px 17px;
+    border: 1px solid #8794b2;
+    border-radius: 3px;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.discord-button:hover {
+    background: #172746;
+}
+
+.page {
+    max-width: 1250px;
+    padding-top: 30px;
+}
+
+/* NAVEGACIÓN EN MÓVIL */
+
+@media(max-width: 950px) {
+    .main-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px 15px;
+        gap: 12px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        height: auto;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 22px;
+    }
+
+    .main-nav a {
+        min-height: 42px;
+    }
+
+    .discord-button {
+        margin-left: auto;
+    }
+}
+
+@media(max-width: 500px) {
+    .brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .main-nav {
+        gap: 19px;
+    }
+
+    .main-nav a {
+        font-size: 11px;
+    }
+
+    .discord-button {
+        font-size: 9px;
+        padding: 10px;
+    }
+}
+/* =================================
+   COPA DEVILS
+================================= */
+
+.devils-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    margin-bottom: 20px;
+    background: #101c35;
+    border: 1px solid #263858;
+    border-radius: 7px;
+}
+
+.devils-header img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.devils-header h2 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.devils-header p {
+    margin-top: 7px;
+    font-size: 10px;
+    color: #8295bd;
+    letter-spacing: 1px;
+}
+
+.devils-bracket {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(230px, 1fr));
+    gap: 18px;
+    align-items: center;
+}
+
+.devils-round h3 {
+    font-size: 12px;
+    color: #8db7ff;
+    letter-spacing: 1px;
+    padding-bottom: 13px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #304365;
+}
+
+.devils-match {
+    background: #101c35;
+    border: 1px solid #263858;
+    border-radius: 6px;
+    padding: 13px;
+    margin-bottom: 15px;
+}
+
+.devils-match-number {
+    font-size: 9px;
+    color: #8295bd;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.devils-team {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.devils-team + .devils-team {
+    border-top: 1px solid #263858;
+}
+
+.devils-team-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.devils-team-info img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.devils-team-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.devils-score {
+    min-width: 20px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.devils-team.winner {
+    color: #9be5b0;
+}
+
+.devils-team.winner .devils-score {
+    color: #9be5b0;
+}
+
+.devils-team.pending-team {
+    color: #7183a5;
+    font-weight: 400;
+}
+
+.devils-match-status {
+    border-top: 1px solid #263858;
+    margin-top: 7px;
+    padding-top: 8px;
+    text-align: center;
+    color: #8295bd;
+    font-size: 9px;
+    letter-spacing: .5px;
+}
+
+@media(max-width: 850px) {
+    .devils-bracket {
+        grid-template-columns: 1fr;
+    }
+
+    .devils-round {
+        width: 100%;
+    }
+}
 </style>
 </head>
 
 <body>
-<main class="page">
+<header class="main-header">
+    <a href="index.html" class="brand">
+        <img src="logo.png" alt="GTFL">
+    </a>
 
-<header class="header">
-    <img src="logo.png" class="gtfl-logo" alt="GTFL">
-    <div>
-        <h1 class="title">GLORY TOUCH FOOTBALL LEAGUE</h1>
-        <p class="subtitle">TEMPORADA 1</p>
-    </div>
+    <nav class="main-nav">
+        <a href="index.html">INICIO</a>
+        <a href="liga.html" class="active">LIGA</a>
+        <a href="squadsheets.html">SQUADSHEETS</a>
+        <a href="palmares.html">PALMARÉS</a>
+        <a href="reglamento.html">REGLAMENTO</a>
+        <a href="matchpitch.html">MATCH PITCH</a>
+    </nav>
+
+    <a href="https://discord.gg/dz94xTadxc"
+       class="discord-button"
+       target="_blank">
+        NUESTRO DISCORD
+    </a>
 </header>
-<div class="top-nav">
-<a href="index.html" class="back">← VOLVER</a>
-</div>
+
+<main class="page">
 
 <div class="competitions">
 
-<div class="competition active" onclick="selectCompetition('copa-gtfl',this)">
-<img src="copagtfl.png" class="competition-logo" alt="Copa GTFL">
-<div class="competition-info">
-<div class="competition-name">COPA GTFL</div>
-<div class="competition-status">TEMPORADA 1</div>
-</div>
+    <div class="competition active"
+         onclick="selectCompetition('copa-gtfl',this)">
+        <img src="copagtfl.png" class="competition-logo" alt="Copa GTFL">
+        <div class="competition-info">
+            <div class="competition-name">COPA GTFL</div>
+            <div class="competition-status">TEMPORADA 1</div>
+        </div>
+    </div>
 
-<div class="competition" onclick="selectCompetition('copa-devils',this)">
-<img src="copadevils.png" class="competition-logo" alt="Copa Devils">
-<div class="competition-info">
-<div class="competition-name">RECOPA GTFL</div>
-<div class="competition-status">PENDIENTE DE RIVALES</div>
-</div>
+    <div class="competition"
+         onclick="selectCompetition('copa-devils',this)">
+        <img src="copadevils.png" class="competition-logo" alt="Copa Devils">
+        <div class="competition-info">
+            <div class="competition-name">COPA DEVILS</div>
+            <div class="competition-status">TEMPORADA 1</div>
+        </div>
+    </div>
 
-<div class="competition" onclick="selectCompetition('recopa-gtfl',this)">
-<img src="recopagtfl.png" class="competition-logo" alt="Recopa GTFL">
-<div class="competition-info">
-<div class="competition-name">RECOPA GTFL</div>
-<div class="competition-status">PENDIENTE DE RIVALES</div>
-</div>
+    <div class="competition"
+         onclick="selectCompetition('recopa-gtfl',this)">
+        <img src="recopagtfl.png" class="competition-logo" alt="Recopa GTFL">
+        <div class="competition-info">
+            <div class="competition-name">RECOPA GTFL</div>
+            <div class="competition-status">PENDIENTE DE RIVALES</div>
+        </div>
+    </div>
 
-<div id="copa-gtfl" class="competition-content active">
+</div>
 
 <nav class="tabs">
 <button class="tab active" onclick="showTab('copa-posiciones',this)">POSICIONES</button>
@@ -589,11 +877,38 @@ tbody tr:hover {
 </div>
 
 <div id="copa-devils" class="competition-content">
-<div class="pending">
-<img src="copadevils.png" class="pending-logo" alt="Copa Devils">
-<h2>COPA DEVILS</h2>
-<p>Pendiente de sorteo</p>
-</div>
+
+    <div class="devils-header">
+        <img src="copadevils.png" alt="Copa Devils">
+        <div>
+            <h2>COPA DEVILS</h2>
+            <p>TEMPORADA 1 · FASE ELIMINATORIA</p>
+        </div>
+    </div>
+
+    <div id="devils-status" class="status-message">
+        Cargando eliminatorias...
+    </div>
+
+    <div class="devils-bracket">
+
+        <div class="devils-round">
+            <h3>CUARTOS DE FINAL</h3>
+            <div id="devils-quarterfinals"></div>
+        </div>
+
+        <div class="devils-round">
+            <h3>SEMIFINALES</h3>
+            <div id="devils-semifinals"></div>
+        </div>
+
+        <div class="devils-round">
+            <h3>FINAL</h3>
+            <div id="devils-final"></div>
+        </div>
+
+    </div>
+
 </div>
 
 <div id="recopa-gtfl" class="competition-content">
