@@ -901,53 +901,29 @@ async function getRobloxAvatarUrl(id){
 
 /* MOSTRAR AVATAR */
 
-async function loadRobloxAvatar(player,image){
+function loadRobloxAvatar(player,image){
 
-    try{
+    const imageUrl =
+        player.robloxAvatarUrl ||
+        player.roblox_avatar_url;
 
-        const savedAvatar =
-            player.robloxAvatarUrl ||
-            player.roblox_avatar_url;
-
-        let imageUrl = savedAvatar || "";
-
-        if(!imageUrl){
-
-            const id = await getPlayerRobloxId(player);
-
-            if(!id || !image.isConnected){
-                return;
-            }
-
-            imageUrl = await getRobloxAvatarUrl(id);
-        }
-
-        if(!imageUrl || !image.isConnected){
-            return;
-        }
-
-        image.onload = ()=>{
-    if(image.isConnected){
-        image.style.display = "block";
+    if(!imageUrl || !image.isConnected){
+        image.remove();
+        return;
     }
-};
 
-        image.onerror = ()=>{
-            image.remove();
-        };
-
-        image.src = imageUrl;
-
-    }catch(error){
-
-        console.error("Error mostrando avatar:",error);
-
+    image.onload = ()=>{
         if(image.isConnected){
-            image.remove();
+            image.style.display = "block";
         }
-    }
-}
+    };
 
+    image.onerror = ()=>{
+        image.remove();
+    };
+
+    image.src = imageUrl;
+}
 /* CLUBES Y ROLES */
 
 function clubFor(id){
