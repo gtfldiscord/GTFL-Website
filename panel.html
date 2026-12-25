@@ -2857,17 +2857,27 @@ lineupPanel.appendChild(lineupExport);
 
 async function exportLineupImage(side){
     const canvas=document.createElement("canvas");
-    canvas.width=1200;canvas.height=900;
+    canvas.width=1600;canvas.height=1200;
     const ctx=canvas.getContext("2d");
-    ctx.fillStyle="#07112d";ctx.fillRect(0,0,1200,900);
-    ctx.fillStyle="#101f43";ctx.fillRect(35,35,1130,830);
-    ctx.fillStyle="#e8efff";ctx.font="bold 34px Arial";
+    ctx.fillStyle="#07112d";ctx.fillRect(0,0,1600,1200);
+    ctx.fillStyle="#101f43";ctx.fillRect(28,28,1544,1144);
+    ctx.fillStyle="#e8efff";ctx.font="bold 42px Arial";
     ctx.textAlign="center";
-    ctx.fillText((side==="home"?match.home_name:match.away_name)+" · "+formationSelect.value,600,90);
-    ctx.strokeStyle="#f2f7ff";ctx.lineWidth=4;
-    ctx.strokeRect(100,130,1000,700);
-    ctx.beginPath();ctx.moveTo(100,480);ctx.lineTo(1100,480);ctx.stroke();
-    ctx.beginPath();ctx.arc(600,480,95,0,Math.PI*2);ctx.stroke();
+    ctx.fillText((side==="home"?match.home_name:match.away_name)+" · "+formationSelect.value,800,125);
+    const L=100,T=190,W=1400,H=900,R=L+W,B=T+H,M=T+H/2;
+    ctx.fillStyle="#082719";ctx.fillRect(L,T,W,H);
+    for(let n=0;n<8;n++){ctx.fillStyle=n%2?"#0b3020":"#092719";ctx.fillRect(L+n*W/8,T,W/8,H);}
+    ctx.save();ctx.strokeStyle="#fff";ctx.lineWidth=5;ctx.shadowColor="#fff";ctx.shadowBlur=7;
+    ctx.strokeRect(L,T,W,H);
+    ctx.beginPath();ctx.moveTo(L,M);ctx.lineTo(R,M);ctx.stroke();
+    ctx.beginPath();ctx.arc(800,M,112,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(800,M,5,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+    ctx.strokeRect(L+W*.28,T,W*.44,H*.17);ctx.strokeRect(L+W*.39,T,W*.22,H*.065);
+    ctx.strokeRect(L+W*.28,B-H*.17,W*.44,H*.17);ctx.strokeRect(L+W*.39,B-H*.065,W*.22,H*.065);
+    ctx.beginPath();ctx.arc(800,T+H*.17,105,.12*Math.PI,.88*Math.PI);ctx.stroke();
+    ctx.beginPath();ctx.arc(800,B-H*.17,105,1.12*Math.PI,1.88*Math.PI);ctx.stroke();
+    ctx.strokeRect(800-W*.08,T-32,W*.16,32);ctx.strokeRect(800-W*.08,B,W*.16,32);
+    ctx.restore();
     const counts=formationRows(formationSelect.value);
     const selected=lineupSelections[side];
     const totalRows=counts.length;
@@ -2876,23 +2886,23 @@ async function exportLineupImage(side){
         for(let pi=0;pi<count;pi++){
             const playerId=selected[ri+"-"+pi];
             const player=currentData.players.find(p=>String(p.id)===String(playerId));
-            const x=600+(pi-(count-1)/2)*Math.min(190,850/count);
-            const y=180+ri*(610/Math.max(1,totalRows-1));
-            ctx.beginPath();ctx.arc(x,y,38,0,Math.PI*2);
+            const x=800+(pi-(count-1)/2)*Math.min(210,1050/count);
+            const y=T+75+ri*((H-150)/Math.max(1,totalRows-1));
+            ctx.beginPath();ctx.arc(x,y,42,0,Math.PI*2);
             ctx.fillStyle="#142750";ctx.fill();ctx.strokeStyle="#70a7ff";ctx.stroke();
             ctx.fillStyle="#fff";ctx.font="bold 15px Arial";
-            ctx.fillText(player?playerDisplayName(player):counts[ri][pi]==="POR"?"POR":"—",x,y+58);
+            ctx.fillText(player?playerDisplayName(player):counts[ri][pi]==="POR"?"POR":"—",x,y+65);
             if(player?.roblox_avatar_url){
                 try{
                     const img=new Image();img.crossOrigin="anonymous";img.src=player.roblox_avatar_url;
                     await new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;});
-                    if(img.complete&&img.naturalWidth)ctx.drawImage(img,x-30,y-30,60,60);
+                    if(img.complete&&img.naturalWidth)ctx.drawImage(img,x-38,y-38,76,76);
                 }catch{}
             }
         }
     }
     const link=document.createElement("a");
-    link.download="GTFL-alineacion-"+side+".png";
+    link.download="GTFL-alineacion-"+side+"-"+Date.now()+".png";
     link.href=canvas.toDataURL("image/png");
     link.click();
 }
