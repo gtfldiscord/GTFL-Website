@@ -2902,9 +2902,13 @@ async function exportLineupImage(side){
         }
     }
     const link=document.createElement("a");
-    link.download="GTFL-alineacion-"+side+"-"+Date.now()+".png";
+    const exportId=Date.now()+"-"+Math.random().toString(36).slice(2,8);
+    link.download="GTFL-alineacion-"+side+"-"+exportId+".png";
     link.href=canvas.toDataURL("image/png");
+    link.style.display="none";
+    document.body.appendChild(link);
     link.click();
+    link.remove();
 }
 
 renderLineup();
