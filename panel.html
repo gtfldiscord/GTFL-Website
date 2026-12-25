@@ -2310,6 +2310,7 @@ function renderMatches(){
         const status=getMatchStatus(match,report);
         const owner=match.locked_by_discord_id;
         let editor=null;
+        let lineupPanel=null;
         // CABECERA
 
         const top=document.createElement("div");
@@ -2549,7 +2550,7 @@ function renderMatches(){
 // ALINEACIONES VISUALES
 // ======================================
 
-const lineupPanel=document.createElement("section");
+lineupPanel=document.createElement("section");
 lineupPanel.className="lineup-panel hidden";
 
 const lineupHeading=document.createElement("div");
