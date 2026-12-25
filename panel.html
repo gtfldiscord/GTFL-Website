@@ -601,7 +601,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .checkline input{width:auto;margin:0}
 .hint{color:var(--muted);font-size:12px}
 
-.fft-info{
+.fft-timeline-list{display:flex;flex-direction:column;gap:7px;margin-top:10px}.fft-timeline-entry{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 12px;background:#101f43;border:1px solid #263b68;border-radius:7px;font-size:12px}.fft-timeline-minute{color:#93c5fd;font-weight:800;font-variant-numeric:tabular-nums}.event-row-actions{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}.event-row-actions button{font-size:11px}.fft-timeline-entry button{padding:6px 9px;font-size:10px}\n.fft-info{
     padding:12px;
     margin-top:10px;
     background:#0c1525;
@@ -2339,7 +2339,12 @@ function renderMatches(){
 
                 const fftForm=createFftForm(match);
                 const eventForm=createEventForm(match);eventForm.classList.add("hidden");
-                fftForm.querySelector("select").addEventListener("change",()=>eventForm.classList.toggle("hidden",fftForm.querySelector("select").value==="normal"||!fftForm.querySelector("select").value));
+                const metadataForm=createReportMetadata(match);metadataForm.classList.add("hidden");
+                fftForm.querySelector("select").addEventListener("change",()=>{
+                    const hasTimeline=fftForm.querySelector("select").value!=="normal"&&!!fftForm.querySelector("select").value;
+                    eventForm.classList.toggle("hidden",!hasTimeline);
+                    metadataForm.classList.toggle("hidden",!hasTimeline);
+                });
 
                 const submit=button(
                     "Enviar informe FFT",
@@ -2349,7 +2354,7 @@ function renderMatches(){
                             const events=fft.fftType==="normal"?[]:eventForm.collectEvents();
                             if(fft.fftType!=="normal"&&!events.length)throw Error("Añade al menos un evento al timeline.");
                             if(!confirm("Enviar FFT "+fft.fftType.toUpperCase()+"?\\nLocal: "+(fft.fftHome?"Infractor (-1 punto)":"Sin sanción")+"\\nVisitante: "+(fft.fftAway?"Infractor (-1 punto)":"Sin sanción")+"\\nEventos: "+events.length+"\\nComunicado: "+fft.fftMessage))return;
-                            const result=await callPanel("submit",{fixtureId:match.id,mode:"fft",events,fftType:fft.fftType,fftMinute:fft.fftMinute,fftHome:fft.fftHome,fftAway:fft.fftAway,fftMessage:fft.fftMessage});
+                            const result=await callPanel("submit",{fixtureId:match.id,mode:"fft",events,fftType:fft.fftType,fftMinute:fft.fftMinute,fftHome:fft.fftHome,fftAway:fft.fftAway,fftMessage:fft.fftMessage,...metadata});
 
                             await copySubmittedActa(
                                 result.reportId,
@@ -2365,7 +2370,7 @@ function renderMatches(){
                     "danger"
                 );
 
-                formContainer.append(fftForm,eventForm,submit);
+                formContainer.append(fftForm,eventForm,metadataForm,submit);
             },"danger");
 
             modeButtons.append(normalButton,fftButton);
