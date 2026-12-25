@@ -489,17 +489,30 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 
 .match-editor .event-row{
     display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:8px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+    padding:9px 0;
+    margin:6px 0;
+    background:transparent;
+    border:0;
+    border-bottom:1px solid #263b68;
+    border-radius:0;
 }
 
 .match-editor .event-row .event-title{
     grid-column:1/-1;
+    font-size:11px;
 }
-
-.match-editor .event-row button{
-    grid-column:1/-1;
-}
+.match-editor .event-row button{grid-column:1/-1;justify-self:start}
+.match-editor .field{display:grid;grid-template-columns:minmax(125px,.7fr) minmax(0,1.5fr);align-items:center;gap:8px;margin:5px 0}
+.match-editor .field label{margin:0;font-size:11px}
+.match-editor .field input,.match-editor .field select{min-width:0;margin:0}
+.match-editor .event-form>h3,.match-editor .metadata-form>h3{margin:10px 0 4px;font-size:13px}
+.match-editor .event-form>p{margin:0 0 7px;font-size:11px;color:var(--muted)}
+.match-editor .metadata-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.match-editor .metadata-form>h3{grid-column:1/-1}
+.match-editor .match-editor-content{display:flex;flex-direction:column;gap:8px}
+.match-editor .match-editor-content>button{align-self:flex-start;margin-top:5px}
 
 .match-empty{
     padding:35px 15px;
@@ -1932,6 +1945,7 @@ async function copySubmittedActa(reportId,confirmation){
 
 function createEventForm(match){
   const container=document.createElement("div");
+  container.className="event-form";
   const rows=document.createElement("div");
 
   container.appendChild(text("h3","Eventos del partido"));
@@ -2095,6 +2109,7 @@ function createEventForm(match){
 
 function createReportMetadata(match){
   const container=document.createElement("div");
+  container.className="metadata-form";
   container.appendChild(text("h3","Datos del acta"));
 
   const secondRef=document.createElement("input");
@@ -2490,6 +2505,7 @@ function renderMatches(){
             modeButtons.className="mode-buttons";
 
             const formContainer=document.createElement("div");
+            formContainer.className="match-editor-content";
 
             const normalButton=button("Partido normal",()=>{
                 formContainer.replaceChildren();
