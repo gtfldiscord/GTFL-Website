@@ -1225,6 +1225,13 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .lineup-position-label{font-size:9px;letter-spacing:.5px}
 .lineup-pitch{background:repeating-linear-gradient(0deg,#071d35 0,#071d35 60px,#092441 60px,#092441 120px)!important}
 
+
+.lineup-position{position:relative;width:min(125px,24%);min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.lineup-position select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:3}
+.lineup-slot-avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid rgba(220,235,255,.8);background:#101f43;box-shadow:0 2px 8px #0008}
+.lineup-slot-avatar.player-avatar-placeholder,.lineup-slot-empty{display:flex;align-items:center;justify-content:center;color:#8eb8ff;font-size:25px}
+.lineup-slot-name{max-width:125px;color:#fff;font-size:10px;font-weight:800;text-align:center;text-shadow:0 1px 3px #000;overflow-wrap:anywhere}
+
 </style>
 </head>
 
@@ -2703,6 +2710,12 @@ function renderLineup(){
             );
 
             playerSelect.value=selections[slotKey]||"";
+            const chosenPlayer=players.find(player=>String(player.id)===String(playerSelect.value));
+            const playerVisual=chosenPlayer
+                ?playerAvatar(chosenPlayer)
+                :text("span","✚","lineup-slot-empty");
+            playerVisual.classList.add("lineup-slot-avatar");
+            const playerName=text("span",chosenPlayer?playerDisplayName(chosenPlayer):"Sin jugador","lineup-slot-name");
 
             playerSelect.addEventListener("change",()=>{
                 const newValue=playerSelect.value;
@@ -2746,7 +2759,7 @@ function renderLineup(){
                 event.dataTransfer.setData("text/player-id",playerSelect.value);
                 event.dataTransfer.setData("text/slot-key",slotKey);
             });
-            slot.append(label,playerSelect);
+            slot.append(label,playerVisual,playerName,playerSelect);
             row.appendChild(slot);
         });
 
