@@ -1521,6 +1521,7 @@ let isReferee = false;
 let canApprove = false;
 let currentData = null;
 let autoOpenMatchEditorId = null;
+let autoOpenLineupMatchId = null;
 let calendarDate = new Date();
 let mediaBackgroundImage = null;
 let currentMediaTemplate = "match";
@@ -2549,7 +2550,7 @@ function renderMatches(){
 // ======================================
 
 const lineupPanel=document.createElement("section");
-lineupPanel.className="lineup-panel";
+lineupPanel.className="lineup-panel hidden";
 
 const lineupHeading=document.createElement("div");
 lineupHeading.className="lineup-heading";
@@ -2844,7 +2845,6 @@ async function exportLineupImage(side){
 renderLineup();
             editor.append(
                 editorHeading,
-                lineupPanel,
                 text(
                     "p",
                     "Selecciona el tipo de informe que vas a realizar.",
@@ -2890,7 +2890,7 @@ renderLineup();
             if(!owner&&isReferee){
                 try{
                     await callPanel("lock",{fixtureId:match.id});
-                    autoOpenMatchEditorId=String(match.id);
+                    autoOpenLineupMatchId=String(match.id);
                     await refresh();
                 }catch(error){
                     alert(error.message||"Otro árbitro ya ha reservado este partido.");
@@ -2898,9 +2898,9 @@ renderLineup();
                 }
                 return;
             }
-            if(editor){
-                editor.classList.remove("hidden");
-                editor.querySelector(".lineup-panel")?.scrollIntoView({behavior:"smooth",block:"center"});
+            if(lineupPanel){
+                lineupPanel.classList.toggle("hidden");
+                lineupPanel.scrollIntoView({behavior:"smooth",block:"center"});
             }
         },"match-action-lineup");
         exportLineup.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
@@ -2939,6 +2939,13 @@ renderLineup();
 
 if(editor){
     card.appendChild(editor);
+}
+if(lineupPanel){
+    if(String(autoOpenLineupMatchId)===String(match.id)){
+        lineupPanel.classList.remove("hidden");
+        autoOpenLineupMatchId=null;
+    }
+    card.appendChild(lineupPanel);
 }
 
 return card;
