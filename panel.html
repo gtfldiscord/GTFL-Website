@@ -2855,7 +2855,7 @@ const lineupExport=button("Exportar imagen",()=>{
 lineupExport.classList.add("lineup-export-button");
 lineupPanel.appendChild(lineupExport);
 
-async function exportLineupImage(side){
+function exportLineupImage(side){
     const canvas=document.createElement("canvas");
     canvas.width=1600;canvas.height=1200;
     const ctx=canvas.getContext("2d");
@@ -2878,34 +2878,28 @@ async function exportLineupImage(side){
     ctx.beginPath();ctx.arc(800,B-H*.17,105,1.12*Math.PI,1.88*Math.PI);ctx.stroke();
     ctx.strokeRect(800-W*.08,T-32,W*.16,32);ctx.strokeRect(800-W*.08,B,W*.16,32);
     ctx.restore();
+
     const counts=formationRows(formationSelect.value);
-    const selected=lineupSelections[side];
+    const selected=lineupSelections[side]||{};
     const totalRows=counts.length;
     for(let ri=0;ri<counts.length;ri++){
         const count=counts[ri].length;
         for(let pi=0;pi<count;pi++){
             const playerId=selected[ri+"-"+pi];
-            const player=currentData.players.find(p=>String(p.id)===String(playerId));
+            const player=(currentData.players||[]).find(p=>String(p.id)===String(playerId));
             const x=800+(pi-(count-1)/2)*Math.min(210,1050/count);
             const y=T+75+ri*((H-150)/Math.max(1,totalRows-1));
             ctx.beginPath();ctx.arc(x,y,42,0,Math.PI*2);
-            ctx.fillStyle="#142750";ctx.fill();ctx.strokeStyle="#70a7ff";ctx.stroke();
+            ctx.fillStyle="#142750";ctx.fill();ctx.strokeStyle="#70a7ff";ctx.lineWidth=3;ctx.stroke();
             ctx.fillStyle="#fff";ctx.font="bold 15px Arial";
             ctx.fillText(player?playerDisplayName(player):counts[ri][pi]==="POR"?"POR":"—",x,y+65);
-            if(player?.roblox_avatar_url){
-                try{
-                    const img=new Image();img.crossOrigin="anonymous";img.src=player.roblox_avatar_url;
-                    await new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;});
-                    if(img.complete&&img.naturalWidth)ctx.drawImage(img,x-38,y-38,76,76);
-                }catch{}
-            }
         }
     }
+
     const link=document.createElement("a");
     const exportId=Date.now()+"-"+Math.random().toString(36).slice(2,8);
     link.download="GTFL-alineacion-"+side+"-"+exportId+".png";
     link.href=canvas.toDataURL("image/png");
-    link.style.display="none";
     document.body.appendChild(link);
     link.click();
     link.remove();
