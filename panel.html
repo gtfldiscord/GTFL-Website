@@ -2872,8 +2872,15 @@ function exportLineupImage(side){
     ctx.fillText(teamName+" · "+formationSelect.value,800,125);
 
     // Logo GTFL y escudo del club: reutiliza imágenes ya cargadas en el panel.
+    function isCanvasSafe(img){
+        if(!img||!img.complete||!img.naturalWidth)return false;
+        try{
+            const url=new URL(img.currentSrc||img.src,location.href);
+            return url.origin===location.origin||url.protocol==="data:"||url.protocol==="blob:";
+        }catch{return false;}
+    }
     function drawContained(img,x,y,w,h){
-        if(!img||!img.complete||!img.naturalWidth)return;
+        if(!isCanvasSafe(img))return;
         const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight);
         const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
         ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
@@ -2937,7 +2944,7 @@ function exportLineupImage(side){
             const avatar=slot&&slot.querySelector("img.lineup-slot-avatar");
             ctx.save();
             ctx.beginPath();ctx.arc(x,y,42,0,Math.PI*2);ctx.clip();
-            if(avatar&&avatar.complete&&avatar.naturalWidth){
+            if(isCanvasSafe(avatar)){
                 ctx.drawImage(avatar,x-42,y-42,84,84);
             }else{
                 ctx.fillStyle="#142750";ctx.fillRect(x-42,y-42,84,84);
@@ -2958,10 +2965,15 @@ function exportLineupImage(side){
     const link=document.createElement("a");
     const exportId=Date.now()+"-"+Math.random().toString(36).slice(2,8);
     link.download="GTFL-alineacion-"+side+"-"+exportId+".png";
-    link.href=canvas.toDataURL("image/png");
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    try{
+        link.href=canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+    }catch(error){
+        console.error("GTFL: no se pudo generar el PNG",error);
+        alert("No se pudo exportar la imagen. Recarga el panel con Ctrl + F5 y vuelve a intentarlo.");
+    }
 }
 
 renderLineup();
