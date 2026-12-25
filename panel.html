@@ -1216,6 +1216,15 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .acta-modal-footer button{min-height:39px;padding:0 16px;border-radius:5px}
 @media(max-width:520px){.acta-emoji-fields{grid-template-columns:1fr}.acta-emoji-field:first-child{grid-column:auto}.acta-modal{padding:15px}.acta-preview{height:230px}}
 
+
+.lineup-bench-player{display:inline-flex;align-items:center;gap:7px;cursor:grab}
+.lineup-bench-player .player-avatar,.lineup-bench-player .player-avatar-placeholder{width:25px;height:25px;border-radius:50%;object-fit:cover}
+.lineup-export-button{margin-top:14px;min-height:40px;padding:0 18px}
+.lineup-position{min-height:88px;justify-content:center}
+.lineup-position select{max-width:145px}
+.lineup-position-label{font-size:9px;letter-spacing:.5px}
+.lineup-pitch{background:repeating-linear-gradient(0deg,#071d35 0,#071d35 60px,#092441 60px,#092441 120px)!important}
+
 </style>
 </head>
 
@@ -2549,12 +2558,11 @@ lineupHeading.appendChild(
     text("h3","Alineaciones del encuentro")
 );
 
-const formationSelect=makeSelect([
-    {value:"4-3-3",label:"4-3-3"},
-    {value:"4-4-2",label:"4-4-2"},
-    {value:"4-2-3-1",label:"4-2-3-1"},
-    {value:"3-4-3",label:"3-4-3"}
-],"Formación");
+const formationNames=["1-4-2","1-4-1-1","1-4-1-1(2)","1-3-1-2","1-3-2-1","1-3-1-1-1","1-3-3","1-3-0-3","1-2-2-2","1-2-3-1","1-2-1-2-1","1-2-4","1-2-1-3","1-1-1-4","1-1-4-1","1-2-0-4","1-2-1-2-1(2)","1-3-2-1(2)","1-3-2-1(3)","1-3-2-1(4)","1-2-3-1(2)","1-2-3-1(3)","1-2-3-1(4)","1-2-3-1(5)","1-4-1-1(3)","1-4-1-1(4)"];
+const formationSelect=makeSelect(
+    formationNames.map(name=>({value:name,label:name})),
+    "Formación"
+);
 
 const lineupControls=document.createElement("div");
 lineupControls.className="lineup-controls";
@@ -2610,33 +2618,15 @@ lineupPanel.append(
     lineupNote
 );
 
-const formations={
-    "4-3-3":[
-        ["EI","DC","ED"],
-        ["MC","MC","MC"],
-        ["LI","DFC","DFC","LD"],
-        ["POR"]
-    ],
-    "4-4-2":[
-        ["DC","DC"],
-        ["MI","MC","MC","MD"],
-        ["LI","DFC","DFC","LD"],
-        ["POR"]
-    ],
-    "4-2-3-1":[
-        ["DC"],
-        ["EI","MCO","ED"],
-        ["MCD","MCD"],
-        ["LI","DFC","DFC","LD"],
-        ["POR"]
-    ],
-    "3-4-3":[
-        ["EI","DC","ED"],
-        ["MI","MC","MC","MD"],
-        ["DFC","DFC","DFC"],
-        ["POR"]
-    ]
-};
+function formationRows(name){
+    const base=String(name||"1-4-2").replace(/\(\d+\)$/,"");
+    const counts=base.split("-").map(Number);
+    const out=counts.slice(1).reverse().filter(n=>n>0).map(n=>
+        Array.from({length:n},()=> "JUGADOR")
+    );
+    out.push(["POR"]);
+    return out;
+}
 
 const lineupSelections={
     home:{},
@@ -2672,7 +2662,7 @@ function renderLineup(){
     benchList.replaceChildren();
 
     const formation=formationSelect.value||"4-3-3";
-    const rows=formations[formation]||formations["4-3-3"];
+    const rows=formationRows(formation);
 
     const players=lineupClubPlayers(activeLineupSide);
     const selections=lineupSelections[activeLineupSide];
@@ -2732,6 +2722,28 @@ function renderLineup(){
                 renderLineup();
             });
 
+            slot.dataset.slotKey=slotKey;
+            slot.addEventListener("dragover",event=>event.preventDefault());
+            slot.addEventListener("drop",event=>{
+                event.preventDefault();
+                const dragged=event.dataTransfer.getData("text/player-id");
+                if(!dragged)return;
+                const fromKey=event.dataTransfer.getData("text/slot-key");
+                const existing=selections[slotKey]||"";
+                if(fromKey){
+                    selections[fromKey]=existing;
+                }
+                const duplicate=Object.entries(selections).some(([key,value])=>key!==slotKey&&String(value)===dragged);
+                if(duplicate&&fromKey!==slotKey)return;
+                selections[slotKey]=dragged;
+                renderLineup();
+            });
+            playerSelect.draggable=true;
+            playerSelect.addEventListener("dragstart",event=>{
+                if(!playerSelect.value)return;
+                event.dataTransfer.setData("text/player-id",playerSelect.value);
+                event.dataTransfer.setData("text/slot-key",slotKey);
+            });
             slot.append(label,playerSelect);
             row.appendChild(slot);
         });
@@ -2761,11 +2773,16 @@ function renderLineup(){
         ));
     }else{
         substitutes.forEach(player=>{
-            benchList.appendChild(text(
-                "span",
-                playerDisplayName(player),
-                "lineup-bench-player"
-            ));
+            const chip=document.createElement("div");
+            chip.className="lineup-bench-player";
+            chip.draggable=true;
+            chip.dataset.playerId=String(player.id);
+            chip.append(playerAvatar(player),text("span",playerDisplayName(player)));
+            chip.addEventListener("dragstart",event=>{
+                event.dataTransfer.setData("text/player-id",String(player.id));
+                event.dataTransfer.setData("text/slot-key","");
+            });
+            benchList.appendChild(chip);
         });
     }
 
@@ -2773,8 +2790,56 @@ function renderLineup(){
         "Banquillo · "+substitutes.length+" jugadores";
 }
 
-formationSelect.value="4-3-3";
+formationSelect.value="1-4-2";
 formationSelect.addEventListener("change",renderLineup);
+
+const lineupExport=button("Exportar imagen",()=>{
+    exportLineupImage(activeLineupSide);
+},"primary");
+lineupExport.classList.add("lineup-export-button");
+lineupPanel.appendChild(lineupExport);
+
+async function exportLineupImage(side){
+    const canvas=document.createElement("canvas");
+    canvas.width=1200;canvas.height=900;
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#07112d";ctx.fillRect(0,0,1200,900);
+    ctx.fillStyle="#101f43";ctx.fillRect(35,35,1130,830);
+    ctx.fillStyle="#e8efff";ctx.font="bold 34px Arial";
+    ctx.textAlign="center";
+    ctx.fillText((side==="home"?match.home_name:match.away_name)+" · "+formationSelect.value,600,90);
+    ctx.strokeStyle="#f2f7ff";ctx.lineWidth=4;
+    ctx.strokeRect(100,130,1000,700);
+    ctx.beginPath();ctx.moveTo(100,480);ctx.lineTo(1100,480);ctx.stroke();
+    ctx.beginPath();ctx.arc(600,480,95,0,Math.PI*2);ctx.stroke();
+    const counts=formationRows(formationSelect.value);
+    const selected=lineupSelections[side];
+    const totalRows=counts.length;
+    for(let ri=0;ri<counts.length;ri++){
+        const count=counts[ri].length;
+        for(let pi=0;pi<count;pi++){
+            const playerId=selected[ri+"-"+pi];
+            const player=currentData.players.find(p=>String(p.id)===String(playerId));
+            const x=600+(pi-(count-1)/2)*Math.min(190,850/count);
+            const y=180+ri*(610/Math.max(1,totalRows-1));
+            ctx.beginPath();ctx.arc(x,y,38,0,Math.PI*2);
+            ctx.fillStyle="#142750";ctx.fill();ctx.strokeStyle="#70a7ff";ctx.stroke();
+            ctx.fillStyle="#fff";ctx.font="bold 15px Arial";
+            ctx.fillText(player?playerDisplayName(player):counts[ri][pi]==="POR"?"POR":"—",x,y+58);
+            if(player?.roblox_avatar_url){
+                try{
+                    const img=new Image();img.crossOrigin="anonymous";img.src=player.roblox_avatar_url;
+                    await new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;});
+                    if(img.complete&&img.naturalWidth)ctx.drawImage(img,x-30,y-30,60,60);
+                }catch{}
+            }
+        }
+    }
+    const link=document.createElement("a");
+    link.download="GTFL-alineacion-"+side+".png";
+    link.href=canvas.toDataURL("image/png");
+    link.click();
+}
 
 renderLineup();
             editor.append(
