@@ -2112,9 +2112,11 @@ function createReportMetadata(match){
   container.className="metadata-form";
   container.appendChild(text("h3","Datos del acta"));
 
-  const secondRef=document.createElement("input");
-  secondRef.placeholder="ID Discord del segundo árbitro (opcional)";
-  addField(container,"Segundo árbitro",secondRef);
+  const referees=document.createElement("input");
+  referees.placeholder="IDs Discord separados por comas (máx. 3 adicionales)";
+  addField(container,"Árbitros",referees);
+  const refereeHint=text("small","El árbitro que envía el acta se añade automáticamente. Puedes añadir hasta 3 más.");
+  container.appendChild(refereeHint);
 
   const streamers=document.createElement("input");
   streamers.placeholder="IDs Discord separados por comas";
@@ -2137,7 +2139,7 @@ function createReportMetadata(match){
   addField(container,"Podio · 3.º puesto",third);
 
   container.collectMetadata=()=>({
-    secondRefereeDiscordId:secondRef.value.trim()||null,
+    refereeDiscordIds:referees.value.trim(),
     streamerDiscordIds:streamers.value.trim(),
     journalistDiscordIds:journalists.value.trim(),
     mvpPlayerId:mvp.value?Number(mvp.value):null,
@@ -3240,10 +3242,12 @@ function makeActa(report,emojiOverrides={}){
     return lines.join("\n");
   }
 
-  const refereeMentions=[
-    report.referee_discord_id,
-    report.second_referee_discord_id
-  ].filter(Boolean).map(id=>`<@${id}>`);
+  const refereeIds=Array.isArray(report.referee_discord_ids)
+    ?report.referee_discord_ids
+    :[report.referee_discord_id,report.second_referee_discord_id]
+      .filter(Boolean)
+      .flatMap(value=>String(value).split(",").map(id=>id.trim()).filter(Boolean));
+  const refereeMentions=[...new Set(refereeIds)].map(id=>`<@${id}>`);
 
   lines.push(
     `${EMOJI.referee} **REF:** ${refereeMentions.length?refereeMentions.join(", "):"N/A"}`
