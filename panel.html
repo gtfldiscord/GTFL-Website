@@ -1233,27 +1233,29 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .lineup-slot-name{max-width:125px;color:#fff;font-size:10px;font-weight:800;text-align:center;text-shadow:0 1px 3px #000;overflow-wrap:anywhere}
 
 
-/* Campo de fútbol completo en perspectiva, estilo ATF */
+/* Campo compacto y ancho, con marcas reglamentarias estilo ATF */
 .lineup-pitch{
  position:relative;isolation:isolate;overflow:hidden;
- width:100%;max-width:780px;aspect-ratio:2/3;min-height:0;
+ width:100%;max-width:780px;aspect-ratio:4/3;min-height:0;
  margin:0 auto;padding:2%;border:1px solid #263b68!important;border-radius:9px;
- background:#020305 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 900'%3E%3Cdefs%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='5' opacity='.75' filter='url(%23glow)'%3E%3Cpath d='M145 20H455L590 880H10Z M205 20H395L420 205H180Z M255 20H345L352 82H248Z M180 205Q300 265 420 205 M65 650H535L565 880H35Z M220 880L232 760H368L380 880 M258 880L263 825H337L342 880 M232 760Q300 700 368 760 M10 450H590 M215 450A85 65 0 1 0 385 450A85 65 0 1 0 215 450 M10 55Q42 55 42 88 M590 55Q558 55 558 88 M10 845Q42 845 42 812 M590 845Q558 845 558 812'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M145 20H455L590 880H10Z M205 20H395L420 205H180Z M255 20H345L352 82H248Z M180 205Q300 265 420 205 M65 650H535L565 880H35Z M220 880L232 760H368L380 880 M258 880L263 825H337L342 880 M232 760Q300 700 368 760 M10 450H590 M215 450A85 65 0 1 0 385 450A85 65 0 1 0 215 450 M10 55Q42 55 42 88 M590 55Q558 55 558 88 M10 845Q42 845 42 812 M590 845Q558 845 558 812'/%3E%3Ccircle cx='300' cy='450' r='4' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+ background-color:#020305;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='3.2' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round' filter='url(%23glow)'%3E%3C!-- contorno del campo --%3E%3Cpath d='M175 28 L625 28 L785 572 L15 572 Z'/%3E%3C!-- linea de medio campo y circulo central --%3E%3Cpath d='M15 300 H785'/%3E%3Cellipse cx='400' cy='300' rx='82' ry='65'/%3E%3Ccircle cx='400' cy='300' r='4' fill='%23ffffff'/%3E%3C!-- area superior --%3E%3Cpath d='M265 28 L535 28 L565 160 L235 160 Z'/%3E%3Cpath d='M340 28 L460 28 L470 88 L330 88 Z'/%3E%3Cpath d='M235 160 Q400 225 565 160'/%3E%3C!-- porteria superior --%3E%3Cpath d='M350 28 L350 7 L450 7 L450 28'/%3E%3C!-- area inferior --%3E%3Cpath d='M235 440 L565 440 L535 572 L265 572 Z'/%3E%3Cpath d='M330 512 L470 512 L460 572 L340 572 Z'/%3E%3Cpath d='M235 440 Q400 375 565 440'/%3E%3C!-- porteria inferior --%3E%3Cpath d='M350 572 L350 593 L450 593 L450 572'/%3E%3C!-- arcos de esquina --%3E%3Cpath d='M15 545 Q45 545 45 572 M785 545 Q755 545 755 572 M175 28 Q175 58 205 58 M625 28 Q625 58 595 58'/%3E%3C/g%3E%3C/svg%3E");
+ background-position:center;background-size:100% 100%;background-repeat:no-repeat;
  box-shadow:inset 0 0 35px #000;
 }
 .lineup-pitch:before,.lineup-pitch:after{content:none!important}
-.lineup-pitch-crest{position:absolute;z-index:5;top:3%;left:4%;width:14%;height:13%;object-fit:contain;filter:drop-shadow(0 3px 8px #000);pointer-events:none}
-.lineup-rows{position:relative;z-index:3;min-height:0;height:100%;padding:2% 1%;display:flex;flex-direction:column;justify-content:space-around;gap:0}
+.lineup-pitch-crest{position:absolute;z-index:5;top:3%;left:3%;width:11%;height:15%;object-fit:contain;filter:drop-shadow(0 3px 8px #000);pointer-events:none}
+.lineup-rows{position:relative;z-index:3;min-height:0;height:100%;padding:1% 1%;display:flex;flex-direction:column;justify-content:space-around;gap:0}
 .lineup-row{flex:1;min-height:0;align-items:center}
 .lineup-position{z-index:4;width:min(125px,24%);min-height:0}
-.lineup-slot-avatar{width:clamp(42px,7vw,64px);height:clamp(42px,7vw,64px)}
-.lineup-slot-name{font-size:clamp(9px,1.1vw,12px)}
+.lineup-slot-avatar{width:clamp(42px,6vw,60px);height:clamp(42px,6vw,60px)}
+.lineup-slot-name{font-size:clamp(9px,1vw,12px)}
 @media(max-width:600px){
- .lineup-pitch{aspect-ratio:2/3;min-height:0}
- .lineup-pitch-crest{width:15%;height:12%;top:3%;left:3%}
+ .lineup-pitch{aspect-ratio:4/3;min-height:0}
+ .lineup-pitch-crest{width:12%;height:14%;top:3%;left:3%}
  .lineup-rows{padding:1% 0}
  .lineup-position{width:25%}
- .lineup-slot-avatar{width:42px;height:42px}
+ .lineup-slot-avatar{width:40px;height:40px}
 }
 
 </style>
