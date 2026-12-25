@@ -1560,7 +1560,13 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 </section>
 
 <script type="module">
-import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+const supabaseModule = await import("https://esm.sh/@supabase/supabase-js@2").catch(error=>{
+  const status=document.getElementById("loginStatus");
+  if(status)status.textContent="No se pudo cargar el sistema de acceso. Recarga la página e inténtalo de nuevo.";
+  console.error("GTFL: no se pudo cargar Supabase",error);
+  throw error;
+});
+const {createClient}=supabaseModule;
 
 const supabase = createClient(
   "https://jnnmdcczryxcktyineps.supabase.co",
@@ -4352,14 +4358,22 @@ async function perform(action,extra){
 // ======================================
 
 $("login").onclick=async()=>{
+  const loginButton=$("login");
+  loginButton.disabled=true;
   $("loginStatus").textContent="Conectando con Discord...";
 
-  const {error}=await supabase.auth.signInWithOAuth({
-    provider:"discord",
-    options:{redirectTo:window.location.href}
-  });
-
-  if(error)$("loginStatus").textContent=error.message;
+  try{
+    const redirectUrl=window.location.origin+window.location.pathname;
+    const {error}=await supabase.auth.signInWithOAuth({
+      provider:"discord",
+      options:{redirectTo:redirectUrl}
+    });
+    if(error)throw error;
+  }catch(error){
+    console.error("GTFL: error al iniciar sesión con Discord",error);
+    $("loginStatus").textContent=error.message||"No se pudo iniciar sesión con Discord.";
+    loginButton.disabled=false;
+  }
 };
 
 $("logout").onclick=async()=>{
@@ -4411,7 +4425,12 @@ async function checkAccess(){
   }
 }
 
-checkAccess();
+checkAccess().catch(error=>{
+  console.error("GTFL: error al comprobar la sesión",error);
+  $("loginScreen").classList.remove("hidden");
+  $("privatePanel").classList.add("hidden");
+  $("loginStatus").textContent=error.message||"No se pudo comprobar la sesión. Recarga la página.";
+});
 </script>
 
 </body>
