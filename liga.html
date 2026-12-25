@@ -1156,17 +1156,18 @@ function getOfficialScore(report) {
     const homeFFT = report.fft_home === true;
     const awayFFT = report.fft_away === true;
 
-    if (homeFFT && awayFFT) {
-        return { home: 0, away: 0 };
+    if (homeFFT && awayFFT) return { home: 0, away: 0 };
+
+    // FFT (J) y FFT (P) guardan el marcador ajustado calculado por el panel.
+    if (report.fft_type === "played" || report.fft_type === "post") {
+        return {
+            home: Number(report.home_score ?? 0),
+            away: Number(report.away_score ?? 0)
+        };
     }
 
-    if (homeFFT) {
-        return { home: 0, away: 3 };
-    }
-
-    if (awayFFT) {
-        return { home: 3, away: 0 };
-    }
+    if (homeFFT) return { home: 0, away: 3 };
+    if (awayFFT) return { home: 3, away: 0 };
 
     return {
         home: Number(report.home_score ?? 0),
@@ -1318,7 +1319,7 @@ async function loadLeague() {
 
         const reportsRes = await supabase
             .from("public_approved_match_reports")
-            .select("id,fixture_id,home_score,away_score,fft_home,fft_away")
+            .select("id,fixture_id,home_score,away_score,fft_home,fft_away,fft_type,fft_minute")
             .order("id", { ascending: false });
 
         if (reportsRes.error) throw reportsRes.error;
