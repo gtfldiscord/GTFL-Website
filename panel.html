@@ -1944,167 +1944,30 @@ async function copySubmittedActa(reportId,confirmation){
 // ======================================
 
 function createEventForm(match){
-  const container=document.createElement("div");
-  container.className="event-form";
-  const rows=document.createElement("div");
-
-  container.appendChild(text("h3","Eventos del partido"));
-  container.appendChild(text(
-    "p",
-    "Registra los goles y las tarjetas. El marcador se calculará automáticamente."
-  ));
-
-  const addRow=button("Añadir evento",()=>{
-    const row=document.createElement("div");
-    row.className="event-row";
-
-    const type=makeSelect([
-      {value:"goal",label:"Gol"},
-      {value:"yellow_card",label:"Tarjeta amarilla"},
-      {value:"red_card",label:"Tarjeta roja"}
-    ],"Tipo de evento");
-
-    const club=makeSelect([
-      {value:match.home_club_id,label:match.home_name},
-      {value:match.away_club_id,label:match.away_name}
-    ],"Seleccionar equipo");
-
-    const player=makeSelect([],"Seleccionar jugador");
-    const assist=makeSelect([],"Sin asistencia");
-
-    const minute=document.createElement("input");
-    minute.type="number";
-    minute.min="0";
-    minute.max="150";
-    minute.placeholder="Minuto (ej. 90)";
-
-    const stoppage=document.createElement("input");
-    stoppage.type="number";
-    stoppage.min="0";
-    stoppage.max="30";
-    stoppage.placeholder="Descuento (ej. 4; dejar vacío si no hay)";
-
-    const assistLabel=text("p","Asistencia (solo para goles)");
-    const ownGoalLabel=document.createElement("label");
-    ownGoalLabel.className="checkline";
-
-    const ownGoal=document.createElement("input");
-    ownGoal.type="checkbox";
-
-    ownGoalLabel.append(ownGoal,document.createTextNode(" Gol en propia puerta"));
-
-    function updatePlayers(){
-      const players=currentData.players
-        .filter(p=>p.active!==false&&Number(p.club_id)===Number(club.value))
-        .map(p=>({value:p.id,label:playerDisplayName(p)}));
-
-      player.replaceChildren();
-      const p0=document.createElement("option");
-      p0.value="";
-      p0.textContent="Seleccionar jugador";
-      player.appendChild(p0);
-
-      players.forEach(p=>{
-        const o=document.createElement("option");
-        o.value=p.value;
-        o.textContent=p.label;
-        player.appendChild(o);
-      });
-
-      assist.replaceChildren();
-      const a0=document.createElement("option");
-      a0.value="";
-      a0.textContent="Sin asistencia";
-      assist.appendChild(a0);
-
-      players.forEach(p=>{
-        const o=document.createElement("option");
-        o.value=p.value;
-        o.textContent=p.label;
-        assist.appendChild(o);
-      });
-    }
-
-    function updateType(){
-      const goal=type.value==="goal";
-      assist.classList.toggle("hidden",!goal);
-      assistLabel.classList.toggle("hidden",!goal);
-      ownGoalLabel.classList.toggle("hidden",!goal);
-
-      if(!goal){
-        assist.value="";
-        ownGoal.checked=false;
-      }
-    }
-
-    ownGoal.addEventListener("change",()=>{
-      if(ownGoal.checked)assist.value="";
-      assist.disabled=ownGoal.checked;
-    });
-
-    club.addEventListener("change",updatePlayers);
-    type.addEventListener("change",updateType);
-
-    row.append(
-      text("div","Nuevo evento","event-title"),
-      type,club,player,minute,stoppage,
-      assistLabel,assist,ownGoalLabel
-    );
-
-    row.appendChild(button("Eliminar evento",()=>row.remove()));
-    rows.appendChild(row);
-  });
-
-  addRow.className="secondary";
-  container.append(rows,addRow);
-
-  container.collectEvents=()=>{
-    const result=[];
-
-    for(const row of rows.children){
-      const fields=row.querySelectorAll("select,input");
-
-      const type=fields[0];
-      const club=fields[1];
-      const player=fields[2];
-      const minute=fields[3];
-      const stoppage=fields[4];
-      const assist=fields[5];
-      const ownGoal=fields[6];
-
-      if(!type.value||!club.value||!player.value||minute.value===""){
-        throw new Error("Completa tipo, equipo, jugador y minuto de cada evento.");
-      }
-
-      if(type.value!=="goal"&&ownGoal.checked){
-        throw new Error("Solo los goles pueden ser autogoles.");
-      }
-
-      if(ownGoal.checked&&assist.value){
-        throw new Error("Un autogol no puede tener asistencia.");
-      }
-
-      result.push({
-        type:type.value,
-        clubId:Number(club.value),
-        playerId:Number(player.value),
-        minute:Number(minute.value),
-        stoppageTime:Number(stoppage.value||0),
-        assistPlayerId:ownGoal.checked||!assist.value
-          ?null
-          :Number(assist.value),
-        ownGoal:ownGoal.checked
-      });
-    }
-
-    return result;
-  };
-
-  return container;
+ const c=document.createElement("div"),rows=document.createElement("div"),timeline=document.createElement("div"),items=[];c.className="event-form";timeline.className="fft-timeline-list";
+ c.append(text("h3","Timeline del partido"),text("p","Añade cada evento al timeline o descártalo."));
+ const add=button("+ Añadir evento",()=>{
+  const row=document.createElement("div");row.className="event-row";
+  const type=makeSelect([{value:"goal",label:"Gol"},{value:"yellow_card",label:"Tarjeta amarilla"},{value:"red_card",label:"Tarjeta roja"}],"Tipo");
+  const club=makeSelect([{value:match.home_club_id,label:match.home_name},{value:match.away_club_id,label:match.away_name}],"Equipo");
+  const player=makeSelect([],"Jugador"),assist=makeSelect([],"Asistencia");
+  const minute=document.createElement("input");minute.type="number";minute.placeholder="Minuto";minute.min=0;minute.max=150;
+  const stoppage=document.createElement("input");stoppage.type="number";stoppage.placeholder="Descuento";stoppage.min=0;stoppage.max=30;
+  const own=document.createElement("input");own.type="checkbox";
+  function players(){player.replaceChildren();assist.replaceChildren();const z=document.createElement("option");z.value="";z.textContent="Jugador";player.append(z);const x=document.createElement("option");x.value="";x.textContent="Sin asistencia";assist.append(x);currentData.players.filter(p=>p.active!==false&&Number(p.club_id)===Number(club.value)).forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=playerDisplayName(p);player.append(o);assist.append(o.cloneNode(true));});}
+  club.addEventListener("change",players);
+  row.append(type,club,player,minute,stoppage,assist,own,text("span","Autogol"));
+  row.append(button("Agregar al timeline",()=>{if(!type.value||!club.value||!player.value||minute.value===""){alert("Completa tipo, equipo, jugador y minuto.");return;}if(own.checked&&assist.value){alert("Un autogol no puede tener asistencia.");return;}
+   const item={type:type.value,clubId:Number(club.value),playerId:Number(player.value),minute:Number(minute.value),stoppageTime:Number(stoppage.value||0),assistPlayerId:own.checked||!assist.value?null:Number(assist.value),ownGoal:own.checked};items.push(item);
+   const entry=document.createElement("div");entry.className="fft-timeline-entry";entry.append(text("span",formatMinute({minute:item.minute,stoppage_time:item.stoppageTime})),text("strong",(item.type==="goal"?(item.ownGoal?"Autogol":"Gol"):item.type)+" · "+clubName(item.clubId)+" · "+playerDisplayName(playerById(item.playerId))));
+   entry.append(button("Quitar",()=>{items.splice(items.indexOf(item),1);entry.remove();},"secondary"));timeline.append(entry);row.remove();
+  },"success"),button("Descartar",()=>row.remove(),"secondary"));rows.append(row);players();
+ });
+ add.className="secondary";c.append(rows,add,text("h3","Eventos agregados"),timeline);
+ c.collectEvents=()=>items.slice().sort((a,b)=>a.minute-b.minute||a.stoppageTime-b.stoppageTime);return c;
 }
 
-// ======================================
-// DATOS DEL ACTA
+DATOS DEL ACTA
 // ======================================
 
 function createReportMetadata(match){
@@ -2156,110 +2019,15 @@ function createReportMetadata(match){
 // ======================================
 
 function createFftForm(match){
-  const container=document.createElement("div");
-
-  container.appendChild(text("h3","Informe FFT"));
-  container.appendChild(text(
-    "p",
-    "Selecciona el equipo o los equipos que han cometido FFT. Cada equipo sancionado perderá 1 punto cuando Dirección apruebe el informe."
-  ));
-
-  const choices=document.createElement("div");
-
-  const homeLabel=document.createElement("label");
-  homeLabel.className="fft-choice";
-
-  const homeInput=document.createElement("input");
-  homeInput.type="checkbox";
-
-  const homeText=document.createElement("span");
-  homeText.textContent=match.home_name+" (Local)";
-  homeLabel.append(homeInput,homeText);
-
-  const awayLabel=document.createElement("label");
-  awayLabel.className="fft-choice";
-
-  const awayInput=document.createElement("input");
-  awayInput.type="checkbox";
-
-  const awayText=document.createElement("span");
-  awayText.textContent=match.away_name+" (Visitante)";
-  awayLabel.append(awayInput,awayText);
-
-  choices.append(homeLabel,awayLabel);
-  container.appendChild(choices);
-
-  const info=document.createElement("div");
-  info.className="fft-info";
-
-  const status=text("p","Selecciona el equipo infractor.","hint");
-
-  function updateStatus(){
-    if(homeInput.checked&&awayInput.checked){
-      status.textContent=
-        "Ambos equipos: marcador 0-0. Cada uno pierde 1 punto si se aprueba.";
-    }else if(homeInput.checked){
-      status.textContent=
-        match.home_name+": marcador 0-3. El local pierde 1 punto si se aprueba.";
-    }else if(awayInput.checked){
-      status.textContent=
-        match.away_name+": marcador 3-0. El visitante pierde 1 punto si se aprueba.";
-    }else{
-      status.textContent="Selecciona el equipo infractor.";
-    }
-  }
-
-  homeInput.addEventListener("change",updateStatus);
-  awayInput.addEventListener("change",updateStatus);
-
-  info.appendChild(status);
-  container.appendChild(info);
-
-  const messageBox=document.createElement("div");
-  messageBox.className="fft-message";
-
-  const messageLabel=document.createElement("label");
-  messageLabel.textContent="Comunicado del árbitro";
-
-  const message=document.createElement("textarea");
-  message.maxLength=500;
-  message.placeholder="Ejemplo: FFT de Boca Juniors al no presentarse al partido.";
-
-  const counter=text("p","0/500","hint");
-
-  message.addEventListener("input",()=>{
-    counter.textContent=message.value.length+"/500";
-  });
-
-  messageBox.append(messageLabel,message,counter);
-  container.appendChild(messageBox);
-
-  container.collectFft=()=>{
-    if(!homeInput.checked&&!awayInput.checked){
-      throw new Error("Selecciona al menos un equipo infractor.");
-    }
-
-    const fftMessage=message.value.trim();
-
-    if(!fftMessage)throw new Error("Escribe el comunicado del informe FFT.");
-    if(fftMessage.length>500)throw new Error("El comunicado no puede superar los 500 caracteres.");
-
-    return{
-      fftHome:homeInput.checked,
-      fftAway:awayInput.checked,
-      fftMessage
-    };
-  };
-
-  return container;
+ const c=document.createElement("div");c.append(text("h3","Informe FFT"));
+ const type=makeSelect([{value:"normal",label:"FFT Normal · No jugado"},{value:"played",label:"FFT (J) · Jugado hasta un minuto"},{value:"post",label:"FFT (P) · Infracción posterior"}],"Tipo FFT");addField(c,"Tipo FFT",type);
+ const minute=document.createElement("input");minute.type="number";minute.min=0;minute.max=150;minute.placeholder="Minuto límite";const mw=addField(c,"Minuto · FFT (J)",minute);mw.classList.add("hidden");type.addEventListener("change",()=>mw.classList.toggle("hidden",type.value!=="played"));
+ const home=document.createElement("input");home.type="checkbox";const away=document.createElement("input");away.type="checkbox";const h=document.createElement("label");h.className="fft-choice";h.append(home,document.createTextNode(match.home_name+" (Local)"));const a=document.createElement("label");a.className="fft-choice";a.append(away,document.createTextNode(match.away_name+" (Visitante)"));c.append(h,a);
+ const msg=document.createElement("textarea");msg.maxLength=500;msg.placeholder="Comunicado del árbitro";c.appendChild(msg);
+ c.collectFft=()=>{if(!type.value)throw Error("Selecciona el tipo FFT.");if(!home.checked&&!away.checked)throw Error("Selecciona equipo infractor.");if(type.value==="played"&&(minute.value===""||!Number.isInteger(Number(minute.value))||Number(minute.value)<0||Number(minute.value)>150))throw Error("Indica el minuto límite.");const fftMessage=msg.value.trim();if(!fftMessage||fftMessage.length>500)throw Error("Escribe el comunicado (máx. 500).");return{fftType:type.value,fftMinute:type.value==="played"?Number(minute.value):null,fftHome:home.checked,fftAway:away.checked,fftMessage};};return c;
 }
 
-// ======================================
-// PARTIDOS
-// ======================================
-
-// ======================================
-// PARTIDOS · ATF ADMIN
+PARTIDOS · ATF ADMIN
 // ======================================
 
 function renderMatches(){
@@ -2570,41 +2338,18 @@ function renderMatches(){
                 formContainer.replaceChildren();
 
                 const fftForm=createFftForm(match);
+                const eventForm=createEventForm(match);eventForm.classList.add("hidden");
+                fftForm.querySelector("select").addEventListener("change",()=>eventForm.classList.toggle("hidden",fftForm.querySelector("select").value==="normal"||!fftForm.querySelector("select").value));
 
                 const submit=button(
                     "Enviar informe FFT",
                     async()=>{
                         try{
                             const fft=fftForm.collectFft();
-
-                            const expectedHomeScore=
-                                fft.fftHome&&!fft.fftAway?0:
-                                !fft.fftHome&&fft.fftAway?3:0;
-
-                            const expectedAwayScore=
-                                fft.fftHome&&!fft.fftAway?3:0;
-
-                            if(!confirm(
-                                "¿Enviar el informe FFT?\n\n"+
-                                "Local: "+(fft.fftHome
-                                    ?"Infractor (-1 punto)"
-                                    :"Sin sanción")+
-                                "\nVisitante: "+(fft.fftAway
-                                    ?"Infractor (-1 punto)"
-                                    :"Sin sanción")+
-                                "\nMarcador: "+expectedHomeScore+
-                                " - "+expectedAwayScore+
-                                "\n\nComunicado:\n"+fft.fftMessage
-                            ))return;
-
-                            const result=await callPanel("submit",{
-                                fixtureId:match.id,
-                                mode:"fft",
-                                events:[],
-                                fftHome:fft.fftHome,
-                                fftAway:fft.fftAway,
-                                fftMessage:fft.fftMessage
-                            });
+                            const events=fft.fftType==="normal"?[]:eventForm.collectEvents();
+                            if(fft.fftType!=="normal"&&!events.length)throw Error("Añade al menos un evento al timeline.");
+                            if(!confirm("Enviar FFT "+fft.fftType.toUpperCase()+"?\\nLocal: "+(fft.fftHome?"Infractor (-1 punto)":"Sin sanción")+"\\nVisitante: "+(fft.fftAway?"Infractor (-1 punto)":"Sin sanción")+"\\nEventos: "+events.length+"\\nComunicado: "+fft.fftMessage))return;
+                            const result=await callPanel("submit",{fixtureId:match.id,mode:"fft",events,fftType:fft.fftType,fftMinute:fft.fftMinute,fftHome:fft.fftHome,fftAway:fft.fftAway,fftMessage:fft.fftMessage});
 
                             await copySubmittedActa(
                                 result.reportId,
@@ -2620,7 +2365,7 @@ function renderMatches(){
                     "danger"
                 );
 
-                formContainer.append(fftForm,submit);
+                formContainer.append(fftForm,eventForm,submit);
             },"danger");
 
             modeButtons.append(normalButton,fftButton);
