@@ -1967,7 +1967,7 @@ function createEventForm(match){
  c.collectEvents=()=>items.slice().sort((a,b)=>a.minute-b.minute||a.stoppageTime-b.stoppageTime);return c;
 }
 
-DATOS DEL ACTA
+// DATOS DEL ACTA
 // ======================================
 
 function createReportMetadata(match){
@@ -2027,7 +2027,7 @@ function createFftForm(match){
  c.collectFft=()=>{if(!type.value)throw Error("Selecciona el tipo FFT.");if(!home.checked&&!away.checked)throw Error("Selecciona equipo infractor.");if(type.value==="played"&&(minute.value===""||!Number.isInteger(Number(minute.value))||Number(minute.value)<0||Number(minute.value)>150))throw Error("Indica el minuto límite.");const fftMessage=msg.value.trim();if(!fftMessage||fftMessage.length>500)throw Error("Escribe el comunicado (máx. 500).");return{fftType:type.value,fftMinute:type.value==="played"?Number(minute.value):null,fftHome:home.checked,fftAway:away.checked,fftMessage};};return c;
 }
 
-PARTIDOS · ATF ADMIN
+// PARTIDOS · ATF ADMIN
 // ======================================
 
 function renderMatches(){
