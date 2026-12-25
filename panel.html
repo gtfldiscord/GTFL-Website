@@ -2987,7 +2987,7 @@ function makeActa(report,emojiOverrides={}){
         else if(event.event_type==="yellow_card")lines.push("**"+tick+minute+tick+"** "+EMOJI.yellow+" "+(club||"")+" "+who);
         else if(event.event_type==="red_card")lines.push("**"+tick+minute+tick+"** "+EMOJI.red+" "+(club||"")+" "+who);
       });
-      lines.push("**"+tick+"90'"+tick+"** Final del partido");
+      lines.push("**"+tick+(type==="played"?String(report.fft_minute)+"'":"90'")+tick+"** Final del partido");
     }
     lines.push("");
     if(report.status==="approved"&&report.is_reverted!==true){lines.push("**SANCIÓN APLICADA**");lines.push("Cada equipo infractor pierde 1 punto en la clasificación.");}
