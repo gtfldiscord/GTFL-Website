@@ -1027,6 +1027,24 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
     color:white;
 }
 
+.lineup-pitch-stage{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    width:100%;
+}
+.lineup-pitch-stage .lineup-pitch{flex:1 1 auto;min-width:0}
+.lineup-brand-logo{
+    flex:0 0 118px;
+    width:118px;
+    height:118px;
+    object-fit:contain;
+    filter:drop-shadow(0 5px 14px rgba(0,0,0,.35));
+}
+@media(max-width:600px){
+    .lineup-pitch-stage{gap:8px}
+    .lineup-brand-logo{flex-basis:64px;width:64px;height:64px}
+}
 .lineup-pitch{
     position:relative;
     overflow:hidden;
@@ -2624,8 +2642,16 @@ awayButton.classList.add("lineup-side-button");
 
 sideButtons.append(homeButton,awayButton);
 
+const pitchStage=document.createElement("div");
+pitchStage.className="lineup-pitch-stage";
+
 const pitch=document.createElement("div");
 pitch.className="lineup-pitch";
+
+const lineupBrand=document.createElement("img");
+lineupBrand.className="lineup-brand-logo";
+lineupBrand.src="logo-transparente.png";
+lineupBrand.alt="GTFL";
 
 const pitchCrest=document.createElement("img");
 pitchCrest.className="lineup-pitch-crest";
@@ -2633,6 +2659,7 @@ pitchCrest.alt="Escudo del club";
 const pitchRows=document.createElement("div");
 pitchRows.className="lineup-rows";
 pitch.append(pitchCrest,pitchRows);
+pitchStage.append(pitch,lineupBrand);
 
 function updatePitchCrest(){
     const clubId=Number(activeLineupSide==="home"?match.home_club_id:match.away_club_id);
@@ -2662,7 +2689,7 @@ lineupPanel.append(
     lineupHeading,
     lineupControls,
     sideButtons,
-    pitch,
+    pitchStage,
     bench,
     lineupNote
 );
@@ -2856,7 +2883,7 @@ const lineupExport=button("Exportar imagen",()=>{
 lineupExport.classList.add("lineup-export-button");
 lineupPanel.appendChild(lineupExport);
 
-async function exportLineupImage(side){
+async async function exportLineupImage(side){
     const button=lineupExport;
     const originalText=button.textContent;
     button.disabled=true;
@@ -2865,22 +2892,21 @@ async function exportLineupImage(side){
         if(typeof window.html2canvas!=="function"){
             throw new Error("No se ha podido cargar el capturador de imagen. Recarga el panel e inténtalo otra vez.");
         }
-        // Captura el campo REAL que se ve en pantalla: no lo redibuja.
-        const canvas=await window.html2canvas(pitch,{
+        // Captura el mismo bloque que se ve en pantalla, sin redibujar el campo.
+        const canvas=await window.html2canvas(pitchStage,{
             backgroundColor:null,
             scale:2,
             useCORS:true,
             allowTaint:false,
             logging:false,
-            imageTimeout:15000
+            imageTimeout:20000
         });
         const blob=await new Promise((resolve,reject)=>{
             canvas.toBlob(file=>file?resolve(file):reject(new Error("No se pudo crear el archivo PNG.")),"image/png");
         });
         const url=URL.createObjectURL(blob);
         const link=document.createElement("a");
-        const exportId=Date.now()+"-"+Math.random().toString(36).slice(2,8);
-        link.download="GTFL-alineacion-"+side+"-"+exportId+".png";
+        link.download="GTFL-alineacion-"+side+"-"+Date.now()+".png";
         link.href=url;
         document.body.appendChild(link);
         link.click();
@@ -2888,7 +2914,7 @@ async function exportLineupImage(side){
         setTimeout(()=>URL.revokeObjectURL(url),60000);
     }catch(error){
         console.error("GTFL: error al exportar la alineación",error);
-        alert(error.message||"No se pudo exportar la alineación. Vuelve a intentarlo.");
+        alert("No se pudo exportar la alineación: "+(error.message||"error desconocido"));
     }finally{
         button.disabled=false;
         button.textContent=originalText;
