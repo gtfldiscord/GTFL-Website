@@ -2971,8 +2971,12 @@ function makeActa(report,emojiOverrides={}){
     const type=report.fft_type||"normal";
     const typeLabel=type==="played"?"FFT (J) · PARTIDO JUGADO":type==="post"?"FFT (P) · INFRACCIÓN POSTERIOR":"FFT NORMAL · PARTIDO NO JUGADO";
     lines.push("**"+typeLabel+"**");
-    const refs=(report.referee_discord_id?[report.referee_discord_id]:[]).map(id=>"<@"+id+">");
+    const refs=(report.referee_discord_ids||[report.referee_discord_id].filter(Boolean)).map(id=>"<@"+id+">");
+    const streamers=(report.streamer_discord_ids||[]).map(id=>"<@"+id+">");
+    const journalists=(report.journalist_discord_ids||[]).map(id=>"<@"+id+">");
     lines.push(EMOJI.referee+" **REF:** "+(refs.length?refs.join(", "):"N/A"));
+    lines.push(EMOJI.journalist+" **PERIODISTAS:** "+(journalists.length?journalists.join(", "):"N/A"));
+    lines.push(EMOJI.streamer+" **STREAMER:** "+(streamers.length?streamers.join(", "):"N/A"));
     lines.push("Equipo infractor: "+fftDescription(report,fixture));
     if(type==="played")lines.push("Minuto límite: "+report.fft_minute+"'");
     if(report.fft_message){lines.push("");lines.push("**COMUNICADO DEL ÁRBITRO**");lines.push(report.fft_message);}
@@ -2994,6 +2998,14 @@ function makeActa(report,emojiOverrides={}){
       });
       lines.push("**"+tick+(type==="played"?String(report.fft_minute)+"'":"90'")+tick+"** Final del partido");
     }
+    const mvp=playerById(report.mvp_player_id);
+    lines.push("");lines.push("**MAN OF THE MATCH**");
+    lines.push(mvp?clubEmoji(clubName(mvp.club_id))+" | "+discordUser(mvp):"N/A");
+    lines.push("");lines.push("**MENCIONES:**");
+    [{emoji:"🥇",id:report.podium_1_player_id},{emoji:"🥈",id:report.podium_2_player_id},{emoji:"🥉",id:report.podium_3_player_id}].forEach(item=>{
+      const player=playerById(item.id);
+      lines.push(player?item.emoji+" | "+clubEmoji(clubName(player.club_id))+" "+discordUser(player):item.emoji+" | N/A");
+    });
     lines.push("");
     if(report.status==="approved"&&report.is_reverted!==true){lines.push("**SANCIÓN APLICADA**");lines.push("Cada equipo infractor pierde 1 punto en la clasificación.");}
     else if(report.is_reverted===true){lines.push("Informe FFT revertido. No cuenta el resultado ni la sanción.");}
