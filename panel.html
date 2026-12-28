@@ -2353,7 +2353,7 @@ function renderMatches(){
                 formContainer.replaceChildren();
 
                 const eventForm=createEventForm(match);
-                const metadataForm=createReportMetadata(match,{home:Object.values(lineupSelections.home).filter(Boolean).at(-1),away:Object.values(lineupSelections.away).filter(Boolean).at(-1)});
+                const metadataForm=createReportMetadata(match,{home:lineupSelections.home[(formationRows(formationSelect.value).length-1)+'-0'],away:lineupSelections.away[(formationRows(formationSelect.value).length-1)+'-0']});
 
                 const submit=button(
                     "Enviar informe normal",
@@ -2411,7 +2411,7 @@ function renderMatches(){
 
                 const fftForm=createFftForm(match);
                 const eventForm=createEventForm(match);eventForm.classList.add("hidden");
-                const metadataForm=createReportMetadata(match,{home:Object.values(lineupSelections.home).filter(Boolean).at(-1),away:Object.values(lineupSelections.away).filter(Boolean).at(-1)});metadataForm.classList.add("hidden");
+                const metadataForm=createReportMetadata(match,{home:lineupSelections.home[(formationRows(formationSelect.value).length-1)+'-0'],away:lineupSelections.away[(formationRows(formationSelect.value).length-1)+'-0']});metadataForm.classList.add("hidden");
                 fftForm.querySelector("select").addEventListener("change",()=>{
                     const hasTimeline=fftForm.querySelector("select").value!=="normal"&&!!fftForm.querySelector("select").value;
                     eventForm.classList.toggle("hidden",!hasTimeline);
