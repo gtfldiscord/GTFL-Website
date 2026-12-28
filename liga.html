@@ -1979,30 +1979,22 @@ function renderDevilsBracket() {
 /* CARGAR PARTIDOS GUARDADOS DE COPA DEVILS */
 
 async function loadCopaDevils() {
-    setStatus("devils-status", "Cargando eliminatorias...");
+    setStatus("devils-status", "Comprobando si la liga ha terminado...");
 
     try {
-        const { data, error } = await supabase
-            .from("copa_devils_matches")
-            .select("*");
-
+        const { data, error } = await supabase.functions.invoke("gtfl-panel", {
+            body: { action: "public_copa_devils" }
+        });
         if (error) throw error;
+        if (!data || data.error) throw new Error(data?.error || "No se pudo consultar la Copa Devils.");
 
-        devilsMatches = data || [];
-
+        devilsMatches = data.matches || [];
         renderDevilsBracket();
 
     } catch (error) {
         console.error("Error cargando Copa Devils:", error);
-
         const message = error?.message || "Error desconocido.";
-
-        setStatus(
-            "devils-status",
-            "Error al cargar Copa Devils: " + message,
-            "error"
-        );
-
+        setStatus("devils-status","Error al cargar Copa Devils: "+message,"error");
         document.getElementById("devils-quarterfinals").innerHTML = "";
         document.getElementById("devils-semifinals").innerHTML = "";
         document.getElementById("devils-final").innerHTML = "";
