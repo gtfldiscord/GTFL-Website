@@ -2145,9 +2145,15 @@ function renderMatches(){
     const toolbarLeft=document.createElement("div");
     toolbarLeft.className="matches-toolbar-left";
 
+    const competitionOptions=[...new Set([
+        ...fixtures.map(f=>f.competition).filter(Boolean),
+        "Copa GTFL",
+        "Copa Devils",
+        "Recopa GTFL"
+    ])].map(value=>({value,label:value}));
+
     const competitionFilter=makeSelect(
-        [...new Set(fixtures.map(f=>f.competition).filter(Boolean))]
-            .map(value=>({value,label:value})),
+        competitionOptions,
         "Todas las competiciones"
     );
 
