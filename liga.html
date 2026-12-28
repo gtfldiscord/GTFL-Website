@@ -2010,8 +2010,10 @@ async function loadRecopa(){
         if(error)throw error;
         if(!data||data.error)throw new Error(data?.error||"No se pudo consultar el estado.");
         if(data.isUnlocked){
-            status.textContent="Recopa GTFL desbloqueada. Los participantes están pendientes de confirmación.";
-            card.innerHTML='<div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Participante por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Participante por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-match-status waiting">PENDIENTE DE PARTICIPANTES</div>';
+            const home=findClub(data.homeClubId),away=findClub(data.awayClubId);
+            const homeName=home?.name||"Participante por confirmar",awayName=away?.name||"Participante por confirmar";
+            status.textContent=home&&away?"Participantes confirmados para la Recopa GTFL.":"Recopa GTFL desbloqueada. Dirección está confirmando los participantes.";
+            card.innerHTML='<div class="devils-team pending-team"><div class="devils-team-info"><img src="'+escapeHTML(home?logoForClub(homeName):"logo.png")+'" alt=""><span class="devils-team-name">'+escapeHTML(homeName)+'</span></div><span class="devils-score">-</span></div><div class="devils-team pending-team"><div class="devils-team-info"><img src="'+escapeHTML(away?logoForClub(awayName):"logo.png")+'" alt=""><span class="devils-team-name">'+escapeHTML(awayName)+'</span></div><span class="devils-score">-</span></div><div class="devils-match-status waiting">'+(home&&away?"FINAL · PENDIENTE":"PENDIENTE DE PARTICIPANTES")+'</div>';
         }else{
             status.textContent="La Recopa GTFL permanece bloqueada. Dirección anunciará los participantes cuando se habilite.";
             card.innerHTML='<div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Rival por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Rival por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-match-status waiting">BLOQUEADA</div>';
