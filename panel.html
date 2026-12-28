@@ -1860,26 +1860,42 @@ async function loadRecopaAdminState(){
   actions.replaceChildren();
   try{
     const state=await callPanel("recopa_state");
-    if(state.isUnlocked){
-      status.textContent="Recopa GTFL desbloqueada para todos.";
+    const clubs=currentData?.clubs||[];
+    const clubLabel=id=>clubs.find(x=>Number(x.id)===Number(id))?.name||"Participante por confirmar";
+    if(!state.isUnlocked){
+      status.textContent="Recopa GTFL bloqueada. Solo el propietario puede desbloquearla para todos.";
+      if(currentUser==="1551284524699226205"){
+        actions.appendChild(button("Desbloquear para todos",async()=>{
+          if(!confirm("¿Desbloquear la Recopa GTFL para todos los usuarios?"))return;
+          try{const result=await callPanel("unlock_recopa");status.textContent=result.message||"Recopa GTFL desbloqueada para todos.";await loadRecopaAdminState();}
+          catch(error){alert(error.message||"No se pudo desbloquear la Recopa.");}
+        },"success"));
+      }
       return;
     }
-    status.textContent="Recopa GTFL bloqueada. Los participantes todavía no se pueden confirmar.";
-    if(currentUser==="1551284524699226205"){
-      actions.appendChild(button("Desbloquear para todos",async()=>{
-        if(!confirm("¿Desbloquear la Recopa GTFL para todos los usuarios?"))return;
-        try{
-          const result=await callPanel("unlock_recopa");
-          status.textContent=result.message||"Recopa GTFL desbloqueada para todos.";
-          actions.replaceChildren();
-        }catch(error){alert(error.message||"No se pudo desbloquear la Recopa.");}
-      },"success"));
+    status.textContent="Recopa GTFL desbloqueada para todos.";
+    if(state.homeClubId&&state.awayClubId){
+      actions.appendChild(text("p",clubLabel(state.homeClubId)+" vs "+clubLabel(state.awayClubId),"section-description"));
     }
+    if(currentUser!=="1551284524699226205")return;
+    const home=makeSelect(clubs.map(x=>({value:x.id,label:x.name})),"Seleccionar primer participante");
+    const away=makeSelect(clubs.map(x=>({value:x.id,label:x.name})),"Seleccionar segundo participante");
+    home.value=state.homeClubId?String(state.homeClubId):"";
+    away.value=state.awayClubId?String(state.awayClubId):"";
+    addField(actions,"Primer participante",home);
+    addField(actions,"Segundo participante",away);
+    actions.appendChild(button("Guardar participantes",async()=>{
+      try{
+        if(!home.value||!away.value)throw new Error("Selecciona los dos participantes.");
+        const result=await callPanel("set_recopa_participants",{homeClubId:Number(home.value),awayClubId:Number(away.value)});
+        status.textContent=result.message||"Participantes confirmados.";
+        await loadRecopaAdminState();
+      }catch(error){alert(error.message||"No se pudieron guardar los participantes.");}
+    },"success"));
   }catch(error){
     status.textContent="No se pudo consultar la Recopa: "+error.message;
   }
 }
-
 // ======================================
 // COPIAR ACTA
 // ======================================
