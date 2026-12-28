@@ -3049,7 +3049,7 @@ function makeActa(report,emojiOverrides={}){
   const competition=String(fixture.competition||"").toLowerCase();
   const isDevils=competition.includes("devil"),isRecopa=competition.includes("recopa");
   const competitionEmoji=emojiOverrides.league??(isDevils?EMOJI.copa:isRecopa?EMOJI.recopa:EMOJI.league);
-  const round=fixture.round_name||fixture.round||fixture.phase||fixture.jornada||fixture.matchday||"?";
+  const round=fixture.competition_round||fixture.round_name||fixture.round||fixture.phase||fixture.jornada||fixture.matchday||"?";
   const roundText=String(round);
   const competitionTitle=isDevils?"Copa Devils - "+(roundText.toLowerCase().includes("semi")?"Semifinales":roundText.toLowerCase().includes("final")?"Final":roundText.toLowerCase().includes("cuart")?"Cuartos de final":roundText):isRecopa?"Recopa GTFL - Final":"Liga GTFL - Fecha "+roundText;
   const scoreDigit=value=>String(value??0).split("").map(x=>["0️⃣","1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣"][Number(x)]||x).join("");
