@@ -1879,7 +1879,7 @@ async function loadRecopaAdminState(){
         if(!home.value||!away.value)throw new Error("Selecciona los dos participantes.");
         const result=await callPanel("set_recopa_participants",{homeClubId:Number(home.value),awayClubId:Number(away.value)});
         status.textContent=result.message||"Participantes confirmados.";
-        await loadRecopaAdminState();
+        await refresh();
       }catch(error){alert(error.message||"No se pudieron guardar los participantes.");}
     },"success"));
   }catch(error){
