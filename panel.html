@@ -3068,18 +3068,20 @@ function makeActa(report,emojiOverrides={}){
     if(report.fft_message)lines.push("**COMUNICADO:** "+String(report.fft_message).trim());
     lines.push("");
   }
-  lines.push("**"+tick+"0'"+tick+"** Inicio Del Partido");
-  timelineEvents.forEach(event=>{
-    const player=playerById(event.player_id),assist=playerById(event.assist_player_id);
-    const eventClub=Number(event.club_id)===Number(fixture.home_club_id)?homeEmoji:awayEmoji;
-    const minute=formatMinute(event),playerMention=discordUser(player);
-    if(event.event_type==="goal"){
-      if(event.own_goal===true)lines.push("**"+tick+minute+tick+"** "+(eventClub?eventClub+" ":"")+playerMention+" "+EMOJI.ownGoal);
-      else lines.push("**"+tick+minute+tick+"** "+(eventClub?eventClub+" ":"")+playerMention+" ⚽"+(assist?" , "+discordUser(assist)+" 🍷":""));
-    }
-  });
-  if(isFft&&fftType==="played")lines.push("**"+tick+String(report.fft_minute)+"'"+tick+"** Final Del Partido");
-  else lines.push("**"+tick+"90'"+tick+"** Final Del Partido");
+  if(!isFft||fftType!=="normal"){
+    lines.push("**"+tick+"0'"+tick+"** Inicio Del Partido");
+    timelineEvents.forEach(event=>{
+      const player=playerById(event.player_id),assist=playerById(event.assist_player_id);
+      const eventClub=Number(event.club_id)===Number(fixture.home_club_id)?homeEmoji:awayEmoji;
+      const minute=formatMinute(event),playerMention=discordUser(player);
+      if(event.event_type==="goal"){
+        if(event.own_goal===true)lines.push("**"+tick+minute+tick+"** "+(eventClub?eventClub+" ":"")+playerMention+" "+EMOJI.ownGoal);
+        else lines.push("**"+tick+minute+tick+"** "+(eventClub?eventClub+" ":"")+playerMention+" ⚽"+(assist?" , "+discordUser(assist)+" 🍷":""));
+      }
+    });
+    if(isFft&&fftType==="played")lines.push("**"+tick+String(report.fft_minute)+"'"+tick+"** Final Del Partido");
+    else lines.push("**"+tick+"90'"+tick+"** Final Del Partido");
+  }
   const cards=events.filter(e=>e.event_type==="yellow_card"||e.event_type==="red_card").sort((a,b)=>Number(a.minute)-Number(b.minute)||Number(a.stoppage_time||0)-Number(b.stoppage_time||0));
   if(cards.length){
     lines.push("");lines.push("**SANCIONES:**");
