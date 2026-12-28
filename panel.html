@@ -1336,10 +1336,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
                     <span class="nav-icon">📋</span>Informes
                 </button>
 
-                <button id="playersTab">
-                    <span class="nav-icon">👥</span>Plantillas
-                </button>
-
                 <button id="calendarTab">
                     <span class="nav-icon">📅</span>Calendario
                 </button>
@@ -1389,24 +1385,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
                 <h3>Informes revertidos</h3>
                 <p>Historial de resultados que Dirección ha revertido.</p>
                 <div id="revertedReports"></div>
-            </section>
-
-            <!-- PLANTILLAS -->
-
-            <section id="playersArea" class="section hidden">
-                <h2>Gestión de plantillas</h2>
-                <p>Dirección puede administrar los jugadores de cada club.</p>
-
-                <div class="grid">
-                    <input id="newPlayerName" placeholder="Nombre del jugador">
-                    <select id="newPlayerClub"></select>
-                </div>
-
-                <input id="newPlayerDiscord" placeholder="Discord ID del jugador (opcional)">
-                <button class="success" id="addPlayer">Añadir jugador</button>
-
-                <h3>Jugadores registrados</h3>
-                <div id="playersList"></div>
             </section>
 
             <!-- CALENDARIO -->
@@ -1796,7 +1774,6 @@ async function refresh(){
 
     renderMatches();
     renderReports();
-    renderPlayers();
     renderCalendar();
 
     $("status").textContent="";
@@ -1813,7 +1790,6 @@ function showTab(tab){
   const areas=[
     "matchesArea",
     "reportsArea",
-    "playersArea",
     "calendarArea",
     "mediaArea"
   ];
@@ -1821,7 +1797,6 @@ function showTab(tab){
   const tabs=[
     "matchesTab",
     "reportsTab",
-    "playersTab",
     "calendarTab",
     "mediaTab"
   ];
@@ -1835,7 +1810,6 @@ function showTab(tab){
   const titles={
     matches:"Partidos",
     reports:"Informes",
-    players:"Plantillas",
     calendar:"Calendario",
     media:"Estudio de Media"
   };
@@ -1849,7 +1823,6 @@ function showTab(tab){
 
 $("matchesTab").onclick=()=>showTab("matches");
 $("reportsTab").onclick=()=>showTab("reports");
-$("playersTab").onclick=()=>showTab("players");
 $("calendarTab").onclick=()=>showTab("calendar");
 $("mediaTab").onclick=()=>showTab("media");
 
@@ -4207,7 +4180,6 @@ async function checkAccess(){
 
     if(!canApprove){
       $("reportsTab").classList.add("hidden");
-      $("playersTab").classList.add("hidden");
       $("mediaTab").classList.add("hidden");
     }
 
