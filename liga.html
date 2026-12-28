@@ -987,12 +987,22 @@ tbody tr:hover {
                 </div>
 
                 <div class="stat-card">
-                    <h3>TARJETAS</h3>
-                    <p id="cards-stat">Cargando...</p>
+                    <h3>MOTM</h3>
+                    <p id="motm-stat">Cargando...</p>
                 </div>
 
                 <div class="stat-card">
-                    <h3>PORTERÍAS A CERO</h3>
+                    <h3>TARJETAS AMARILLAS</h3>
+                    <p id="yellow-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>TARJETAS ROJAS</h3>
+                    <p id="red-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>PORTERÍAS IMBATIDAS · PORTEROS</h3>
                     <p id="clean-stat">Cargando...</p>
                 </div>
             </div>
@@ -1087,6 +1097,7 @@ let reports = [];
 let events = [];
 let players = [];
 let devilsMatches = [];
+let matchDetails = [];
 
 /* UTILIDADES */
 
@@ -1338,18 +1349,23 @@ async function loadLeague() {
 
         /* EVENTOS Y JUGADORES */
 
-        const [eventRes, playerRes] = await Promise.all([
+        const [eventRes, playerRes, detailsRes] = await Promise.all([
             supabase
                 .from("public_approved_match_events")
                 .select("id,report_id,fixture_id,event_type,minute,player_id,club_id,assist_player_id,stoppage_time,own_goal"),
 
             supabase
                 .from("players")
-                .select("*")
+                .select("*"),
+
+            supabase
+                .from("public_approved_match_details")
+                .select("id,fixture_id,report_id,motm_player_id,mention_1_player_id,mention_2_player_id,mention_3_player_id,home_goalkeeper_player_id,away_goalkeeper_player_id")
         ]);
 
         events = eventRes.error ? [] : (eventRes.data || []);
         players = playerRes.error ? [] : (playerRes.data || []);
+        matchDetails = detailsRes.error ? [] : (detailsRes.data || []);
 
         renderStandings();
         renderFixtures();
@@ -1387,8 +1403,10 @@ async function loadLeague() {
         document.getElementById("assists-stat").textContent =
             "No se pudieron cargar las estadísticas.";
 
-        document.getElementById("cards-stat").textContent =
-            "No se pudieron cargar las estadísticas.";
+        ["motm-stat","yellow-stat","red-stat"].forEach(id=>{
+            const el=document.getElementById(id);
+            if(el)el.textContent="No se pudieron cargar las estadísticas.";
+        });
 
         document.getElementById("clean-stat").textContent =
             "No se pudieron cargar las estadísticas.";
@@ -1521,92 +1539,44 @@ function renderFixtures() {
 /* ESTADÍSTICAS */
 
 function renderStatistics() {
-    const approvedReportIds = new Set(
-        reports.map(r => String(r.id))
-    );
+    const approvedReportIds = new Set(reports.map(r => String(r.id)));
+    const relevant = events.filter(e => e.report_id != null && approvedReportIds.has(String(e.report_id)));
+    const goals = new Map(), assists = new Map(), yellows = new Map(), reds = new Map(), motm = new Map(), cleanSheets = new Map();
 
-    const relevant = events.filter(e =>
-        e.report_id != null &&
-        approvedReportIds.has(String(e.report_id))
-    );
-
-    const goals = new Map();
-    const assists = new Map();
-    const cards = new Map();
-
-    function add(map, id) {
-        if (id == null) return;
-
-        map.set(
-            String(id),
-            (map.get(String(id)) || 0) + 1
-        );
-    }
-
-    relevant.forEach(e => {
-        const type = String(e.event_type || "").toLowerCase();
-
-        if (type === "goal" || type === "gol") {
-            if (e.own_goal !== true) add(goals, e.player_id);
-            if (e.assist_player_id) add(assists, e.assist_player_id);
-
-        } else if (
-            type.includes("yellow") ||
-            type.includes("amarilla") ||
-            type.includes("red") ||
-            type.includes("roja")
-        ) {
-            add(cards, e.player_id);
-        }
+    function add(map,id){if(id==null)return;map.set(String(id),(map.get(String(id))||0)+1);}
+    relevant.forEach(e=>{
+        const type=String(e.event_type||"").toLowerCase();
+        if(type==="goal"||type==="gol"){
+            if(e.own_goal!==true)add(goals,e.player_id);
+            if(e.assist_player_id&&e.own_goal!==true)add(assists,e.assist_player_id);
+        }else if(type.includes("yellow")||type.includes("amarilla"))add(yellows,e.player_id);
+        else if(type.includes("red")||type.includes("roja"))add(reds,e.player_id);
     });
 
-    function ranking(map) {
-        return [...map.entries()]
-            .sort((a, b) => b[1] - a[1])
-            .slice(0, 10)
-            .map(([id, n], i) =>
-                `${i + 1}. ${escapeHTML(playerName(id))}: ${n}`
-            )
-            .join(" | ") || "Todavía no hay datos registrados.";
+    const details=matchDetails.filter(d=>approvedReportIds.has(String(d.report_id)));
+    details.forEach(d=>add(motm,d.motm_player_id));
+
+    function ranking(map){
+        return [...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10)
+            .map(([id,n],i)=>`${i+1}. ${escapeHTML(playerName(id))}: ${n}`)
+            .join(" | ")||"Todavía no hay datos registrados.";
     }
+    document.getElementById("scorers-stat").textContent=ranking(goals);
+    document.getElementById("assists-stat").textContent=ranking(assists);
+    document.getElementById("motm-stat").textContent=ranking(motm);
+    document.getElementById("yellow-stat").textContent=ranking(yellows);
+    document.getElementById("red-stat").textContent=ranking(reds);
 
-    document.getElementById("scorers-stat").textContent = ranking(goals);
-    document.getElementById("assists-stat").textContent = ranking(assists);
-    document.getElementById("cards-stat").textContent = ranking(cards);
-
-    const cleanMap = new Map();
-
-    fixtures.forEach(f => {
-        const r = getApprovedReport(f.id);
-        if (!r) return;
-
-        const score = getOfficialScore(r);
-
-        if (!r.fft_home && score.away === 0) {
-            cleanMap.set(
-                String(f.home_club_id),
-                (cleanMap.get(String(f.home_club_id)) || 0) + 1
-            );
-        }
-
-        if (!r.fft_away && score.home === 0) {
-            cleanMap.set(
-                String(f.away_club_id),
-                (cleanMap.get(String(f.away_club_id)) || 0) + 1
-            );
-        }
+    fixtures.forEach(f=>{
+        const report=getApprovedReport(f.id);
+        if(!report)return;
+        const detail=details.find(d=>Number(d.fixture_id)===Number(f.id));
+        if(!detail)return;
+        const score=getOfficialScore(report);
+        if(!report.fft_home&&score.away===0&&detail.home_goalkeeper_player_id)add(cleanSheets,detail.home_goalkeeper_player_id);
+        if(!report.fft_away&&score.home===0&&detail.away_goalkeeper_player_id)add(cleanSheets,detail.away_goalkeeper_player_id);
     });
-
-    const cleanText = [...cleanMap.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .map(([id, n], i) => {
-            const c = findClub(id);
-            return `${i + 1}. ${escapeHTML(c?.name || "Club")}: ${n}`;
-        })
-        .join(" | ");
-
-    document.getElementById("clean-stat").textContent =
-        cleanText || "Todavía no hay porterías a cero.";
+    document.getElementById("clean-stat").textContent=ranking(cleanSheets);
 }
 
 /* COPA DEVILS */
