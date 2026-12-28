@@ -1987,7 +1987,7 @@ function createEventForm(match){
 // DATOS DEL ACTA
 // ======================================
 
-function createReportMetadata(match){
+function createReportMetadata(match,goalkeeperIds={}){
   const container=document.createElement("div");
   container.className="metadata-form";
   container.appendChild(text("h3","Datos del acta"));
@@ -1995,24 +1995,30 @@ function createReportMetadata(match){
   const referees=document.createElement("input");
   referees.placeholder="IDs Discord separados por comas (máx. 3 adicionales)";
   addField(container,"Árbitros",referees);
-  const refereeHint=text("small","El árbitro que envía el acta se añade automáticamente. Puedes añadir hasta 3 más.");
-  container.appendChild(refereeHint);
+  container.appendChild(text("small","El árbitro que envía el acta se añade automáticamente. Puedes añadir hasta 3 más."));
 
   const streamers=document.createElement("input");
   streamers.placeholder="IDs Discord separados por comas";
   addField(container,"Streamers",streamers);
-
   const journalists=document.createElement("input");
   journalists.placeholder="IDs Discord separados por comas";
   addField(container,"Periodistas",journalists);
 
-  const options=playerOptionsForMatch(match);
+  const homeKeepers=currentData.players.filter(p=>p.active!==false&&Number(p.club_id)===Number(match.home_club_id)).map(p=>({value:p.id,label:playerDisplayName(p)}));
+  const awayKeepers=currentData.players.filter(p=>p.active!==false&&Number(p.club_id)===Number(match.away_club_id)).map(p=>({value:p.id,label:playerDisplayName(p)}));
+  const homeGK=makeSelect(homeKeepers,"Seleccionar portero local");
+  const awayGK=makeSelect(awayKeepers,"Seleccionar portero visitante");
+  homeGK.value=goalkeeperIds.home?String(goalkeeperIds.home):"";
+  awayGK.value=goalkeeperIds.away?String(goalkeeperIds.away):"";
+  addField(container,"Portero · "+match.home_name,homeGK);
+  addField(container,"Portero · "+match.away_name,awayGK);
+  container.appendChild(text("small","Si has preparado la alineación, se detecta el jugador colocado en POR. Puedes corregirlo aquí antes de enviar el acta."));
 
+  const options=playerOptionsForMatch(match);
   const mvp=makeSelect(options,"Sin MVP seleccionado");
   const first=makeSelect(options,"Sin primer puesto");
   const second=makeSelect(options,"Sin segundo puesto");
   const third=makeSelect(options,"Sin tercer puesto");
-
   addField(container,"MVP del partido",mvp);
   addField(container,"Podio · 1.º puesto",first);
   addField(container,"Podio · 2.º puesto",second);
@@ -2022,12 +2028,13 @@ function createReportMetadata(match){
     refereeDiscordIds:referees.value.trim(),
     streamerDiscordIds:streamers.value.trim(),
     journalistDiscordIds:journalists.value.trim(),
+    homeGoalkeeperPlayerId:homeGK.value?Number(homeGK.value):null,
+    awayGoalkeeperPlayerId:awayGK.value?Number(awayGK.value):null,
     mvpPlayerId:mvp.value?Number(mvp.value):null,
     podium1PlayerId:first.value?Number(first.value):null,
     podium2PlayerId:second.value?Number(second.value):null,
     podium3PlayerId:third.value?Number(third.value):null
   });
-
   return container;
 }
 
@@ -2298,7 +2305,7 @@ function renderMatches(){
                 formContainer.replaceChildren();
 
                 const eventForm=createEventForm(match);
-                const metadataForm=createReportMetadata(match);
+                const metadataForm=createReportMetadata(match,{home:Object.values(lineupSelections.home).filter(Boolean).at(-1),away:Object.values(lineupSelections.away).filter(Boolean).at(-1)});
 
                 const submit=button(
                     "Enviar informe normal",
@@ -2356,7 +2363,7 @@ function renderMatches(){
 
                 const fftForm=createFftForm(match);
                 const eventForm=createEventForm(match);eventForm.classList.add("hidden");
-                const metadataForm=createReportMetadata(match);metadataForm.classList.add("hidden");
+                const metadataForm=createReportMetadata(match,{home:Object.values(lineupSelections.home).filter(Boolean).at(-1),away:Object.values(lineupSelections.away).filter(Boolean).at(-1)});metadataForm.classList.add("hidden");
                 fftForm.querySelector("select").addEventListener("change",()=>{
                     const hasTimeline=fftForm.querySelector("select").value!=="normal"&&!!fftForm.querySelector("select").value;
                     eventForm.classList.toggle("hidden",!hasTimeline);
