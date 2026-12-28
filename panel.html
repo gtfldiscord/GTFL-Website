@@ -1618,9 +1618,9 @@ const CLUB_EMOJIS = {
 
 const EMOJI = {
   league:"<:GTFLLeagueTrophy:1552393381274067054>",
-  referee:"<:Arbitro:1552394414876393544>",
-  yellow:"<:Amarilla:1552387656942493838>",
-  red:"<:Roja:1552387685698637865>",
+  referee:"<:REF:1485396814369652918>",
+  yellow:"<:YellowCard:1485395255413964820>",
+  red:"<:RedCard:1485395279929671771>",
   journalist:"<:Narrador:1552387395696201738>",
   streamer:"<:Entrevistador:1552388079023825026>",
   goal:"<:Gol:1552387500360601640>",
@@ -1919,7 +1919,9 @@ async function copySubmittedActa(reportId,confirmation){
       return input;
     }
 
-    const league=emojiField("Emoji de la competición (opcional)",EMOJI.league);
+    const competitionName=String(fixture.competition||"").toLowerCase();
+    const defaultCompetitionEmoji=competitionName.includes("devil")?EMOJI.copa:competitionName.includes("recopa")?EMOJI.recopa:EMOJI.league;
+    const league=emojiField("Emoji de la competición (opcional)",defaultCompetitionEmoji);
     const home=emojiField("Emoji equipo Local ("+fixture.home_name+")",clubEmoji(fixture.home_name));
     const away=emojiField("Emoji equipo Visitante ("+fixture.away_name+")",clubEmoji(fixture.away_name));
 
