@@ -1853,9 +1853,9 @@ async function loadRecopaAdminState(){
     const clubs=currentData?.clubs||[];
     const clubLabel=id=>clubs.find(x=>Number(x.id)===Number(id))?.name||"Participante por confirmar";
     if(!state.isUnlocked){
-      status.textContent="Recopa GTFL bloqueada. Solo el propietario puede desbloquearla para todos.";
+      status.textContent="Recopa GTFL pendiente. Añade los dos clubes participantes para crear la final.";
       if(currentUser==="1551284524699226205"){
-        actions.appendChild(button("Desbloquear para todos",async()=>{
+        actions.appendChild(button("Añadir rivales",async()=>{
           if(!confirm("¿Desbloquear la Recopa GTFL para todos los usuarios?"))return;
           try{const result=await callPanel("unlock_recopa");status.textContent=result.message||"Recopa GTFL desbloqueada para todos.";await loadRecopaAdminState();}
           catch(error){alert(error.message||"No se pudo desbloquear la Recopa.");}
@@ -2157,7 +2157,7 @@ function renderMatches(){
         {value:"approved",label:"Aprobados"}
     ],"Todos los estados");
     const roundFilter=makeSelect([
-        {value:"",label:"Todas las rondas"},
+        {value:"",label:"Todos"},
         {value:"Cuartos de final",label:"Cuartos de final"},
         {value:"Semifinales",label:"Semifinales"},
         {value:"Final",label:"Final"}
