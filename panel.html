@@ -1343,6 +1343,10 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
                 <button id="mediaTab">
                     <span class="nav-icon">🎨</span>Media
                 </button>
+
+                <button id="competitionsTab">
+                    <span class="nav-icon">🏆</span>Competiciones
+                </button>
             </nav>
 
             <div class="sidebar-bottom">
@@ -1411,6 +1415,18 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
                         <h3>PARTIDOS SIN FECHA</h3>
                         <div id="calendarUnassigned"></div>
                     </div>
+                </div>
+            </section>
+
+            <!-- COMPETICIONES -->
+
+            <section id="competitionsArea" class="section hidden">
+                <h2>Competiciones</h2>
+                <p>Control de desbloqueos oficiales de GTFL.</p>
+                <div class="calendar-panel" style="max-width:760px;margin-top:18px">
+                    <h3>RECOPA GTFL</h3>
+                    <p id="recopaAdminStatus">Comprobando estado...</p>
+                    <div id="recopaAdminAction"></div>
                 </div>
             </section>
 
@@ -1798,14 +1814,16 @@ function showTab(tab){
     "matchesArea",
     "reportsArea",
     "calendarArea",
-    "mediaArea"
+    "mediaArea",
+    "competitionsArea"
   ];
 
   const tabs=[
     "matchesTab",
     "reportsTab",
     "calendarTab",
-    "mediaTab"
+    "mediaTab",
+    "competitionsTab"
   ];
 
   areas.forEach(id=>$(id).classList.add("hidden"));
@@ -1818,7 +1836,8 @@ function showTab(tab){
     matches:"Partidos",
     reports:"Informes",
     calendar:"Calendario",
-    media:"Estudio de Media"
+    media:"Estudio de Media",
+    competitions:"Competiciones"
   };
 
   document.querySelector(".topbar h1").textContent=
@@ -1832,6 +1851,34 @@ $("matchesTab").onclick=()=>showTab("matches");
 $("reportsTab").onclick=()=>showTab("reports");
 $("calendarTab").onclick=()=>showTab("calendar");
 $("mediaTab").onclick=()=>showTab("media");
+$("competitionsTab").onclick=()=>{showTab("competitions");loadRecopaAdminState();};
+
+async function loadRecopaAdminState(){
+  const status=$("recopaAdminStatus"),actions=$("recopaAdminAction");
+  if(!status||!actions)return;
+  status.textContent="Comprobando estado...";
+  actions.replaceChildren();
+  try{
+    const state=await callPanel("recopa_state");
+    if(state.isUnlocked){
+      status.textContent="Recopa GTFL desbloqueada para todos.";
+      return;
+    }
+    status.textContent="Recopa GTFL bloqueada. Los participantes todavía no se pueden confirmar.";
+    if(currentUser==="1551284524699226205"){
+      actions.appendChild(button("Desbloquear para todos",async()=>{
+        if(!confirm("¿Desbloquear la Recopa GTFL para todos los usuarios?"))return;
+        try{
+          const result=await callPanel("unlock_recopa");
+          status.textContent=result.message||"Recopa GTFL desbloqueada para todos.";
+          actions.replaceChildren();
+        }catch(error){alert(error.message||"No se pudo desbloquear la Recopa.");}
+      },"success"));
+    }
+  }catch(error){
+    status.textContent="No se pudo consultar la Recopa: "+error.message;
+  }
+}
 
 // ======================================
 // COPIAR ACTA
