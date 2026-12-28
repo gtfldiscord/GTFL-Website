@@ -2988,8 +2988,16 @@ return card;
             });
     }
 
-    competitionFilter.addEventListener("change",applyFilters);
-    dayFilter.addEventListener("change",applyFilters);
+    competitionFilter.addEventListener("change",()=>{
+        const selected=competitionFilter.value;
+        const options=selected==="Recopa GTFL"
+            ?[{value:"",label:"Todas las rondas"},{value:"Final",label:"Final"}]
+            :[{value:"",label:"Todas las rondas"},{value:"Cuartos de final",label:"Cuartos de final"},{value:"Semifinales",label:"Semifinales"},{value:"Final",label:"Final"}];
+        roundFilter.replaceChildren(...options.map(item=>{const option=document.createElement("option");option.value=item.value;option.textContent=item.label;return option;}));
+        roundFilter.value="";
+        applyFilters();
+    });
+        dayFilter.addEventListener("change",applyFilters);
     statusFilter.addEventListener("change",applyFilters);
     roundFilter.addEventListener("change",applyFilters);
 
