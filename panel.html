@@ -1344,9 +1344,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
                     <span class="nav-icon">🎨</span>Media
                 </button>
 
-                <button id="competitionsTab">
-                    <span class="nav-icon">🏆</span>Competiciones
-                </button>
             </nav>
 
             <div class="sidebar-bottom">
@@ -1372,6 +1369,11 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
             <section id="matchesArea" class="section">
                 <h2>Partidos de GTFL</h2>
                 <p>Reserva un partido y después selecciona qué tipo de informe quieres enviar.</p>
+                <div id="recopaOwnerPanel" class="calendar-panel" style="max-width:760px;margin:18px 0;display:none">
+                    <h3>RECOPA GTFL · CONFIGURACIÓN</h3>
+                    <p id="recopaAdminStatus">Comprobando estado...</p>
+                    <div id="recopaAdminAction"></div>
+                </div>
                 <div id="matches">Cargando partidos...</div>
             </section>
 
@@ -1415,18 +1417,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
                         <h3>PARTIDOS SIN FECHA</h3>
                         <div id="calendarUnassigned"></div>
                     </div>
-                </div>
-            </section>
-
-            <!-- COMPETICIONES -->
-
-            <section id="competitionsArea" class="section hidden">
-                <h2>Competiciones</h2>
-                <p>Control de desbloqueos oficiales de GTFL.</p>
-                <div class="calendar-panel" style="max-width:760px;margin-top:18px">
-                    <h3>RECOPA GTFL</h3>
-                    <p id="recopaAdminStatus">Comprobando estado...</p>
-                    <div id="recopaAdminAction"></div>
                 </div>
             </section>
 
@@ -1798,6 +1788,7 @@ async function refresh(){
     renderMatches();
     renderReports();
     renderCalendar();
+    loadRecopaAdminState();
 
     $("status").textContent="";
   }catch(error){
@@ -1814,16 +1805,14 @@ function showTab(tab){
     "matchesArea",
     "reportsArea",
     "calendarArea",
-    "mediaArea",
-    "competitionsArea"
+    "mediaArea"
   ];
 
   const tabs=[
     "matchesTab",
     "reportsTab",
     "calendarTab",
-    "mediaTab",
-    "competitionsTab"
+    "mediaTab"
   ];
 
   areas.forEach(id=>$(id).classList.add("hidden"));
@@ -1836,8 +1825,7 @@ function showTab(tab){
     matches:"Partidos",
     reports:"Informes",
     calendar:"Calendario",
-    media:"Estudio de Media",
-    competitions:"Competiciones"
+    media:"Estudio de Media"
   };
 
   document.querySelector(".topbar h1").textContent=
@@ -1851,11 +1839,13 @@ $("matchesTab").onclick=()=>showTab("matches");
 $("reportsTab").onclick=()=>showTab("reports");
 $("calendarTab").onclick=()=>showTab("calendar");
 $("mediaTab").onclick=()=>showTab("media");
-$("competitionsTab").onclick=()=>{showTab("competitions");loadRecopaAdminState();};
+
 
 async function loadRecopaAdminState(){
-  const status=$("recopaAdminStatus"),actions=$("recopaAdminAction");
-  if(!status||!actions)return;
+  const status=$("recopaAdminStatus"),actions=$("recopaAdminAction"),panel=$("recopaOwnerPanel");
+  if(!status||!actions||!panel)return;
+  panel.style.display=currentUser==="1551284524699226205"?"block":"none";
+  if(currentUser!=="1551284524699226205")return;
   status.textContent="Comprobando estado...";
   actions.replaceChildren();
   try{
@@ -2152,36 +2142,31 @@ function renderMatches(){
         "Recopa GTFL"
     ])].map(value=>({value,label:value}));
 
-    const competitionFilter=makeSelect(
-        competitionOptions,
-        "Todas las competiciones"
-    );
-
+    const competitionFilter=makeSelect(competitionOptions,"Todas las competiciones");
     const dayFilter=makeSelect(
-        [...new Set(fixtures.map(f=>String(
-            f.matchday??f.jornada??"Sin jornada"
-        )))].sort((a,b)=>Number(a)-Number(b))
-            .map(value=>({value,label:value==="Sin jornada"
-                ?value
-                :"Jornada "+value
-            })),
+        [...new Set(fixtures.filter(f=>!["Copa Devils","Recopa GTFL"].includes(f.competition)).map(f=>String(f.matchday??f.jornada??"Sin jornada")))]
+          .sort((a,b)=>Number(a)-Number(b))
+          .map(value=>({value,label:value==="Sin jornada"?value:"Jornada "+value})),
         "Todas las jornadas"
     );
-
     const statusFilter=makeSelect([
         {value:"",label:"Todos los estados"},
         {value:"available",label:"Sin reservar"},
         {value:"reserved",label:"Reservados"},
         {value:"pending",label:"Con informe pendiente"},
-        {value:"approved",label:"Aprobados"},
-        {value:"reverted",label:"Revertidos"}
+        {value:"approved",label:"Aprobados"}
     ],"Todos los estados");
-
-    toolbarLeft.append(
-        competitionFilter,
-        dayFilter,
-        statusFilter
-    );
+    const roundFilter=makeSelect([
+        {value:"",label:"Todas las rondas"},
+        {value:"Cuartos de final",label:"Cuartos de final"},
+        {value:"Semifinales",label:"Semifinales"},
+        {value:"Final",label:"Final"}
+    ],"Todas las rondas");
+    roundFilter.style.display="none";
+    const toolbarRight=document.createElement("div");
+    toolbarRight.className="matches-toolbar-left";
+    toolbarRight.append(roundFilter);
+    toolbarLeft.append(competitionFilter,dayFilter,statusFilter);
 
     const count=text(
         "div",
@@ -2189,7 +2174,7 @@ function renderMatches(){
         "matches-count"
     );
 
-    toolbar.append(toolbarLeft,count);
+    toolbar.append(toolbarLeft,toolbarRight,count);
     container.appendChild(toolbar);
 
     const list=document.createElement("div");
@@ -2913,18 +2898,23 @@ return card;
         const competition=competitionFilter.value;
         const day=dayFilter.value;
         const status=statusFilter.value;
+        const round=roundFilter.value;
+        const cupSelected=competition==="Copa Devils"||competition==="Recopa GTFL";
+        roundFilter.style.display=cupSelected?"":"none";
+        dayFilter.style.display=cupSelected?"none":"";
 
         let filtered=fixtures.filter(match=>{
             const report=getReport(match);
             const matchStatus=getMatchStatus(match,report);
 
             if(competition&&match.competition!==competition)return false;
+            if(cupSelected&&round&&String(match.competition_round||"")!==round)return false;
 
             const matchDay=String(
                 match.matchday??match.jornada??"Sin jornada"
             );
 
-            if(day&&matchDay!==day)return false;
+            if(!cupSelected&&day&&matchDay!==day)return false;
 
             if(status&&matchStatus!==status)return false;
 
@@ -3001,6 +2991,7 @@ return card;
     competitionFilter.addEventListener("change",applyFilters);
     dayFilter.addEventListener("change",applyFilters);
     statusFilter.addEventListener("change",applyFilters);
+    roundFilter.addEventListener("change",applyFilters);
 
     applyFilters();
 }
