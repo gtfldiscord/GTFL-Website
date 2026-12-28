@@ -1931,7 +1931,9 @@ function createEventForm(match){
   const row=document.createElement("div");row.className="event-row";
   const type=makeSelect([{value:"goal",label:"Gol"},{value:"own_goal",label:"Gol en propia"},{value:"yellow_card",label:"Tarjeta amarilla"},{value:"red_card",label:"Tarjeta roja"}],"Tipo");
   const club=makeSelect([{value:match.home_club_id,label:match.home_name},{value:match.away_club_id,label:match.away_name}],"Equipo");
+  const clubHint=text("small","Equipo del jugador que realiza la acción.");
   const player=makeSelect([],"Jugador"),assist=makeSelect([],"Asistencia");
+  const assistWrap=document.createElement("div");assistWrap.className="event-assist-field";assistWrap.append(assist);
   const minute=document.createElement("input");minute.type="number";minute.placeholder="Minuto";minute.min=0;minute.max=150;
   const stoppage=document.createElement("input");stoppage.type="number";stoppage.placeholder="Descuento";stoppage.min=0;stoppage.max=30;
   function players(){
@@ -1942,21 +1944,40 @@ function createEventForm(match){
     const o=document.createElement("option");o.value=p.id;o.textContent=playerDisplayName(p);player.append(o);assist.append(o.cloneNode(true));
    });
   }
-  club.addEventListener("change",players);
-  row.append(type,club,player,minute,stoppage,assist);
+  function updateType(){
+   const isGoal=type.value==="goal",own=type.value==="own_goal";
+   assistWrap.classList.toggle("hidden",!isGoal);
+   clubHint.textContent=own
+    ?"Equipo del jugador que marca en propia. El gol se suma automáticamente al rival: "+(Number(club.value)===Number(match.home_club_id)?match.away_name:match.home_name)+"."
+    :"Equipo del jugador que realiza la acción.";
+  }
+  club.addEventListener("change",()=>{players();updateType();});
+  type.addEventListener("change",updateType);
+  row.append(type,club,clubHint,player,minute,stoppage,assistWrap);
   row.append(button("Agregar al timeline",()=>{
    if(!type.value||!club.value||!player.value||minute.value===""){alert("Completa tipo, equipo, jugador y minuto.");return;}
-   const ownGoal=type.value==="own_goal";
-   if(ownGoal&&assist.value){alert("Un gol en propia no puede tener asistencia.");return;}
-   const item={type:ownGoal?"goal":type.value,clubId:Number(club.value),playerId:Number(player.value),minute:Number(minute.value),stoppageTime:Number(stoppage.value||0),assistPlayerId:ownGoal||!assist.value?null:Number(assist.value),ownGoal};
+   const ownGoal=type.value==="own_goal",eventType=ownGoal?"goal":type.value;
+   if(eventType==="goal"&&assistWrap.classList.contains("hidden")===false&&assist.value&&Number(assist.value)===Number(player.value)){alert("El goleador no puede ser su propio asistente.");return;}
+   const item={type:eventType,clubId:Number(club.value),playerId:Number(player.value),minute:Number(minute.value),stoppageTime:Number(stoppage.value||0),assistPlayerId:eventType==="goal"&&!ownGoal&&assist.value?Number(assist.value):null,ownGoal};
+   const previousYellows=items.filter(x=>x.type==="yellow_card"&&x.playerId===item.playerId).length;
    items.push(item);
-   const label=item.ownGoal?"Gol en propia":item.type==="goal"?"Gol":item.type==="yellow_card"?"Tarjeta amarilla":"Tarjeta roja";
+   const label=ownGoal?"Gol en propia · beneficia a "+(item.clubId===Number(match.home_club_id)?match.away_name:match.home_name):eventType==="goal"?"Gol":eventType==="yellow_card"?(previousYellows?"Segunda amarilla · expulsión":"Tarjeta amarilla"):"Tarjeta roja";
    const entry=document.createElement("div");entry.className="fft-timeline-entry";
    entry.append(text("span",formatMinute({minute:item.minute,stoppage_time:item.stoppageTime}),"fft-timeline-minute"),text("strong",label+" · "+clubName(item.clubId)+" · "+playerDisplayName(playerById(item.playerId))));
-   entry.append(button("Quitar",()=>{items.splice(items.indexOf(item),1);entry.remove();},"secondary"));
-   timeline.append(entry);row.remove();
+   entry.append(button("Quitar",()=>{const idx=items.indexOf(item);if(idx>=0)items.splice(idx,1);entry.remove();},"secondary"));
+   timeline.append(entry);
+   if(previousYellows){
+    const red={type:"red_card",clubId:item.clubId,playerId:item.playerId,minute:item.minute,stoppageTime:item.stoppageTime,assistPlayerId:null,ownGoal:false,secondYellow:true};
+    items.push(red);
+    const redEntry=document.createElement("div");redEntry.className="fft-timeline-entry";
+    redEntry.append(text("span",formatMinute({minute:red.minute,stoppage_time:red.stoppageTime}),"fft-timeline-minute"),text("strong","Roja por doble amarilla · "+clubName(red.clubId)+" · "+playerDisplayName(playerById(red.playerId))));
+    redEntry.append(button("Quitar",()=>{const idx=items.indexOf(red);if(idx>=0)items.splice(idx,1);redEntry.remove();},"secondary"));
+    timeline.append(redEntry);
+    alert("Segunda amarilla detectada: se ha añadido también la expulsión por doble amarilla.");
+   }
+   row.remove();
   },"success"),button("Descartar",()=>row.remove(),"secondary"));
-  rows.append(row);players();
+  rows.append(row);players();updateType();
  });
  add.className="secondary";c.append(rows,add,text("h3","Eventos agregados"),timeline);
  c.collectEvents=()=>items.slice().sort((a,b)=>a.minute-b.minute||a.stoppageTime-b.stoppageTime);
