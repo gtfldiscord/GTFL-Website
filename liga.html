@@ -1827,8 +1827,37 @@ function renderDevilsBracket() {
         return;
     }
 
-    const ranking = calculateStandings();
     const progress = getDevilsProgress();
+
+    if (!progress.complete) {
+        const waitingQuarters = Array.from({length:4},(_,i)=>
+            createDevilsMatch("cuartos",i+1,null,null)
+        );
+        const waitingSemis = [
+            createDevilsMatch("semifinales",1,null,null),
+            createDevilsMatch("semifinales",2,null,null)
+        ];
+        const waitingFinal = [createDevilsMatch("final",1,null,null)];
+
+        quarterContainer.innerHTML = waitingQuarters.map(match=>
+            renderDevilsMatch(match,{homeLabel:"Rival por confirmar",awayLabel:"Rival por confirmar"})
+        ).join("");
+        semiContainer.innerHTML = waitingSemis.map(match=>
+            renderDevilsMatch(match,{homeLabel:"Rival por confirmar",awayLabel:"Rival por confirmar"})
+        ).join("");
+        finalContainer.innerHTML = waitingFinal.map(match=>
+            renderDevilsMatch(match,{homeLabel:"Rival por confirmar",awayLabel:"Rival por confirmar"})
+        ).join("");
+
+        const progressText = document.getElementById("devils-progress-text");
+        const progressLabel = document.getElementById("devils-progress-label");
+        progressText.innerHTML = `<strong>Copa Devils bloqueada.</strong> ${progress.completed} de ${progress.total} partidos de Liga GTFL tienen un informe aprobado. Los FFT aprobados también cuentan.`;
+        progressLabel.textContent = "RIVALES POR CONFIRMAR";
+        setStatus("devils-status","La Copa Devils se desbloqueará automáticamente cuando los 8 equipos hayan completado sus 7 jornadas. Los emparejamientos se calcularán con la clasificación definitiva.","");
+        return;
+    }
+
+    const ranking = calculateStandings();
 
     const savedQuarters = devilsMatches
         .filter(m => normalizeDevilsRound(m.round) === "cuartos")
