@@ -1061,10 +1061,18 @@ tbody tr:hover {
     <!-- RECOPA GTFL -->
 
     <div id="recopa-gtfl" class="competition-content">
-        <div class="pending">
-            <img src="recopagtfl.png" class="pending-logo" alt="Recopa GTFL">
-            <h2>RECOPA GTFL</h2>
-            <p>Pendiente de rivales</p>
+        <div class="devils-header">
+            <img src="recopagtfl.png" class="competition-logo" alt="Recopa GTFL">
+            <div>
+                <h2>RECOPA GTFL</h2>
+                <p>FINAL · TEMPORADA 1</p>
+            </div>
+        </div>
+        <div id="recopa-public-status" class="status-message">Comprobando desbloqueo...</div>
+        <div id="recopa-public-match" class="devils-match">
+            <div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Participante por confirmar</span></div><span class="devils-score">-</span></div>
+            <div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Participante por confirmar</span></div><span class="devils-score">-</span></div>
+            <div class="devils-match-status waiting">BLOQUEADA</div>
         </div>
     </div>
 
@@ -2001,6 +2009,26 @@ async function loadCopaDevils() {
     }
 }
 
+async function loadRecopa(){
+    const status=document.getElementById("recopa-public-status");
+    const card=document.getElementById("recopa-public-match");
+    if(!status||!card)return;
+    try{
+        const {data,error}=await supabase.functions.invoke("gtfl-panel",{body:{action:"public_recopa_state"}});
+        if(error)throw error;
+        if(!data||data.error)throw new Error(data?.error||"No se pudo consultar el estado.");
+        if(data.isUnlocked){
+            status.textContent="Recopa GTFL desbloqueada. Los participantes están pendientes de confirmación.";
+            card.innerHTML='<div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Participante por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Participante por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-match-status waiting">PENDIENTE DE PARTICIPANTES</div>';
+        }else{
+            status.textContent="La Recopa GTFL permanece bloqueada. Dirección anunciará los participantes cuando se habilite.";
+            card.innerHTML='<div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Rival por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Rival por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-match-status waiting">BLOQUEADA</div>';
+        }
+    }catch(error){
+        status.textContent="No se pudo cargar la Recopa GTFL: "+(error.message||"error desconocido");
+    }
+}
+
 /* CAMBIAR COMPETICIÓN */
 
 window.selectCompetition = function(id, button) {
@@ -2019,6 +2047,9 @@ window.selectCompetition = function(id, button) {
 
     if (id === "copa-devils") {
         loadCopaDevils();
+    }
+    if (id === "recopa-gtfl") {
+        loadRecopa();
     }
 };
 
