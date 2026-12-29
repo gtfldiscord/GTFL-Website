@@ -2434,6 +2434,7 @@ function renderMatches(){
                         try{
                             const fft=fftForm.collectFft();
                             const events=fft.fftType==="normal"?[]:eventForm.collectEvents();
+                            const metadata=fft.fftType==="normal"?{}:metadataForm.collectMetadata();
                             if(fft.fftType!=="normal"&&!events.length)throw Error("Añade al menos un evento al timeline.");
                             if(!confirm("Enviar FFT "+fft.fftType.toUpperCase()+"?\\nLocal: "+(fft.fftHome?"Infractor (-1 punto)":"Sin sanción")+"\\nVisitante: "+(fft.fftAway?"Infractor (-1 punto)":"Sin sanción")+"\\nEventos: "+events.length+"\\nComunicado: "+fft.fftMessage))return;
                             const result=await callPanel("submit",{fixtureId:match.id,mode:"fft",events,fftType:fft.fftType,fftMinute:fft.fftMinute,fftHome:fft.fftHome,fftAway:fft.fftAway,fftMessage:fft.fftMessage,...metadata});
