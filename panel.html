@@ -2043,7 +2043,7 @@ function createEventForm(match){
 // DATOS DEL ACTA
 // ======================================
 
-function createReportMetadata(match,goalkeeperIds={}){
+function createReportMetadata(match,goalkeeperIds={},includeAwards=true){
   const container=document.createElement("div");
   container.className="metadata-form";
   container.appendChild(text("h3","Datos del acta"));
@@ -2070,15 +2070,18 @@ function createReportMetadata(match,goalkeeperIds={}){
   addField(container,"Portero · "+match.away_name,awayGK);
   container.appendChild(text("small","Si has preparado la alineación, se detecta el jugador colocado en POR. Puedes corregirlo aquí antes de enviar el acta."));
 
-  const options=playerOptionsForMatch(match);
-  const mvp=makeSelect(options,"Sin MVP seleccionado");
-  const first=makeSelect(options,"Sin primer puesto");
-  const second=makeSelect(options,"Sin segundo puesto");
-  const third=makeSelect(options,"Sin tercer puesto");
-  addField(container,"MVP del partido",mvp);
-  addField(container,"Podio · 1.º puesto",first);
-  addField(container,"Podio · 2.º puesto",second);
-  addField(container,"Podio · 3.º puesto",third);
+  let mvp=null,first=null,second=null,third=null;
+  if(includeAwards){
+    const options=playerOptionsForMatch(match);
+    mvp=makeSelect(options,"Sin MVP seleccionado");
+    first=makeSelect(options,"Sin primer puesto");
+    second=makeSelect(options,"Sin segundo puesto");
+    third=makeSelect(options,"Sin tercer puesto");
+    addField(container,"MVP del partido",mvp);
+    addField(container,"Podio · 1.º puesto",first);
+    addField(container,"Podio · 2.º puesto",second);
+    addField(container,"Podio · 3.º puesto",third);
+  }
 
   container.collectMetadata=()=>({
     refereeDiscordIds:referees.value.trim(),
@@ -2086,10 +2089,10 @@ function createReportMetadata(match,goalkeeperIds={}){
     journalistDiscordIds:journalists.value.trim(),
     homeGoalkeeperPlayerId:homeGK.value?Number(homeGK.value):null,
     awayGoalkeeperPlayerId:awayGK.value?Number(awayGK.value):null,
-    mvpPlayerId:mvp.value?Number(mvp.value):null,
-    podium1PlayerId:first.value?Number(first.value):null,
-    podium2PlayerId:second.value?Number(second.value):null,
-    podium3PlayerId:third.value?Number(third.value):null
+    mvpPlayerId:mvp?.value?Number(mvp.value):null,
+    podium1PlayerId:first?.value?Number(first.value):null,
+    podium2PlayerId:second?.value?Number(second.value):null,
+    podium3PlayerId:third?.value?Number(third.value):null
   });
   return container;
 }
