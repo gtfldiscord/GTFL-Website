@@ -2429,12 +2429,14 @@ function renderMatches(){
 
                 const fftForm=createFftForm(match);
                 const eventForm=createEventForm(match);eventForm.classList.add("hidden");
-                const metadataForm=createReportMetadata(match,{home:lineupSelections.home[(formationRows(formationSelect.value).length-1)+'-0'],away:lineupSelections.away[(formationRows(formationSelect.value).length-1)+'-0']},false,false);metadataForm.classList.add("hidden");
+                const metadataForm=createReportMetadata(match,{home:lineupSelections.home[(formationRows(formationSelect.value).length-1)+'-0'],away:lineupSelections.away[(formationRows(formationSelect.value).length-1)+'-0']},false,true);metadataForm.classList.add("hidden");
+                const goalkeeperFields=[...metadataForm.querySelectorAll(".field")].filter(field=>field.querySelector("label")?.textContent.startsWith("Portero"));
                 fftForm.querySelector("select").addEventListener("change",()=>{
                     const selectedType=fftForm.querySelector("select").value;
                     const hasTimeline=selectedType==="played";
                     eventForm.classList.toggle("hidden",!hasTimeline);
                     metadataForm.classList.toggle("hidden",selectedType==="normal");
+                    goalkeeperFields.forEach(field=>field.classList.toggle("hidden",selectedType!=="played"));
                 });
 
                 const submit=button(
