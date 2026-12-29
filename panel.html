@@ -2051,7 +2051,7 @@ function createReportMetadata(match,goalkeeperIds={}){
   const referees=document.createElement("input");
   referees.placeholder="IDs Discord separados por comas (máx. 3 adicionales)";
   addField(container,"Árbitros",referees);
-  container.appendChild(text("small","El árbitro que envía el acta se añade automáticamente. Puedes añadir hasta 3 más."));
+  container.appendChild(text("small","Añade los árbitros que participaron en el encuentro. No se añade automáticamente quien envía el acta."));
 
   const streamers=document.createElement("input");
   streamers.placeholder="IDs Discord separados por comas";
@@ -3058,7 +3058,7 @@ function makeActa(report,emojiOverrides={}){
   const competitionTitle=isDevils?"Copa Devils - "+(roundText.toLowerCase().includes("semi")?"Semifinales":roundText.toLowerCase().includes("final")?"Final":roundText.toLowerCase().includes("cuart")?"Cuartos de final":roundText):isRecopa?"Recopa GTFL - Final":"Liga GTFL - Fecha "+roundText;
   const scoreDigit=value=>String(value??0).split("").map(x=>["0️⃣","1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣"][Number(x)]||x).join("");
   const mentionList=values=>{const ids=[...new Set((Array.isArray(values)?values:[]).map(String).map(x=>x.trim()).filter(Boolean))];return ids.length?ids.map(id=>"<@"+id+">").join("  , "):"N/A";};
-  const refereeIds=Array.isArray(report.referee_discord_ids)?report.referee_discord_ids:[report.referee_discord_id,report.second_referee_discord_id].filter(Boolean).flatMap(x=>String(x).split(",").map(v=>v.trim()).filter(Boolean));
+  const refereeIds=Array.isArray(report.referee_discord_ids)?report.referee_discord_ids:[report.second_referee_discord_id].filter(Boolean).flatMap(x=>String(x).split(",").map(v=>v.trim()).filter(Boolean));
   const lines=[];
   lines.push("**"+competitionEmoji+"| "+competitionTitle+"**");
   lines.push(EMOJI.referee+" **REF:** "+mentionList(refereeIds));
