@@ -1555,37 +1555,64 @@ function renderFixtures() {
 
 /* ESTADÍSTICAS */
 
-function renderStatistics() {
+async function renderStatistics() {
     const approvedReportIds = new Set(reports.map(r => String(r.id)));
     const relevant = events.filter(e => e.report_id != null && approvedReportIds.has(String(e.report_id)));
     const goals = new Map(), assists = new Map(), yellows = new Map(), reds = new Map(), motm = new Map(), cleanSheets = new Map();
-
     function add(map,id){if(id==null)return;map.set(String(id),(map.get(String(id))||0)+1);}
     relevant.forEach(e=>{
         const type=String(e.event_type||"").toLowerCase();
-        if(type==="goal"||type==="gol"){
-            if(e.own_goal!==true)add(goals,e.player_id);
-            if(e.assist_player_id&&e.own_goal!==true)add(assists,e.assist_player_id);
-        }else if(type.includes("yellow")||type.includes("amarilla"))add(yellows,e.player_id);
+        if(type==="goal"||type==="gol"){if(e.own_goal!==true)add(goals,e.player_id);if(e.assist_player_id&&e.own_goal!==true)add(assists,e.assist_player_id);}
+        else if(type.includes("yellow")||type.includes("amarilla"))add(yellows,e.player_id);
         else if(type.includes("red")||type.includes("roja"))add(reds,e.player_id);
     });
-
     const details=matchDetails.filter(d=>approvedReportIds.has(String(d.report_id)));
     details.forEach(d=>add(motm,d.motm_player_id));
-
-    function playerAvatar(id){
-        const p=players.find(x=>String(x.id)===String(id))||{};
-        return p.roblox_avatar_url||p.robloxAvatarUrl||p.avatar_url||p.avatar||"";
+    function getRobloxUsername(player){
+        const direct=player.roblox_username||player.roblox_name||player.robloxUsername||player.robloxName;
+        if(direct&&/^[a-zA-Z0-9_]+$/.test(String(direct).trim()))return String(direct).trim().replace(/^@/,"");
+        const candidates=[player.discord_name,player.discord_username,player.discordName,player.discordUsername,player.name,player.display_name];
+        for(const candidate of candidates){if(!candidate)continue;const match=String(candidate).match(/\(\s*@?([a-zA-Z0-9_]+)\s*\)/);if(match)return match[1];}
+        for(const candidate of candidates){const value=String(candidate||"").trim().replace(/^@/,"");if(/^[a-zA-Z0-9_]+$/.test(value))return value;}
+        return "";
     }
+    const avatarCache=new Map();
+    async function resolveAvatar(player){
+        const saved=player.roblox_avatar_url||player.robloxAvatarUrl||player.avatar_url||player.avatar;
+        if(saved)return saved;
+        const username=getRobloxUsername(player);
+        if(!username)return "";
+        try{
+            let userId=player.roblox_id||player.robloxId;
+            if(!userId){
+                const response=await fetch("https://users.roblox.com/v1/usernames/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({usernames:[username],excludeBannedUsers:true})});
+                if(!response.ok)return "";
+                const result=await response.json();userId=result.data?.[0]?.id;
+            }
+            if(!userId)return "";
+            const key=String(userId);if(avatarCache.has(key))return avatarCache.get(key);
+            const response=await fetch("https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds="+encodeURIComponent(key)+"&size=150x150&format=Png&isCircular=false");
+            if(!response.ok)return "";
+            const result=await response.json();const url=result.data?.[0]?.imageUrl||"";avatarCache.set(key,url);return url;
+        }catch(error){console.warn("No se pudo cargar el avatar Roblox de",username,error);return "";}
+    }
+    const allIds=new Set([...goals.keys(),...assists.keys(),...yellows.keys(),...reds.keys(),...motm.keys()]);
+    fixtures.forEach(f=>{
+        const report=getApprovedReport(f.id);if(!report)return;
+        const detail=details.find(d=>Number(d.fixture_id)===Number(f.id));if(!detail)return;
+        const score=getOfficialScore(report);
+        if(!report.fft_home&&score.away===0&&detail.home_goalkeeper_player_id)add(cleanSheets,detail.home_goalkeeper_player_id);
+        if(!report.fft_away&&score.home===0&&detail.away_goalkeeper_player_id)add(cleanSheets,detail.away_goalkeeper_player_id);
+    });
+    cleanSheets.forEach((_,id)=>allIds.add(id));
+    const avatarUrls=new Map();
+    await Promise.all([...allIds].map(async id=>{const player=players.find(p=>String(p.id)===String(id));if(player)avatarUrls.set(String(id),await resolveAvatar(player));}));
     function ranking(map){
         const entries=[...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5);
         if(!entries.length)return '<div class="stat-empty">Todavía no hay datos registrados.</div>';
         return '<div class="stat-list">'+entries.map(([id,n])=>{
-            const name=escapeHTML(playerName(id));
-            const avatar=playerAvatar(id);
-            const visual=avatar
-                ? '<img class="stat-player-avatar" src="'+escapeHTML(avatar)+'" alt="" loading="lazy">':
-                  '<span class="stat-player-fallback">'+escapeHTML(name.charAt(0).toUpperCase())+'</span>';
+            const name=escapeHTML(playerName(id));const avatar=avatarUrls.get(String(id))||"";
+            const visual=avatar?'<img class="stat-player-avatar" src="'+escapeHTML(avatar)+'" alt="" loading="lazy">':'<span class="stat-player-fallback">'+escapeHTML(name.charAt(0).toUpperCase())+'</span>';
             return '<div class="stat-player">'+visual+'<span class="stat-player-name">'+name+'</span><strong class="stat-player-value">'+n+'</strong></div>';
         }).join('')+'</div>';
     }
@@ -1594,16 +1621,6 @@ function renderStatistics() {
     document.getElementById("motm-stat").innerHTML=ranking(motm);
     document.getElementById("yellow-stat").innerHTML=ranking(yellows);
     document.getElementById("red-stat").innerHTML=ranking(reds);
-
-    fixtures.forEach(f=>{
-        const report=getApprovedReport(f.id);
-        if(!report)return;
-        const detail=details.find(d=>Number(d.fixture_id)===Number(f.id));
-        if(!detail)return;
-        const score=getOfficialScore(report);
-        if(!report.fft_home&&score.away===0&&detail.home_goalkeeper_player_id)add(cleanSheets,detail.home_goalkeeper_player_id);
-        if(!report.fft_away&&score.home===0&&detail.away_goalkeeper_player_id)add(cleanSheets,detail.away_goalkeeper_player_id);
-    });
     document.getElementById("clean-stat").innerHTML=ranking(cleanSheets);
 }
 
