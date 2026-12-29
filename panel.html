@@ -3083,10 +3083,9 @@ function makeActa(report,emojiOverrides={}){
   const isWalkout=isFft&&fftType==="played";
   const offender=report.fft_home&&report.fft_away?home+" y "+away:report.fft_home?home:away;
   if(isFft){
-    lines.push("**"+(fftType==="played"?"FFT (J) · Abandono":fftType==="post"?"FFT (P) · Infracción":"FFT")+"**");
-    if(fftType==="normal")lines.push("FFT de "+offender+" al no presentarse al partido.");
-    else if(fftType==="played")lines.push(offender+" abandonó/abandonaron el partido en el minuto "+String(report.fft_minute??"?")+"'.");
-    else lines.push("Equipo infractor: "+offender+".");
+    if(fftType==="normal")lines.push("`FFT de "+offender+" al no presentarse al partido`");
+    else if(fftType==="played")lines.push("`FFT (J): "+offender+" abandonó/abandonaron el partido en el minuto "+String(report.fft_minute??"?")+"'`");
+    else lines.push("`FFT (P): Equipo infractor: "+offender+"`");
     if(fftType!=="post"&&report.fft_message)lines.push("**COMUNICADO:** "+String(report.fft_message).trim());
     lines.push("");
   }
@@ -3127,7 +3126,7 @@ function makeActa(report,emojiOverrides={}){
     const podium=[{emoji:"🥇",id:report.podium_1_player_id},{emoji:"🥈",id:report.podium_2_player_id},{emoji:"🥉",id:report.podium_3_player_id}].filter(item=>item.id);
     if(podium.length){lines.push("");lines.push("**Menciones:**");podium.forEach(item=>{const player=playerById(item.id);if(player)lines.push(item.emoji+" | "+clubEmoji(clubName(player.club_id))+" "+discordUser(player));});}
   }
-  if(isFft){lines.push("");if(report.is_reverted===true)lines.push("FFT revertido: no cuenta el resultado ni la sanción.");else if(report.status==="approved")lines.push("Sanción aplicada: cada equipo infractor pierde 1 punto.");else lines.push("Pendiente de aprobación: la resta de 1 punto todavía no está aplicada.");}
+
   return lines.join("\n");
 }
 // ======================================
