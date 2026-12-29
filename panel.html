@@ -3048,8 +3048,7 @@ function makeActa(report,emojiOverrides={}){
   const fixture=fixtureForReport(report);
   if(!fixture)throw new Error("No se encuentra el partido de este informe.");
   const home=fixture.home_name,away=fixture.away_name;
-  const homeEmoji=emojiOverrides.home??clubEmoji(home);
-  const awayEmoji=emojiOverrides.away??clubEmoji(away);
+  const homeEmoji=emojiOverrides.home??clubEmoji(home),awayEmoji=emojiOverrides.away??clubEmoji(away);
   const competition=String(fixture.competition||"").toLowerCase();
   const isDevils=competition.includes("devil"),isRecopa=competition.includes("recopa");
   const competitionEmoji=emojiOverrides.league??(isDevils?EMOJI.copa:isRecopa?EMOJI.recopa:EMOJI.league);
@@ -3070,41 +3069,37 @@ function makeActa(report,emojiOverrides={}){
   const tick=String.fromCharCode(96);
   const events=(currentData.events||[]).filter(e=>Number(e.report_id)===Number(report.id)).sort((a,b)=>Number(a.minute)-Number(b.minute)||Number(a.stoppage_time||0)-Number(b.stoppage_time||0));
   const isFft=report.fft_home===true||report.fft_away===true,fftType=String(report.fft_type||"normal");
-  const timelineEvents=isFft&&fftType==="normal"?[]:events;
+  const isWalkout=isFft&&fftType==="played";
+  const offender=report.fft_home&&report.fft_away?home+" y "+away:report.fft_home?home:away;
   if(isFft){
-    lines.push("**"+(fftType==="played"?"FFT (J)":fftType==="post"?"FFT (P)":"FFT")+"**");
-    if(fftType==="played")lines.push("Se jugó hasta el minuto "+String(report.fft_minute??"?")+"'.");
-    lines.push("Equipo infractor: "+fftDescription(report,fixture));
+    lines.push("**"+(fftType==="played"?"FFT (J) · Abandono":fftType==="post"?"FFT (P) · Infracción":"FFT")+"**");
+    if(fftType==="normal")lines.push("FFT de "+offender+" al no presentarse al partido.");
+    else if(fftType==="played")lines.push(offender+" abandonó/abandonaron el partido en el minuto "+String(report.fft_minute??"?")+"'.");
+    else lines.push("Equipo infractor: "+offender+".");
     if(report.fft_message)lines.push("**COMUNICADO:** "+String(report.fft_message).trim());
     lines.push("");
   }
-  if(!isFft||fftType!=="normal"){
+  // Solo FFT (J), cuando el encuentro se abandonó, conserva el timeline sin menciones individuales.
+  if(!isFft||isWalkout){
+    if(isWalkout)lines.push("**TIMELINE · HASTA EL ABANDONO**");
     lines.push("**"+tick+"0'"+tick+"** Inicio Del Partido");
-    timelineEvents.forEach(event=>{
-      const player=playerById(event.player_id),assist=playerById(event.assist_player_id);
+    events.forEach(event=>{
       const eventClub=Number(event.club_id)===Number(fixture.home_club_id)?homeEmoji:awayEmoji;
-      const minute=formatMinute(event),playerMention=discordUser(player);
-      if(event.event_type==="goal"){
-        if(event.own_goal===true)lines.push("**"+tick+minute+tick+"** "+(eventClub?eventClub+" ":"")+playerMention+" "+EMOJI.ownGoal);
-        else lines.push("**"+tick+minute+tick+"** "+(eventClub?eventClub+" ":"")+playerMention+" ⚽"+(assist?" , "+discordUser(assist)+" 🍷":""));
-      }
+      const minute=formatMinute(event),team=eventClub?eventClub+" ":"";
+      if(event.event_type==="goal")lines.push("**"+tick+minute+tick+"** "+team+(event.own_goal===true?"Gol en propia":"Gol")+" ⚽");
+      else if(event.event_type==="yellow_card")lines.push("**"+tick+minute+tick+"** "+team+"Tarjeta amarilla");
+      else if(event.event_type==="red_card")lines.push("**"+tick+minute+tick+"** "+team+"Tarjeta roja");
     });
-    if(isFft&&fftType==="played")lines.push("**"+tick+String(report.fft_minute)+"'"+tick+"** Final Del Partido");
+    if(isWalkout)lines.push("**"+tick+String(report.fft_minute??"?")+"'"+tick+"** Abandono del partido");
     else lines.push("**"+tick+"90'"+tick+"** Final Del Partido");
   }
-  const cards=events.filter(e=>e.event_type==="yellow_card"||e.event_type==="red_card").sort((a,b)=>Number(a.minute)-Number(b.minute)||Number(a.stoppage_time||0)-Number(b.stoppage_time||0));
-  if(cards.length){
-    lines.push("");lines.push("**SANCIONES:**");
-    cards.forEach(event=>{
-      const player=playerById(event.player_id),eventClub=Number(event.club_id)===Number(fixture.home_club_id)?homeEmoji:awayEmoji;
-      const icon=event.event_type==="yellow_card"?EMOJI.yellow:EMOJI.red;
-      lines.push((eventClub?eventClub+" ":"")+discordUser(player)+" "+icon);
-    });
+  // Los FFT no generan menciones individuales, MVP ni podio.
+  if(!isFft){
+    const mvp=playerById(report.mvp_player_id);
+    if(mvp){lines.push("");lines.push("**MAN OF THE MATCH**");lines.push(clubEmoji(clubName(mvp.club_id))+" | "+discordUser(mvp));}
+    const podium=[{emoji:"🥇",id:report.podium_1_player_id},{emoji:"🥈",id:report.podium_2_player_id},{emoji:"🥉",id:report.podium_3_player_id}].filter(item=>item.id);
+    if(podium.length){lines.push("");lines.push("**Menciones:**");podium.forEach(item=>{const player=playerById(item.id);if(player)lines.push(item.emoji+" | "+clubEmoji(clubName(player.club_id))+" "+discordUser(player));});}
   }
-  const mvp=playerById(report.mvp_player_id);
-  if(mvp){lines.push("");lines.push("**MAN OF THE MATCH**");lines.push(clubEmoji(clubName(mvp.club_id))+" | "+discordUser(mvp));}
-  const podium=[{emoji:"🥇",id:report.podium_1_player_id},{emoji:"🥈",id:report.podium_2_player_id},{emoji:"🥉",id:report.podium_3_player_id}].filter(item=>item.id);
-  if(podium.length){lines.push("");lines.push("**Menciones:**");podium.forEach(item=>{const player=playerById(item.id);if(player)lines.push(item.emoji+" | "+clubEmoji(clubName(player.club_id))+" "+discordUser(player));});}
   if(isFft){lines.push("");if(report.is_reverted===true)lines.push("FFT revertido: no cuenta el resultado ni la sanción.");else if(report.status==="approved")lines.push("Sanción aplicada: cada equipo infractor pierde 1 punto.");else lines.push("Pendiente de aprobación: la resta de 1 punto todavía no está aplicada.");}
   return lines.join("\n");
 }
