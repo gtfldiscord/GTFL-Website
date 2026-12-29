@@ -440,18 +440,16 @@ tbody tr:hover {
     font-weight: 400;
 }
 
-.result-label {
-    display: block;
+.fixture-status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 8px;
+    border: 1px solid #304365;
+    border-radius: 3px;
+    color: #78aaff;
     font-size: 9px;
-    color: #9be5b0;
-    margin-top: 5px;
-}
-
-.fft-label {
-    display: block;
-    font-size: 9px;
-    color: #ff9999;
-    margin-top: 4px;
+    font-weight: 800;
+    line-height: 1;
 }
 
 /* ESTADÍSTICAS */
@@ -1505,21 +1503,11 @@ function renderFixtures() {
 
                 if (r) {
                     const official = getOfficialScore(r);
-
-                    let fft = "";
-
-                    if (r.fft_home && r.fft_away) {
-                        fft = "FFT ambos equipos";
-                    } else if (r.fft_home) {
-                        fft = "FFT equipo local";
-                    } else if (r.fft_away) {
-                        fft = "FFT equipo visitante";
-                    }
+                    const isFft = Boolean(r.fft_home || r.fft_away);
 
                     score = `<div class="score">
                         ${official.home} - ${official.away}
-                        <span class="result-label">RESULTADO OFICIAL</span>
-                        ${fft ? `<span class="fft-label">${fft}</span>` : ""}
+                        <span class="fixture-status">${isFft ? "FFT" : "JUGADO"}</span>
                     </div>`;
                 }
 
