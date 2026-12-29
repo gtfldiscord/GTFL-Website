@@ -2426,7 +2426,7 @@ function renderMatches(){
 
                 const fftForm=createFftForm(match);
                 const eventForm=createEventForm(match);eventForm.classList.add("hidden");
-                const metadataForm=createReportMetadata(match,{home:lineupSelections.home[(formationRows(formationSelect.value).length-1)+'-0'],away:lineupSelections.away[(formationRows(formationSelect.value).length-1)+'-0']});metadataForm.classList.add("hidden");
+                const metadataForm=createReportMetadata(match,{home:lineupSelections.home[(formationRows(formationSelect.value).length-1)+'-0'],away:lineupSelections.away[(formationRows(formationSelect.value).length-1)+'-0']},false);metadataForm.classList.add("hidden");
                 fftForm.querySelector("select").addEventListener("change",()=>{
                     const hasTimeline=fftForm.querySelector("select").value!=="normal"&&!!fftForm.querySelector("select").value;
                     eventForm.classList.toggle("hidden",!hasTimeline);
