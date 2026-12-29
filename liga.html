@@ -1591,7 +1591,6 @@ function renderStatistics() {
     document.getElementById("motm-stat").innerHTML=ranking(motm);
     document.getElementById("yellow-stat").innerHTML=ranking(yellows);
     document.getElementById("red-stat").innerHTML=ranking(reds);
-    document.getElementById("red-stat").textContent=ranking(reds);
 
     fixtures.forEach(f=>{
         const report=getApprovedReport(f.id);
@@ -1602,7 +1601,7 @@ function renderStatistics() {
         if(!report.fft_home&&score.away===0&&detail.home_goalkeeper_player_id)add(cleanSheets,detail.home_goalkeeper_player_id);
         if(!report.fft_away&&score.home===0&&detail.away_goalkeeper_player_id)add(cleanSheets,detail.away_goalkeeper_player_id);
     });
-    document.getElementById("clean-stat").textContent=ranking(cleanSheets);
+    document.getElementById("clean-stat").innerHTML=ranking(cleanSheets);
 }
 
 /* COPA DEVILS */
