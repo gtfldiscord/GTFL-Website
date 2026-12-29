@@ -1895,6 +1895,7 @@ async function copySubmittedActa(reportId,confirmation){
     await refresh();
     const report=currentData?.reports?.find(r=>Number(r.id)===Number(reportId));
     if(!report)throw new Error("No se encuentra el informe para crear el acta.");
+    if(report.is_reverted===true||report.status==="rejected")throw new Error("Este informe está revertido o rechazado. El partido vuelve a estar pendiente y no se puede copiar su acta.");
     const fixture=fixtureForReport(report);
     if(!fixture)throw new Error("No se encuentra el partido de este informe.");
 
@@ -2824,7 +2825,9 @@ renderLineup();
         copyActa.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg>';
         copyActa.title="Copiar para Discord";
         copyActa.setAttribute("aria-label","Copiar para Discord");
-        copyActa.disabled=!(report&&report.id);
+        const inactiveReport=!!(report&&(report.is_reverted===true||report.status==="rejected"));
+        copyActa.disabled=!(report&&report.id)||inactiveReport;
+        if(inactiveReport){copyActa.title="No se puede copiar: informe revertido o rechazado";copyActa.setAttribute("aria-label","Acta no disponible: informe revertido o rechazado");}
         actions.appendChild(copyActa);
 
         const exportLineup=button("",async()=>{
