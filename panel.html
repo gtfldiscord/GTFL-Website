@@ -2043,7 +2043,7 @@ function createEventForm(match){
 // DATOS DEL ACTA
 // ======================================
 
-function createReportMetadata(match,goalkeeperIds={},includeAwards=true){
+function createReportMetadata(match,goalkeeperIds={},includeAwards=true,includeGoalkeepers=true){
   const container=document.createElement("div");
   container.className="metadata-form";
   container.appendChild(text("h3","Datos del acta"));
@@ -2060,15 +2060,18 @@ function createReportMetadata(match,goalkeeperIds={},includeAwards=true){
   journalists.placeholder="IDs Discord separados por comas";
   addField(container,"Periodistas",journalists);
 
-  const homeKeepers=currentData.players.filter(p=>p.active!==false&&Number(p.club_id)===Number(match.home_club_id)).map(p=>({value:p.id,label:playerDisplayName(p)}));
-  const awayKeepers=currentData.players.filter(p=>p.active!==false&&Number(p.club_id)===Number(match.away_club_id)).map(p=>({value:p.id,label:playerDisplayName(p)}));
-  const homeGK=makeSelect(homeKeepers,"Seleccionar portero local");
-  const awayGK=makeSelect(awayKeepers,"Seleccionar portero visitante");
-  homeGK.value=goalkeeperIds.home?String(goalkeeperIds.home):"";
-  awayGK.value=goalkeeperIds.away?String(goalkeeperIds.away):"";
-  addField(container,"Portero · "+match.home_name,homeGK);
-  addField(container,"Portero · "+match.away_name,awayGK);
-  container.appendChild(text("small","Si has preparado la alineación, se detecta el jugador colocado en POR. Puedes corregirlo aquí antes de enviar el acta."));
+  let homeGK=null,awayGK=null;
+  if(includeGoalkeepers){
+    const homeKeepers=currentData.players.filter(p=>p.active!==false&&Number(p.club_id)===Number(match.home_club_id)).map(p=>({value:p.id,label:playerDisplayName(p)}));
+    const awayKeepers=currentData.players.filter(p=>p.active!==false&&Number(p.club_id)===Number(match.away_club_id)).map(p=>({value:p.id,label:playerDisplayName(p)}));
+    homeGK=makeSelect(homeKeepers,"Seleccionar portero local");
+    awayGK=makeSelect(awayKeepers,"Seleccionar portero visitante");
+    homeGK.value=goalkeeperIds.home?String(goalkeeperIds.home):"";
+    awayGK.value=goalkeeperIds.away?String(goalkeeperIds.away):"";
+    addField(container,"Portero · "+match.home_name,homeGK);
+    addField(container,"Portero · "+match.away_name,awayGK);
+    container.appendChild(text("small","Si has preparado la alineación, se detecta el jugador colocado en POR. Puedes corregirlo aquí antes de enviar el acta."));
+  }
 
   let mvp=null,first=null,second=null,third=null;
   if(includeAwards){
@@ -2087,8 +2090,8 @@ function createReportMetadata(match,goalkeeperIds={},includeAwards=true){
     refereeDiscordIds:referees.value.trim(),
     streamerDiscordIds:streamers.value.trim(),
     journalistDiscordIds:journalists.value.trim(),
-    homeGoalkeeperPlayerId:homeGK.value?Number(homeGK.value):null,
-    awayGoalkeeperPlayerId:awayGK.value?Number(awayGK.value):null,
+    homeGoalkeeperPlayerId:homeGK?.value?Number(homeGK.value):null,
+    awayGoalkeeperPlayerId:awayGK?.value?Number(awayGK.value):null,
     mvpPlayerId:mvp?.value?Number(mvp.value):null,
     podium1PlayerId:first?.value?Number(first.value):null,
     podium2PlayerId:second?.value?Number(second.value):null,
@@ -2426,7 +2429,7 @@ function renderMatches(){
 
                 const fftForm=createFftForm(match);
                 const eventForm=createEventForm(match);eventForm.classList.add("hidden");
-                const metadataForm=createReportMetadata(match,{home:lineupSelections.home[(formationRows(formationSelect.value).length-1)+'-0'],away:lineupSelections.away[(formationRows(formationSelect.value).length-1)+'-0']},false);metadataForm.classList.add("hidden");
+                const metadataForm=createReportMetadata(match,{home:lineupSelections.home[(formationRows(formationSelect.value).length-1)+'-0'],away:lineupSelections.away[(formationRows(formationSelect.value).length-1)+'-0']},false,false);metadataForm.classList.add("hidden");
                 fftForm.querySelector("select").addEventListener("change",()=>{
                     const hasTimeline=fftForm.querySelector("select").value!=="normal"&&!!fftForm.querySelector("select").value;
                     eventForm.classList.toggle("hidden",!hasTimeline);
