@@ -3069,7 +3069,8 @@ function makeActa(report,emojiOverrides={}){
   lines.push("");
   const tick=String.fromCharCode(96);
   const events=(currentData.events||[]).filter(e=>Number(e.report_id)===Number(report.id)).sort((a,b)=>Number(a.minute)-Number(b.minute)||Number(a.stoppage_time||0)-Number(b.stoppage_time||0));
-  const isFft=report.fft_home===true||report.fft_away===true,fftType=String(report.fft_type||"normal");
+  const fftType=String(report.fft_type||"").toLowerCase();
+  const isFft=report.fft_home===true||report.fft_away===true||fftType==="normal"||fftType==="played"||fftType==="post";
   const isWalkout=isFft&&fftType==="played";
   const offender=report.fft_home&&report.fft_away?home+" y "+away:report.fft_home?home:away;
   if(isFft){
