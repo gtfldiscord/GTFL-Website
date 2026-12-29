@@ -2187,8 +2187,8 @@ function renderMatches(){
     }
 
     function getMatchStatus(match,report){
-        // Un informe revertido deja el partido como disponible/no jugado.
-        if(report?.is_reverted===true)return"available";
+        // Los informes revertidos o rechazados dejan el partido disponible y limpio.
+        if(report?.is_reverted===true||report?.status==="rejected")return"available";
         if(report?.status==="pending")return"pending";
         if(report?.status==="approved")return"approved";
 
@@ -2272,7 +2272,8 @@ function renderMatches(){
         const score=document.createElement("div");
         score.className="match-admin-score";
 
-        if(report && report.is_reverted!==true){
+        const isInactiveReport=!!(report&&(report.is_reverted===true||report.status==="rejected"));
+        if(report&&!isInactiveReport){
             score.appendChild(text("strong",report.home_score+" - "+report.away_score));
             const isFft=!!(report.fft_home||report.fft_away);
             const state=isFft?"FFT":report.status==="approved"?"JUGADO":"PENDIENTE";
@@ -2288,13 +2289,11 @@ function renderMatches(){
         // ESTADOS Y FECHA EN COLUMNA PROPIA
         const matchMeta=document.createElement("div");
         matchMeta.className="match-row-meta";
-        const isReverted=!!(report&&report.is_reverted===true);
-        const isFftMatch=!!(report&&(report.fft_home||report.fft_away));
-        if(!isReverted){
-            const metaState=isFftMatch?"FFT":report&&report.status==="approved"?"Jugado":"Pendiente";
-            const metaStateLine=text("div","⚑ "+metaState,"match-row-state"+(isFftMatch?" fft":report&&report.status==="approved"?" played":""));
-            matchMeta.appendChild(metaStateLine);
-        }
+        const isReverted=!!(report&&(report.is_reverted===true||report.status==="rejected"));
+        const isFftMatch=!!(report&&!isReverted&&(report.fft_home||report.fft_away));
+        const metaState=isReverted?"Pendiente":isFftMatch?"FFT":report&&report.status==="approved"?"Jugado":"Pendiente";
+        const metaStateLine=text("div","⚑ "+metaState,"match-row-state"+(isFftMatch?" fft":!isReverted&&report&&report.status==="approved"?" played":""));
+        matchMeta.appendChild(metaStateLine);
         const metaDate=text("div",match.match_date?String(match.match_date).slice(0,10):"Sin fecha","match-row-date");
         matchMeta.appendChild(metaDate);
 
@@ -2317,7 +2316,7 @@ function renderMatches(){
             currentStatus[1]
         ));
 
-        if(report&&(report.fft_home||report.fft_away)){
+        if(report&&!isReverted&&(report.fft_home||report.fft_away)){
             statuses.appendChild(text(
                 "span",
                 "FFT · "+fftDescription(report,match),
