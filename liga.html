@@ -1635,11 +1635,33 @@ async function renderStatistics() {
         if(!image)return;
         image.style.display="block";
         const saved=player.robloxAvatarUrl||player.roblox_avatar_url;
-        if(saved){image.src=saved;return;}
-        const id=player.robloxId||player.roblox_id||await getRobloxId(getRobloxUsername(player));
-        if(!id||!image.isConnected)return;
+        const fallback=image.parentElement?.querySelector('[data-avatar-fallback="'+CSS.escape(String(image.dataset.robloxPlayer))+'"]');
+        const showAvatar=url=>{
+            if(!url||!image.isConnected)return;
+            image.onload=()=>{
+                image.style.display="block";
+                if(fallback)fallback.style.display="none";
+            };
+            image.onerror=()=>{
+                image.style.display="none";
+                if(fallback)fallback.style.display="flex";
+            };
+            image.src=url;
+        };
+        if(saved){showAvatar(saved);return;}
+        const username=getRobloxUsername(player);
+        if(!username){
+            console.warn("No se encontró Roblox username para estadística:",player);
+            return;
+        }
+        const id=player.robloxId||player.roblox_id||await getRobloxId(username);
+        if(!id||!image.isConnected){
+            console.warn("No se encontró Roblox ID para estadística:",username);
+            return;
+        }
         const url=await getRobloxAvatarUrl(id);
-        if(url&&image.isConnected)image.src=url;
+        if(url)showAvatar(url);
+        else console.warn("No se pudo obtener avatar Roblox para estadística:",username);
     }
 
     const allIds=new Set([...goals.keys(),...assists.keys(),...yellows.keys(),...reds.keys(),...motm.keys()]);
@@ -1662,7 +1684,10 @@ async function renderStatistics() {
         if(!entries.length)return '<div class="stat-empty">Todavía no hay datos registrados.</div>';
         return '<div class="stat-list">'+entries.map(([id,n])=>{
             const name=escapeHTML(playerName(id));
-            return '<div class="stat-player"><img class="stat-player-avatar" data-roblox-player="'+escapeHTML(id)+'" src="logo.png" alt="" loading="lazy"><span class="stat-player-name">'+name+'</span><strong class="stat-player-value">'+n+'</strong></div>';
+            const player=avatarPlayers.get(String(id));
+            const rawName=player ? (player.discord_name||player.discord_username||player.name||player.display_name||player.roblox_display_name||"") : "";
+            const initials=escapeHTML(String(rawName||name).trim().replace(/^@/,"").slice(0,2).toUpperCase()||"?");
+            return '<div class="stat-player"><span class="stat-player-fallback" data-avatar-fallback="'+escapeHTML(id)+'">'+initials+'</span><img class="stat-player-avatar" data-roblox-player="'+escapeHTML(id)+'" alt="" loading="lazy" style="display:none"><span class="stat-player-name">'+name+'</span><strong class="stat-player-value">'+n+'</strong></div>';
         }).join('')+'</div>';
     }
     document.getElementById("scorers-stat").innerHTML=ranking(goals);
