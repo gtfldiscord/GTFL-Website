@@ -1178,10 +1178,13 @@ function playerName(id) {
 
     return p.roblox_display_name ||
         p.display_name ||
-        p.username ||
         p.roblox_username ||
+        p.roblox_name ||
+        p.username ||
         p.player_name ||
         p.name ||
+        p.discord_name ||
+        p.discord_username ||
         "Jugador";
 }
 
