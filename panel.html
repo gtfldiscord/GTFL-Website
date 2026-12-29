@@ -2109,9 +2109,10 @@ function createFftForm(match){
  const type=makeSelect([{value:"normal",label:"Normal (no se jugó)"},{value:"played",label:"FFT (J) · Jugado hasta un minuto"},{value:"post",label:"FFT (P) · Infracción posterior"}],"Tipo de FFT");addField(c,"Tipo de FFT",type);
  const offender=makeSelect([{value:"home",label:match.home_name+" (Local)"},{value:"away",label:match.away_name+" (Visitante)"},{value:"both",label:"Ambos equipos"}],"Equipo infractor");addField(c,"Equipo infractor",offender);
  const minute=document.createElement("input");minute.type="number";minute.min=0;minute.max=150;minute.placeholder="Minuto límite";const minuteWrap=addField(c,"Minuto · FFT (J)",minute);minuteWrap.classList.add("hidden");
- const help=text("p","Normal: 3-0 (o 0-0 si ambos), sin timeline. FFT (J): conserva los eventos hasta el minuto de abandono, sin MVP ni podio. FFT (P): sin timeline ni comunicado; el acta indica automáticamente el equipo infractor.","fft-form-help");c.appendChild(help);
- type.addEventListener("change",()=>{minuteWrap.classList.toggle("hidden",type.value!=="played");help.textContent=type.value==="normal"?"Normal: 3-0 (o 0-0 si ambos), sin timeline.":type.value==="played"?"FFT (J): conserva los eventos hasta el minuto de abandono, sin MVP ni podio.":"FFT (P): sin timeline ni comunicado; el acta indica automáticamente el equipo infractor.";});
- c.collectFft=()=>{if(!type.value)throw Error("Selecciona el tipo FFT.");if(!offender.value)throw Error("Selecciona el equipo infractor.");if(type.value==="played"&&(minute.value===""||!Number.isInteger(Number(minute.value))||Number(minute.value)<0||Number(minute.value)>150))throw Error("Indica el minuto límite.");return{fftType:type.value,fftMinute:type.value==="played"?Number(minute.value):null,fftHome:offender.value==="home"||offender.value==="both",fftAway:offender.value==="away"||offender.value==="both",fftMessage:""};};
+ const message=document.createElement("textarea");message.maxLength=500;message.placeholder="Comunicado opcional sobre la infracción (máx. 500 caracteres)";const messageWrap=addField(c,"Comunicado · FFT (P) (opcional)",message);messageWrap.classList.add("hidden");
+ const help=text("p","Los eventos del timeline son opcionales. Se añaden automáticamente el inicio y el final del partido al acta. FFT (J): conserva los eventos hasta el abandono y añade el +3 FFT. FFT (P): acta sin timeline, con inicio, final y TAS +3.","fft-form-help");c.appendChild(help);
+ type.addEventListener("change",()=>{minuteWrap.classList.toggle("hidden",type.value!=="played");messageWrap.classList.toggle("hidden",type.value!=="post");help.textContent=type.value==="normal"?"FFT normal: 3-0 (o 0-0 si ambos), sin timeline.":type.value==="played"?"FFT (J): eventos opcionales hasta el abandono, porteros visibles, sin MVP ni podio.":"FFT (P): sin timeline ni porteros, inicio, final y TAS +3. El comunicado es opcional.";});
+ c.collectFft=()=>{if(!type.value)throw Error("Selecciona el tipo FFT.");if(!offender.value)throw Error("Selecciona el equipo infractor.");if(type.value==="played"&&(minute.value===""||!Number.isInteger(Number(minute.value))||Number(minute.value)<0||Number(minute.value)>150))throw Error("Indica el minuto límite.");return{fftType:type.value,fftMinute:type.value==="played"?Number(minute.value):null,fftHome:offender.value==="home"||offender.value==="both",fftAway:offender.value==="away"||offender.value==="both",fftMessage:type.value==="post"?message.value.trim():""};};
  return c;
 }
 // PARTIDOS · ATF ADMIN
@@ -2445,7 +2446,6 @@ function renderMatches(){
                         try{
                             const fft=fftForm.collectFft();
                             const events=fft.fftType==="played"?eventForm.collectEvents():[];
-                            if(fft.fftType==="played"&&!events.length)throw Error("Añade al menos un evento al timeline para el FFT (J).");
                             const metadata=fft.fftType==="normal"?{}:metadataForm.collectMetadata();
                             if(!confirm("Enviar FFT "+fft.fftType.toUpperCase()+"?\\nLocal: "+(fft.fftHome?"Infractor (-1 punto)":"Sin sanción")+"\\nVisitante: "+(fft.fftAway?"Infractor (-1 punto)":"Sin sanción")+"\\nEventos: "+events.length+"\\nComunicado: "+fft.fftMessage))return;
                             const result=await callPanel("submit",{fixtureId:match.id,mode:"fft",events,fftType:fft.fftType,fftMinute:fft.fftMinute,fftHome:fft.fftHome,fftAway:fft.fftAway,fftMessage:fft.fftMessage,...metadata});
@@ -3090,7 +3090,7 @@ function makeActa(report,emojiOverrides={}){
     if(fftType!=="post"&&report.fft_message)lines.push("**COMUNICADO:** "+String(report.fft_message).trim());
     lines.push("");
   }
-  // FFT (J): mantener el timeline normal, incluidas las menciones de los eventos.
+  // Timeline normal y FFT (J). Los eventos son opcionales; inicio/final se generan siempre.
   if(!isFft||isWalkout){
     if(isWalkout)lines.push("**TIMELINE · HASTA EL ABANDONO**");
     lines.push("**"+tick+"0'"+tick+"** Inicio Del Partido");
@@ -3106,8 +3106,19 @@ function makeActa(report,emojiOverrides={}){
         lines.push("**"+tick+minute+tick+"** "+(eventClub?eventClub+" ":"")+playerMention+" "+icon);
       }
     });
-    if(isWalkout)lines.push("**"+tick+String(report.fft_minute??"?")+"'"+tick+"** Abandono del partido");
-    else lines.push("**"+tick+"90'"+tick+"** Final Del Partido");
+    if(isWalkout){
+      const fftWinner=report.fft_home&&!report.fft_away?awayEmoji:report.fft_away&&!report.fft_home?homeEmoji:null;
+      lines.push("**"+tick+String(report.fft_minute??"?")+"'"+tick+"** "+(fftWinner?fftWinner+" ":"")+"**+3 ⚽ (FFT)**");
+      lines.push("**"+tick+String(report.fft_minute??"?")+"'"+tick+"** Final Del Partido");
+    }else{
+      lines.push("**"+tick+"90'"+tick+"** Final Del Partido");
+    }
+  }else if(fftType==="post"){
+    lines.push("**"+tick+"0'"+tick+"** Inicio Del Partido");
+    lines.push("**"+tick+"90'"+tick+"** Final Del Partido");
+    const fftWinner=report.fft_home&&!report.fft_away?awayEmoji:report.fft_away&&!report.fft_home?homeEmoji:null;
+    lines.push("`TAS` "+(fftWinner?fftWinner+" ":"")+"**+3** ⚽");
+    if(report.fft_message&&String(report.fft_message).trim())lines.push("\n**COMUNICADO:** "+String(report.fft_message).trim());
   }
   // Solo los partidos normales llevan MVP y podio. Ningún FFT incluye menciones 1.º, 2.º o 3.º.
   if(!isFft){
