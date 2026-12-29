@@ -480,31 +480,19 @@ tbody tr:hover {
 
 /* ESTADÍSTICAS */
 
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-}
-
-.stat-card {
-    padding: 20px;
-    background: #142340;
-    border: 1px solid #263858;
-    border-radius: 6px;
-}
-
-.stat-card h3 {
-    font-size: 12px;
-    margin-bottom: 10px;
-    color: #8db7ff;
-}
-
-.stat-card p {
-    font-size: 12px;
-    color: #c1cde3;
-    line-height: 1.9;
-    overflow-wrap: anywhere;
-}
+.stats-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:42px; row-gap:30px; }
+.stat-card { min-width:0; padding:0; background:transparent; border:0; border-radius:0; }
+.stat-card h3 { display:flex; align-items:center; gap:9px; min-height:34px; margin-bottom:0; padding-bottom:12px; border-bottom:1px solid #263858; color:#f0f4ff; font-size:17px; font-weight:800; }
+.stat-card p { margin:0; color:#c1cde3; font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+.stat-list { display:flex; flex-direction:column; }
+.stat-player { display:flex; align-items:center; gap:7px; min-height:47px; padding:7px 3px; border-bottom:1px solid #263858; }
+.stat-player:last-child { border-bottom:0; }
+.stat-player-avatar,.stat-player-fallback { width:27px; height:27px; flex:0 0 27px; border:1px solid #304365; object-fit:cover; }
+.stat-player-fallback { display:flex; align-items:center; justify-content:center; background:#172746; color:#9eb7e2; font-size:11px; font-weight:800; }
+.stat-player-name { min-width:0; flex:1; color:#e5ecfb; font-size:12px; overflow-wrap:anywhere; }
+.stat-player-value { flex:0 0 auto; margin-left:8px; color:#78aaff; font-size:17px; font-weight:900; }
+.stat-empty { padding:14px 2px; color:#8295bd; font-size:12px; }
+@media (max-width:650px) { .stats-grid { grid-template-columns:1fr; row-gap:25px; } }
 
 /* COMPETICIONES PENDIENTES */
 
@@ -1582,15 +1570,27 @@ function renderStatistics() {
     const details=matchDetails.filter(d=>approvedReportIds.has(String(d.report_id)));
     details.forEach(d=>add(motm,d.motm_player_id));
 
-    function ranking(map){
-        return [...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10)
-            .map(([id,n],i)=>`${i+1}. ${escapeHTML(playerName(id))}: ${n}`)
-            .join(" | ")||"Todavía no hay datos registrados.";
+    function playerAvatar(id){
+        const p=players.find(x=>String(x.id)===String(id))||{};
+        return p.roblox_avatar_url||p.robloxAvatarUrl||p.avatar_url||p.avatar||"";
     }
-    document.getElementById("scorers-stat").textContent=ranking(goals);
-    document.getElementById("assists-stat").textContent=ranking(assists);
-    document.getElementById("motm-stat").textContent=ranking(motm);
-    document.getElementById("yellow-stat").textContent=ranking(yellows);
+    function ranking(map){
+        const entries=[...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5);
+        if(!entries.length)return '<div class="stat-empty">Todavía no hay datos registrados.</div>';
+        return '<div class="stat-list">'+entries.map(([id,n])=>{
+            const name=escapeHTML(playerName(id));
+            const avatar=playerAvatar(id);
+            const visual=avatar
+                ? '<img class="stat-player-avatar" src="'+escapeHTML(avatar)+'" alt="" loading="lazy">':
+                  '<span class="stat-player-fallback">'+escapeHTML(name.charAt(0).toUpperCase())+'</span>';
+            return '<div class="stat-player">'+visual+'<span class="stat-player-name">'+name+'</span><strong class="stat-player-value">'+n+'</strong></div>';
+        }).join('')+'</div>';
+    }
+    document.getElementById("scorers-stat").innerHTML=ranking(goals);
+    document.getElementById("assists-stat").innerHTML=ranking(assists);
+    document.getElementById("motm-stat").innerHTML=ranking(motm);
+    document.getElementById("yellow-stat").innerHTML=ranking(yellows);
+    document.getElementById("red-stat").innerHTML=ranking(reds);
     document.getElementById("red-stat").textContent=ranking(reds);
 
     fixtures.forEach(f=>{
