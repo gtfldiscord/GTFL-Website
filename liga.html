@@ -307,10 +307,36 @@ table {
     width: 100%;
     border-collapse: collapse;
     min-width: 750px;
+    background: #101f43;
 }
 
 thead {
-    background: #192b4b;
+    background: #14264d;
+}
+
+#standings-body tr.champion-row {
+    background: #142b50;
+}
+
+#standings-body tr.champion-row td:first-child {
+    border-left: 4px solid #00c853;
+}
+
+.standings-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: #a9bad9;
+    font-size: 11px;
+}
+
+.standings-legend-dot {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    border-radius: 3px;
+    background: #00c853;
 }
 
 th {
@@ -955,6 +981,10 @@ tbody tr:hover {
                     </tbody>
                 </table>
             </div>
+            <div class="standings-legend">
+                <span class="standings-legend-dot"></span>
+                <span>Campeón + Recopa GTFL</span>
+            </div>
         </section>
 
         <section id="copa-fixtures" class="section">
@@ -1436,7 +1466,7 @@ function renderStandings() {
     body.innerHTML = ranking.map((t, i) => {
         const diff = t.gf - t.ga;
 
-        return `<tr>
+        return `<tr class="${i === 0 ? "champion-row" : ""}">
             <td class="position">${i + 1}</td>
             <td>
                 <div class="club">
