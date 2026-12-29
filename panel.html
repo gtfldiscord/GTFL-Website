@@ -2098,13 +2098,15 @@ function createReportMetadata(match,goalkeeperIds={}){
 // ======================================
 
 function createFftForm(match){
- const c=document.createElement("div");c.append(text("h3","Informe FFT"));
- const type=makeSelect([{value:"normal",label:"FFT Normal · No jugado"},{value:"played",label:"FFT (J) · Jugado hasta un minuto"},{value:"post",label:"FFT (P) · Infracción posterior"}],"Tipo FFT");addField(c,"Tipo FFT",type);
- const minute=document.createElement("input");minute.type="number";minute.min=0;minute.max=150;minute.placeholder="Minuto límite";const mw=addField(c,"Minuto · FFT (J)",minute);mw.classList.add("hidden");type.addEventListener("change",()=>mw.classList.toggle("hidden",type.value!=="played"));
- const home=document.createElement("input");home.type="checkbox";const away=document.createElement("input");away.type="checkbox";const h=document.createElement("label");h.className="fft-choice";h.append(home,document.createTextNode(match.home_name+" (Local)"));const a=document.createElement("label");a.className="fft-choice";a.append(away,document.createTextNode(match.away_name+" (Visitante)"));c.append(h,a);
- const msg=document.createElement("textarea");msg.maxLength=500;msg.placeholder="Describe la infracción, quién la cometió y qué ocurrió (máx. 500 caracteres).";const msgWrap=addField(c,"Comunicado obligatorio · FFT (P)",msg);msgWrap.classList.add("hidden");
- type.addEventListener("change",()=>{msgWrap.classList.toggle("hidden",type.value!=="post");if(type.value==="post")msg.focus();});
- c.collectFft=()=>{if(!type.value)throw Error("Selecciona el tipo FFT.");if(!home.checked&&!away.checked)throw Error("Selecciona equipo infractor.");if(type.value==="played"&&(minute.value===""||!Number.isInteger(Number(minute.value))||Number(minute.value)<0||Number(minute.value)>150))throw Error("Indica el minuto límite.");const fftMessage=type.value==="post"?msg.value.trim():"";if(type.value==="post"&&(!fftMessage||fftMessage.length>500))throw Error("Describe la infracción del FFT (P), con un máximo de 500 caracteres.");return{fftType:type.value,fftMinute:type.value==="played"?Number(minute.value):null,fftHome:home.checked,fftAway:away.checked,fftMessage};};return c;
+ const c=document.createElement("div");c.className="fft-editor-form";c.append(text("h3","Informe FFT"));
+ const type=makeSelect([{value:"normal",label:"Normal (no se jugó)"},{value:"played",label:"FFT (J) · Jugado hasta un minuto"},{value:"post",label:"FFT (P) · Infracción posterior"}],"Tipo de FFT");addField(c,"Tipo de FFT",type);
+ const offender=makeSelect([{value:"home",label:match.home_name+" (Local)"},{value:"away",label:match.away_name+" (Visitante)"},{value:"both",label:"Ambos equipos"}],"Equipo infractor");addField(c,"Equipo infractor",offender);
+ const minute=document.createElement("input");minute.type="number";minute.min=0;minute.max=150;minute.placeholder="Minuto límite";const minuteWrap=addField(c,"Minuto · FFT (J)",minute);minuteWrap.classList.add("hidden");
+ const msg=document.createElement("textarea");msg.maxLength=500;msg.placeholder="Describe la infracción, quién la cometió y qué ocurrió (máx. 500 caracteres).";addField(c,"Mensaje del árbitro (opcional)",msg);
+ const help=text("p","Normal: 3-0 (o 0-0 si ambos), sin estadísticas. FFT (J)/(P): se conserva el timeline cargado abajo, pero se descuentan los goles del infractor y se suman 3 al rival.","fft-form-help");c.appendChild(help);
+ type.addEventListener("change",()=>{minuteWrap.classList.toggle("hidden",type.value!=="played");help.textContent=type.value==="normal"?"Normal: 3-0 (o 0-0 si ambos), sin estadísticas.":"FFT (J)/(P): se conserva el timeline cargado abajo, pero se descuentan los goles del infractor y se suman 3 al rival.";});
+ c.collectFft=()=>{if(!type.value)throw Error("Selecciona el tipo FFT.");if(!offender.value)throw Error("Selecciona el equipo infractor.");if(type.value==="played"&&(minute.value===""||!Number.isInteger(Number(minute.value))||Number(minute.value)<0||Number(minute.value)>150))throw Error("Indica el minuto límite.");return{fftType:type.value,fftMinute:type.value==="played"?Number(minute.value):null,fftHome:offender.value==="home"||offender.value==="both",fftAway:offender.value==="away"||offender.value==="both",fftMessage:msg.value.trim()};};
+ return c;
 }
 
 // PARTIDOS · ATF ADMIN
