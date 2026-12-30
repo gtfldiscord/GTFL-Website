@@ -1568,31 +1568,29 @@ async function renderStatistics() {
     const details=matchDetails.filter(d=>approvedReportIds.has(String(d.report_id)));
     details.forEach(d=>add(motm,d.motm_player_id));
 
-    // Detectar primero cualquier usuario Roblox escrito entre paréntesis.
-    // Si no hay paréntesis (ej. "Angeluigi7"), usar el nombre simple.
-    function getRobloxUsername(player){
-        const values = Object.values(player || {}).filter(value=>typeof value==="string" && value.trim());
-        for(const value of values){
-            const match = String(value).trim().match(/\(\s*@?([^)]+)\s*\)/);
-            if(match && match[1]){
-                const username = match[1].trim().replace(/^@/,"");
-                if(/^[a-zA-Z0-9_]+$/.test(username)) return username;
-            }
-        }
-        const explicitUsername = player.robloxUsername || player.roblox_username || player.robloxName || player.roblox_name;
-        if(explicitUsername) return String(explicitUsername).trim().replace(/^@/,"");
-        const possibleNames = [
-            player.robloxDisplayName,player.roblox_display_name,
-            player.playerName,player.player_name,
-            player.username,player.name,player.displayName,player.display_name,
-            player.discordName,player.discord_name,
-            player.discordUsername,player.discord_username
-        ].filter(Boolean);
-        for(const value of possibleNames){
-            const username = String(value).trim().replace(/^@/,"");
-            if(/^[a-zA-Z0-9_]+$/.test(username)) return username;
-        }
-        return "";
+    // Obtener todos los posibles nombres Roblox: primero los escritos entre paréntesis.
+    function getRobloxUsernames(player){
+        const candidates=[];
+        const addCandidate=value=>{
+            if(typeof value!=="string") return;
+            const clean=value.trim().replace(/^@/,"");
+            if(/^[a-zA-Z0-9_]+$/.test(clean) && !candidates.some(v=>v.toLowerCase()===clean.toLowerCase())) candidates.push(clean);
+        };
+        Object.values(player||{}).forEach(value=>{
+            if(typeof value!=="string") return;
+            const match=value.trim().match(/\(\s*@?([^)]+)\s*\)/);
+            if(match) addCandidate(match[1]);
+        });
+        [
+            player?.robloxUsername,player?.roblox_username,
+            player?.robloxName,player?.roblox_name,
+            player?.robloxDisplayName,player?.roblox_display_name,
+            player?.discordName,player?.discord_name,
+            player?.playerName,player?.player_name,
+            player?.username,player?.name,
+            player?.displayName,player?.display_name
+        ].forEach(addCandidate);
+        return candidates;
     }
     const robloxCache=new Map(), avatarCache=new Map();
     async function getRobloxId(username){
@@ -1623,9 +1621,13 @@ async function renderStatistics() {
     async function getPlayerRobloxId(player){
         const savedId=player.robloxId||player.roblox_id;
         if(savedId) return String(savedId);
-        const username=getRobloxUsername(player);
-        if(!username) return null;
-        return await getRobloxId(username);
+        const usernames=getRobloxUsernames(player);
+        for(const username of usernames){
+            const id=await getRobloxId(username);
+            if(id) return id;
+        }
+        console.warn("No se encontró ningún usuario Roblox para el jugador:",player?.discord_name||player?.display_name||player?.id,usernames);
+        return null;
     }
     async function getRobloxAvatarUrl(id){
         if(!id) return "";
