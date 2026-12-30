@@ -1597,8 +1597,8 @@ async function renderStatistics() {
         const serverProfile=serverAvatarPlayers.get(String(id));
         if(player)avatarPlayers.set(String(id),{
             ...player,
-            robloxId:serverProfile?.robloxId||player.roblox_id||player.robloxId||null,
-            robloxAvatarUrl:serverProfile?.robloxAvatarUrl||player.roblox_avatar_url||player.robloxAvatarUrl||null
+            robloxId:serverProfile?.roblox_id||player.roblox_id||player.robloxId||null,
+            robloxAvatarUrl:serverProfile?.roblox_avatar_url||player.roblox_avatar_url||player.robloxAvatarUrl||null
         });
     });
 
