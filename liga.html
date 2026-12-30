@@ -1572,7 +1572,13 @@ async function renderStatistics() {
     function getRobloxUsername(player){
         const explicitUsername = player.robloxUsername || player.roblox_username || player.robloxName || player.roblox_name;
         if(explicitUsername) return String(explicitUsername).trim().replace(/^@/,"");
-        const possibleNames = [player.discordName,player.discord_name,player.discordUsername,player.discord_username,player.name,player.displayName,player.display_name].filter(Boolean);
+        const possibleNames = [
+            player.discordName,player.discord_name,
+            player.discordUsername,player.discord_username,
+            player.robloxDisplayName,player.roblox_display_name,
+            player.playerName,player.player_name,
+            player.username,player.name,player.displayName,player.display_name
+        ].filter(Boolean);
         for(const value of possibleNames){
             const text = String(value).trim();
             const match = text.match(/\(\s*@?([^)]+)\s*\)/);
@@ -1654,10 +1660,14 @@ async function renderStatistics() {
         const savedAvatar=player.robloxAvatarUrl||player.roblox_avatar_url;
         if(savedAvatar){image.src=savedAvatar;return;}
         const robloxId=await getPlayerRobloxId(player);
-        if(!robloxId||!image.isConnected) return;
+        if(!robloxId||!image.isConnected) {
+            console.warn("No se pudo resolver el usuario Roblox de estadísticas:",player);
+            return;
+        }
         const imageUrl=await getRobloxAvatarUrl(robloxId);
         if(!imageUrl||!image.isConnected) return;
         image.src=imageUrl;
+        image.onerror=()=>console.warn("No se pudo mostrar el avatar Roblox:",robloxId,imageUrl);
     }
 
     const allIds=new Set([...goals.keys(),...assists.keys(),...yellows.keys(),...reds.keys(),...motm.keys()]);
