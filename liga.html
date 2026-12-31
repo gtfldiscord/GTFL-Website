@@ -1114,6 +1114,12 @@ tbody tr:hover {
 
     <div id="copa-devils" class="competition-content">
 
+        <nav class="tabs">
+            <button class="tab active" onclick="showTab('devils-cuadro',this)">CUADRO</button>
+            <button class="tab" onclick="showTab('devils-estadisticas',this)">ESTADÍSTICAS</button>
+        </nav>
+
+        <section id="devils-cuadro" class="section active">
         <div class="devils-header">
             <img src="copadevils.png" alt="Copa Devils">
             <div>
@@ -1155,12 +1161,54 @@ tbody tr:hover {
 
             </div>
         </div>
+        </section>
+
+        <section id="devils-estadisticas" class="section">
+            <h2 class="section-title">ESTADÍSTICAS</h2>
+            <p class="section-description">ESTADÍSTICAS · Temporada 1</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 5 4 2 4-2M3.5 9.5l4.5 1 1 5-3 3M20.5 9.5l-4.5 1-1 5 3 3M9 16l3 2 3-2"></path></svg></span>Goleadores</h3>
+                    <p id="devils-scorers-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-2a4 4 0 0 1 4-4h5"></path><circle cx="9" cy="7" r="3"></circle><path d="m16 13 2 2 4-5M16 20h5"></path></svg></span>Asistencias</h3>
+                    <p id="devils-assists-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"></path></svg></span>MOTM</h3>
+                    <p id="devils-motm-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M8 20v-5h8v5M9 10h.01M15 10h.01"></path></svg></span>Porterías imbatidas</h3>
+                    <p id="devils-clean-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1"></rect><path d="M10 7h4"></path></svg></span>Tarjetas rojas</h3>
+                    <p id="devils-red-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1" fill="#facc15" stroke="#facc15"></rect></svg></span>Tarjetas amarillas</h3>
+                    <p id="devils-yellow-stat">Cargando...</p>
+                </div>
+            </div>
+        </section>
 
     </div>
 
     <!-- RECOPA GTFL -->
 
     <div id="recopa-gtfl" class="competition-content">
+        <nav class="tabs">
+            <button class="tab active" onclick="showTab('recopa-final',this)">FINAL</button>
+            <button class="tab" onclick="showTab('recopa-estadisticas',this)">ESTADÍSTICAS</button>
+        </nav>
+        <section id="recopa-final" class="section active">
         <div class="devils-header">
             <img src="recopagtfl.png" class="competition-logo" alt="Recopa GTFL">
             <div>
@@ -1174,6 +1222,43 @@ tbody tr:hover {
             <div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Participante por confirmar</span></div><span class="devils-score">-</span></div>
             <div class="devils-match-status waiting">BLOQUEADA</div>
         </div>
+        </section>
+
+        <section id="recopa-estadisticas" class="section">
+            <h2 class="section-title">ESTADÍSTICAS</h2>
+            <p class="section-description">ESTADÍSTICAS · Temporada 1</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 5 4 2 4-2M3.5 9.5l4.5 1 1 5-3 3M20.5 9.5l-4.5 1-1 5 3 3M9 16l3 2 3-2"></path></svg></span>Goleadores</h3>
+                    <p id="recopa-scorers-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-2a4 4 0 0 1 4-4h5"></path><circle cx="9" cy="7" r="3"></circle><path d="m16 13 2 2 4-5M16 20h5"></path></svg></span>Asistencias</h3>
+                    <p id="recopa-assists-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"></path></svg></span>MOTM</h3>
+                    <p id="recopa-motm-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M8 20v-5h8v5M9 10h.01M15 10h.01"></path></svg></span>Porterías imbatidas</h3>
+                    <p id="recopa-clean-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1"></rect><path d="M10 7h4"></path></svg></span>Tarjetas rojas</h3>
+                    <p id="recopa-red-stat">Cargando...</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1" fill="#facc15" stroke="#facc15"></rect></svg></span>Tarjetas amarillas</h3>
+                    <p id="recopa-yellow-stat">Cargando...</p>
+                </div>
+            </div>
+        </section>
     </div>
 
 </main>
@@ -1205,6 +1290,8 @@ let reports = [];
 let events = [];
 let players = [];
 let devilsMatches = [];
+let devilsFixtures = [];
+let recopaFixtures = [];
 let matchDetails = [];
 
 /* UTILIDADES */
@@ -1517,7 +1604,15 @@ async function loadLeague() {
 
         clubs = clubsRes.data || [];
 
-        const copaFixtures = (fixturesRes.data || []).filter(f => {
+        const allCompetitionFixtures = fixturesRes.data || [];
+        devilsFixtures = allCompetitionFixtures.filter(f =>
+            String(f.competition || "").toLowerCase().includes("devils")
+        );
+        recopaFixtures = allCompetitionFixtures.filter(f =>
+            String(f.competition || "").toLowerCase().includes("recopa")
+        );
+
+        const copaFixtures = allCompetitionFixtures.filter(f => {
             const competition = String(f.competition || "").trim().toLowerCase();
             const jornada = Number(f.jornada);
 
@@ -1588,7 +1683,9 @@ async function loadLeague() {
 
         renderStandings();
         renderFixtures();
-        await renderStatistics();
+        await renderStatistics("copa", fixtures);
+        await renderStatistics("devils", devilsFixtures);
+        await renderStatistics("recopa", recopaFixtures);
         renderDevilsBracket();
 
         setStatus(
@@ -1747,8 +1844,10 @@ function renderFixtures() {
 
 /* ESTADÍSTICAS */
 
-async function renderStatistics() {
-    const approvedReportIds = new Set(reports.map(r => String(r.id)));
+async function renderStatistics(prefix = "copa", scopedFixtures = fixtures) {
+    const scopedFixtureIds = new Set(scopedFixtures.map(f => String(f.id)));
+    const scopedReports = reports.filter(r => scopedFixtureIds.has(String(r.fixture_id)));
+    const approvedReportIds = new Set(scopedReports.map(r => String(r.id)));
     const relevant = events.filter(e => e.report_id != null && approvedReportIds.has(String(e.report_id)));
     const goals = new Map(), assists = new Map(), yellows = new Map(), reds = new Map(), motm = new Map(), cleanSheets = new Map();
     function add(map,id){if(id==null)return;map.set(String(id),(map.get(String(id))||0)+1);}
@@ -1776,7 +1875,7 @@ async function renderStatistics() {
     }
 
     const allIds=new Set([...goals.keys(),...assists.keys(),...yellows.keys(),...reds.keys(),...motm.keys()]);
-    fixtures.forEach(f=>{
+    scopedFixtures.forEach(f=>{
         const report=getApprovedReport(f.id);if(!report)return;
         const detail=details.find(d=>Number(d.fixture_id)===Number(f.id));if(!detail)return;
         const score=getOfficialScore(report);
@@ -1805,12 +1904,12 @@ async function renderStatistics() {
             return '<div class="stat-player"><img class="stat-player-avatar" data-roblox-player="'+escapeHTML(id)+'" alt=""><span class="stat-player-name">'+name+'</span><strong class="stat-player-value">'+n+'</strong></div>';
         }).join('')+'</div>';
     }
-    document.getElementById("scorers-stat").innerHTML=ranking(goals);
-    document.getElementById("assists-stat").innerHTML=ranking(assists);
-    document.getElementById("motm-stat").innerHTML=ranking(motm);
-    document.getElementById("yellow-stat").innerHTML=ranking(yellows);
-    document.getElementById("red-stat").innerHTML=ranking(reds);
-    document.getElementById("clean-stat").innerHTML=ranking(cleanSheets);
+    document.getElementById(prefix+"-scorers-stat").innerHTML=ranking(goals);
+    document.getElementById(prefix+"-assists-stat").innerHTML=ranking(assists);
+    document.getElementById(prefix+"-motm-stat").innerHTML=ranking(motm);
+    document.getElementById(prefix+"-yellow-stat").innerHTML=ranking(yellows);
+    document.getElementById(prefix+"-red-stat").innerHTML=ranking(reds);
+    document.getElementById(prefix+"-clean-stat").innerHTML=ranking(cleanSheets);
 
     document.querySelectorAll(".stat-player-avatar[data-roblox-player]").forEach(image=>{
         const player=avatarPlayers.get(String(image.dataset.robloxPlayer));
