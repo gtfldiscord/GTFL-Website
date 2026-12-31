@@ -2174,6 +2174,11 @@ async function openStatsPlayerProfile(playerId) {
         player.discord_username || player.name || player.roblox_display_name || "Jugador";
     const robloxUsername = profile.robloxUsername || player.roblox_username ||
         player.roblox_name || "";
+    const identityName = robloxUsername &&
+        (String(discordName).includes("(@" + robloxUsername + ")") ||
+         String(discordName).includes("(" + robloxUsername + ")"))
+        ? discordName
+        : (robloxUsername ? discordName + " (@" + robloxUsername + ")" : discordName);
     const role = profile.role || profile.playerRole || player.player_role || "Jugador";
 
     // El endpoint público calcula los totales con todos los informes aprobados.
@@ -2208,6 +2213,19 @@ async function openStatsPlayerProfile(playerId) {
         ? 'https://www.roblox.com/users/' + encodeURIComponent(robloxId) + '/profile'
         : "";
 
+    const seasonClubIds = new Set(history
+        .filter(item => String(item.season || "Season 1").toLowerCase() === "season 1")
+        .map(item => String(item.clubId ?? item.club_id)));
+    if (clubId) seasonClubIds.add(String(clubId));
+    const seasonClubBadges = [...seasonClubIds].map(id => {
+        const item = history.find(entry => String(entry.clubId ?? entry.club_id) === id);
+        const itemClub = findClub(id);
+        const name = item?.clubName || item?.club_name || itemClub?.name ||
+            (String(id) === String(clubId) ? clubName : "Club");
+        return '<span class="stats-profile-club-badge"><img src="' +
+            escapeHTML(logoForClub(name)) + '" alt="">' + escapeHTML(name) + '</span>';
+    }).join("");
+
     const historyRows = history.length
         ? history.map(item => {
             const itemClubName = item.clubName || item.club_name || item.name || "Club";
@@ -2227,7 +2245,7 @@ async function openStatsPlayerProfile(playerId) {
         <div class="stats-profile-head">
             <img class="stats-profile-avatar" id="statsProfileAvatar" alt="">
             <div class="stats-profile-identity">
-                <h2>${escapeHTML(discordName)}${robloxUsername ? ' (@' + escapeHTML(robloxUsername) + ')' : ''}</h2>
+                <h2>${escapeHTML(identityName)}</h2>
                 <div class="stats-profile-role">${escapeHTML(role)}</div>
                 <div class="stats-profile-clubline">
                     <img src="${escapeHTML(logoForClub(clubName))}" alt="">
@@ -2257,10 +2275,7 @@ async function openStatsPlayerProfile(playerId) {
 
         <div class="stats-profile-section">
             <div class="stats-profile-section-title">CLUBES ESTA TEMPORADA</div>
-            <span class="stats-profile-club-badge">
-                <img src="${escapeHTML(logoForClub(clubName))}" alt="">
-                ${escapeHTML(clubName)}
-            </span>
+            <div style="display:flex;flex-wrap:wrap;gap:7px">${seasonClubBadges || '<span class="stats-profile-current-label">Sin clubes registrados</span>'}</div>
         </div>
 
         <div class="stats-profile-section">
