@@ -2234,9 +2234,10 @@ async function openStatsPlayerProfile(playerId) {
             const season = item.season || "Season 1";
             return '<tr><td>' + escapeHTML(season) + '</td><td><span class="stats-profile-history-club">' +
                 '<img src="' + escapeHTML(logoForClub(itemClubName)) + '" alt="">' +
-                escapeHTML(itemClubName) + '</span></td></tr>';
+                escapeHTML(itemClubName) + '</span></td><td>' +
+                Number(item.goals ?? 0) + '</td><td>' + Number(item.assists ?? 0) + '</td></tr>';
         }).join("")
-        : '<tr><td colspan="2">Sin historial registrado</td></tr>';
+        : '<tr><td colspan="4">Sin historial registrado</td></tr>';
 
     const modal = document.getElementById("statsProfileModal");
     const content = document.getElementById("statsProfileContent");
@@ -2281,7 +2282,7 @@ async function openStatsPlayerProfile(playerId) {
         <div class="stats-profile-section">
             <div class="stats-profile-section-title">TRAYECTORIA</div>
             <table class="stats-profile-history-table">
-                <thead><tr><th>TEMPORADA</th><th>CLUB</th></tr></thead>
+                <thead><tr><th>TEMPORADA</th><th>CLUB</th><th>G</th><th>A</th></tr></thead>
                 <tbody>${historyRows}</tbody>
             </table>
         </div>
