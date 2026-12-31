@@ -135,19 +135,19 @@ body {
 
 .competitions {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 30px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 25px;
 }
 
 .competition {
-    min-height: 88px;
+    min-height: 72px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 12px;
+    gap: 10px;
     text-align: left;
-    padding: 12px 15px;
+    padding: 9px 13px;
     cursor: pointer;
     background: #101c35;
     border: 1px solid #263858;
@@ -165,9 +165,9 @@ body {
     border-color: #70a7ff;
 }
 
-.competition-logo {
-    width: 48px;
-    height: 48px;
+ .competition-logo {
+    width: 39px;
+    height: 39px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -178,14 +178,14 @@ body {
     gap: 7px;
 }
 
-.competition-name {
-    font-size: 13px;
+ .competition-name {
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
-.competition-status {
-    font-size: 9px;
+ .competition-status {
+    font-size: 8px;
     letter-spacing: .8px;
     color: #8fa4ca;
 }
@@ -398,6 +398,48 @@ tbody tr:hover {
     font-size: 10px;
     color: #ff9999;
     margin-left: 5px;
+}
+
+/* SELECTOR DE JORNADAS ESTILO ATF */
+
+.fixture-round-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 22px 0 18px;
+}
+
+.round-arrow {
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #40577f;
+    border-radius: 4px;
+    background: transparent;
+    color: #f0f4fc;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .18s, border-color .18s;
+}
+
+.round-arrow:hover:not(:disabled) {
+    background: #17294b;
+    border-color: #78aaff;
+}
+
+.round-arrow:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.round-label {
+    min-width: 118px;
+    color: #f3f6fc;
+    font-size: 23px;
+    font-weight: 800;
 }
 
 /* FIXTURES */
@@ -1127,7 +1169,37 @@ tbody tr:hover {
 
 @media(max-width:750px) {
     .competitions {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .competition {
+        min-height: 64px;
+        padding: 7px;
+        gap: 6px;
+    }
+
+    .competition-logo {
+        width: 30px;
+        height: 30px;
+    }
+
+    .competition-name {
+        font-size: 10px;
+        letter-spacing: .3px;
+    }
+
+    .competition-status {
+        font-size: 7px;
+    }
+
+    .round-label {
+        font-size: 20px;
+    }
+
+    .round-arrow {
+        width: 42px;
+        height: 42px;
     }
 
     .stats-grid {
@@ -1338,6 +1410,11 @@ tbody tr:hover {
             </div>
 
             <div id="fixtures-status" class="status-message">Cargando partidos...</div>
+            <div class="fixture-round-nav" aria-label="Seleccionar jornada">
+                <button type="button" class="round-arrow" id="fixture-prev" onclick="changeFixtureRound(-1)" aria-label="Jornada anterior">‹</button>
+                <div class="round-label" id="fixture-round-label">Jornada 1</div>
+                <button type="button" class="round-arrow" id="fixture-next" onclick="changeFixtureRound(1)" aria-label="Jornada siguiente">›</button>
+            </div>
             <div id="fixtures-container"></div>
         </section>
 
@@ -2052,84 +2129,92 @@ function renderStandings() {
 
 /* FIXTURES */
 
+let selectedFixtureRound = 1;
+
+function changeFixtureRound(direction) {
+    const rounds = [...new Set(fixtures.map(f => f.jornada).filter(value => value !== null && value !== undefined))]
+        .sort((a, b) => Number(a) - Number(b));
+    if (!rounds.length) return;
+    const currentIndex = rounds.findIndex(round => String(round) === String(selectedFixtureRound));
+    const nextIndex = Math.max(0, Math.min(rounds.length - 1, (currentIndex < 0 ? 0 : currentIndex) + direction));
+    selectedFixtureRound = rounds[nextIndex];
+    renderFixtures();
+}
+
 function renderFixtures() {
     const container = document.getElementById("fixtures-container");
+    const roundLabel = document.getElementById("fixture-round-label");
+    const prevButton = document.getElementById("fixture-prev");
+    const nextButton = document.getElementById("fixture-next");
 
     if (!fixtures.length) {
+        if (roundLabel) roundLabel.textContent = "Jornadas";
+        if (prevButton) prevButton.disabled = true;
+        if (nextButton) nextButton.disabled = true;
         container.innerHTML = '<div class="status-message">No hay partidos de Copa GTFL registrados.</div>';
         return;
     }
 
-    const grouped = {};
+    const rounds = [...new Set(fixtures.map(f => f.jornada).filter(value => value !== null && value !== undefined))]
+        .sort((a, b) => Number(a) - Number(b));
 
-    fixtures.forEach(f => {
-        const n = f.jornada ?? "Sin jornada";
+    if (rounds.length && !rounds.some(round => String(round) === String(selectedFixtureRound))) {
+        selectedFixtureRound = rounds[0];
+    }
 
-        if (!grouped[n]) {
-            grouped[n] = {
-                number: n,
-                date: f.match_date,
-                matches: []
-            };
-        }
+    const selectedFixtures = rounds.length
+        ? fixtures.filter(f => String(f.jornada) === String(selectedFixtureRound))
+        : fixtures.filter(f => f.jornada == null);
 
-        if (!grouped[n].date && f.match_date) {
-            grouped[n].date = f.match_date;
-        }
+    if (roundLabel) {
+        roundLabel.textContent = rounds.length ? "Jornada " + selectedFixtureRound : "Sin jornada";
+    }
+    const selectedIndex = rounds.findIndex(round => String(round) === String(selectedFixtureRound));
+    if (prevButton) prevButton.disabled = !rounds.length || selectedIndex <= 0;
+    if (nextButton) nextButton.disabled = !rounds.length || selectedIndex >= rounds.length - 1;
 
-        grouped[n].matches.push(f);
-    });
+    if (!selectedFixtures.length) {
+        container.innerHTML = '<div class="status-message">No hay partidos registrados para esta jornada.</div>';
+        return;
+    }
 
-    container.innerHTML = Object.values(grouped)
-        .sort((a, b) => Number(a.number) - Number(b.number))
-        .map(day => {
-            const matches = day.matches.map(f => {
-                const home = findClub(f.home_club_id);
-                const away = findClub(f.away_club_id);
+    const matches = selectedFixtures.map(f => {
+        const home = findClub(f.home_club_id);
+        const away = findClub(f.away_club_id);
+        const hn = home?.name || "Equipo local";
+        const an = away?.name || "Equipo visitante";
+        const r = getApprovedReport(f.id);
+        const fixtureDate = f.match_date ? formatDate(f.match_date) : "Fecha sin definir";
 
-                const hn = home?.name || "Equipo local";
-                const an = away?.name || "Equipo visitante";
+        let score = `<div class="fixture-center">
+            <div class="score unplayed">VS</div>
+            <div class="fixture-date">${escapeHTML(fixtureDate)}</div>
+        </div>`;
 
-                const r = getApprovedReport(f.id);
-
-                const fixtureDate = f.match_date
-                    ? formatDate(f.match_date)
-                    : "Fecha sin definir";
-
-                let score = `<div class="fixture-center">
-                    <div class="score unplayed">VS</div>
-                    <div class="fixture-date">${escapeHTML(fixtureDate)}</div>
-                </div>`;
-
-                if (r) {
-                    const official = getOfficialScore(r);
-                    const isFft = Boolean(r.fft_home || r.fft_away);
-                    score = `<div class="fixture-center">
-                        <div class="score">${official.home} - ${official.away}</div>
-                        <div class="fixture-date">${escapeHTML(fixtureDate)}</div>
-                        <span class="fixture-status ${isFft ? "fft" : "played"}">${isFft ? "FFT" : "JUGADO"}</span>
-                    </div>`;
-                }
-
-                return `<div class="fixture">
-                    <div class="team home">
-                        ${escapeHTML(hn)}
-                        <img src="${escapeHTML(logoForClub(hn))}" class="fixture-logo" alt="">
-                    </div>
-                    ${score}
-                    <div class="team away">
-                        <img src="${escapeHTML(logoForClub(an))}" class="fixture-logo" alt="">
-                        ${escapeHTML(an)}
-                    </div>
-                </div>`;
-            }).join("");
-
-            return `<div class="matchday">
-                <div class="matchday-title">JORNADA ${escapeHTML(day.number)}</div>
-                <div class="matchday-date">${formatDate(day.date)}</div>
-                ${matches}
+        if (r) {
+            const official = getOfficialScore(r);
+            const isFft = Boolean(r.fft_home || r.fft_away);
+            score = `<div class="fixture-center">
+                <div class="score">${official.home} - ${official.away}</div>
+                <div class="fixture-date">${escapeHTML(fixtureDate)}</div>
+                <span class="fixture-status ${isFft ? "fft" : "played"}">${isFft ? "FFT" : "JUGADO"}</span>
             </div>`;
-        }).join("");
+        }
+
+        return `<div class="fixture">
+            <div class="team home">
+                ${escapeHTML(hn)}
+                <img src="${escapeHTML(logoForClub(hn))}" class="fixture-logo" alt="">
+            </div>
+            ${score}
+            <div class="team away">
+                <img src="${escapeHTML(logoForClub(an))}" class="fixture-logo" alt="">
+                ${escapeHTML(an)}
+            </div>
+        </div>`;
+    }).join("");
+
+    container.innerHTML = `<div class="matchday">${matches}</div>`;
 }
 
 /* ESTADÍSTICAS */
