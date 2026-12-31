@@ -363,7 +363,7 @@ main{
     display:inline-flex;align-items:center;gap:7px;padding:5px 9px;
     border:1px solid #304675;background:#14264d;color:#eaf1ff;font-size:11px
 }
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
 .stat{min-width:0;padding:11px 5px 9px;border:1px solid #304675;border-radius:0;background:#14264d;text-align:center}
 .stat strong{display:block;color:#78aaff;font-size:22px;line-height:1.15}
 .stat span{display:block;margin-top:5px;color:#c4d2ec;font-size:9px;line-height:1.25}
@@ -1098,6 +1098,7 @@ async function openProfile(player){
     const robloxIdSaved = player.robloxId || player.roblox_id || "";
     const discordUsername = player.discordUsername || player.discord_username || "";
     const goals = Number(player.goals ?? player.season1_goals ?? 0) || 0;
+    const season1Goals = Number(player.season1Goals ?? player.season1_goals ?? 0) || 0;
     const assists = Number(player.assists ?? player.season1_assists ?? 0) || 0;
     const currentClubName = club?.name || player.clubName || "Sin club";
 
@@ -1121,8 +1122,9 @@ async function openProfile(player){
         return '<tr><td>' + safe(item.season || "Season 1") +
             '</td><td><span class="profile-history-club"><img src="' +
             safe(itemClub?.logo || "") + '" alt="">' + safe(name) +
-            '</span></td></tr>';
-    }).join("") : '<tr><td colspan="2">Sin historial registrado</td></tr>';
+            '</span></td><td>' + (Number(item.goals ?? 0) || 0) +
+            '</td><td>' + (Number(item.assists ?? 0) || 0) + '</td></tr>';
+    }).join("") : '<tr><td colspan="4">Sin historial registrado</td></tr>';
 
     const discordLink = discordId
         ? 'https://discord.com/users/' + encodeURIComponent(discordId) : "";
@@ -1157,6 +1159,7 @@ async function openProfile(player){
             <div class="profile-section-title">ESTADÍSTICAS</div>
             <div class="stats">
                 <div class="stat"><strong>${goals}</strong><span>GOLES EN TOTAL</span></div>
+                <div class="stat"><strong>${season1Goals}</strong><span>GOLES SEASON 1</span></div>
                 <div class="stat"><strong>${assists}</strong><span>ASISTENCIAS EN TOTAL</span></div>
             </div>
         </div>
@@ -1169,7 +1172,7 @@ async function openProfile(player){
         <div class="profile-section">
             <div class="profile-section-title">TRAYECTORIA</div>
             <table class="profile-history-table">
-                <thead><tr><th>TEMPORADA</th><th>CLUB</th></tr></thead>
+                <thead><tr><th>TEMPORADA</th><th>CLUB</th><th>G</th><th>A</th></tr></thead>
                 <tbody>${historyRows}</tbody>
             </table>
         </div>
