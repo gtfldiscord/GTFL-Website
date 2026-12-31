@@ -141,17 +141,17 @@ body {
 }
 
 .competition {
-    min-height: 115px;
+    min-height: 88px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 15px;
+    gap: 12px;
     text-align: left;
-    padding: 18px;
+    padding: 12px 15px;
     cursor: pointer;
     background: #101c35;
     border: 1px solid #263858;
-    border-radius: 7px;
+    border-radius: 5px;
     transition: .2s;
 }
 
@@ -166,8 +166,8 @@ body {
 }
 
 .competition-logo {
-    width: 65px;
-    height: 65px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -215,11 +215,11 @@ body {
     border: none;
     border-bottom: 3px solid transparent;
     background: transparent;
-    color: #8fa1c3;
+    color: #dce5f5;
     padding: 13px 5px;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: .3px;
     cursor: pointer;
     transition: .2s;
 }
@@ -407,35 +407,39 @@ tbody tr:hover {
 }
 
 .matchday-title {
-    font-size: 14px;
-    font-weight: 700;
-    padding-bottom: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    padding-bottom: 11px;
     border-bottom: 1px solid #304365;
+    color: #f2f5fc;
 }
 
 .matchday-date {
-    font-size: 11px;
-    color: #8295bd;
-    margin: 9px 0 13px;
+    font-size: 12px;
+    color: #aebdd8;
+    margin: 10px 0 0;
 }
 
 .fixture {
     display: grid;
-    grid-template-columns: 1fr 100px 1fr;
+    grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
     align-items: center;
-    padding: 15px;
-    margin-bottom: 8px;
-    background: #142340;
-    border: 1px solid #263858;
-    border-radius: 6px;
+    padding: 20px 10px;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #263858;
+    border-radius: 0;
 }
 
 .team {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 12px;
-    font-weight: 700;
+    gap: 13px;
+    min-width: 0;
+    color: #f1f4fb;
+    font-size: 18px;
+    font-weight: 800;
 }
 
 .team.home {
@@ -449,33 +453,57 @@ tbody tr:hover {
 }
 
 .fixture-logo {
-    width: 30px;
-    height: 30px;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
+    flex: 0 0 42px;
+}
+
+.fixture-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
 }
 
 .score {
+    color: #f5f7fc;
     text-align: center;
-    font-size: 17px;
-    font-weight: 800;
+    font-size: 27px;
+    line-height: 1.1;
+    font-weight: 900;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 .score.unplayed {
-    font-size: 11px;
-    color: #8295bd;
-    font-weight: 400;
+    font-size: 16px;
+    color: #aebdd8;
+    font-weight: 700;
+}
+
+.fixture-date {
+    color: #b7c4dc;
+    font-size: 12px;
+    line-height: 1.2;
 }
 
 .fixture-status {
     display: inline-block;
-    margin-top: 8px;
-    padding: 4px 8px;
-    border: 1px solid #304365;
+    padding: 5px 9px;
+    border: 1px solid #304d78;
     border-radius: 3px;
-    color: #78aaff;
-    font-size: 9px;
+    color: #83b3ff;
+    font-size: 12px;
     font-weight: 800;
     line-height: 1;
+}
+
+.fixture-status.fft {
+    color: #f0f4ff;
+    border-color: #64799d;
 }
 
 /* ESTADÍSTICAS · DISEÑO LIMPIO TIPO ATF */
@@ -1111,8 +1139,36 @@ tbody tr:hover {
     }
 
     .fixture {
-        grid-template-columns: 1fr;
-        gap: 12px;
+        grid-template-columns: minmax(0, 1fr) 105px minmax(0, 1fr);
+        gap: 6px;
+        padding: 16px 2px;
+    }
+
+    .team {
+        gap: 7px;
+        font-size: 13px;
+    }
+
+    .fixture-logo {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+    }
+
+    .score {
+        font-size: 21px;
+    }
+
+    .score.unplayed {
+        font-size: 13px;
+    }
+
+    .fixture-date {
+        font-size: 10px;
+    }
+
+    .fixture-status {
+        font-size: 10px;
     }
 
     .team.home,
@@ -2036,15 +2092,22 @@ function renderFixtures() {
 
                 const r = getApprovedReport(f.id);
 
-                let score = '<div class="score unplayed">VS</div>';
+                const fixtureDate = f.match_date
+                    ? formatDate(f.match_date)
+                    : "Fecha sin definir";
+
+                let score = `<div class="fixture-center">
+                    <div class="score unplayed">VS</div>
+                    <div class="fixture-date">${escapeHTML(fixtureDate)}</div>
+                </div>`;
 
                 if (r) {
                     const official = getOfficialScore(r);
                     const isFft = Boolean(r.fft_home || r.fft_away);
-
-                    score = `<div class="score">
-                        ${official.home} - ${official.away}
-                        <span class="fixture-status">${isFft ? "FFT" : "JUGADO"}</span>
+                    score = `<div class="fixture-center">
+                        <div class="score">${official.home} - ${official.away}</div>
+                        <div class="fixture-date">${escapeHTML(fixtureDate)}</div>
+                        <span class="fixture-status ${isFft ? "fft" : "played"}">${isFft ? "FFT" : "JUGADO"}</span>
                     </div>`;
                 }
 
