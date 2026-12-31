@@ -141,52 +141,59 @@ body {
 }
 
 .competition {
+    box-sizing: border-box;
     min-width: 0;
     height: 46px;
     min-height: 46px;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    text-align: center;
-    padding: 7px 13px;
+    gap: 10px;
+    text-align: left;
+    padding: 0 16px;
     cursor: pointer;
-    background: #101c35;
-    border: 1px solid #263858;
+    color: #e8efff;
+    background: #0d1936;
+    border: 1px solid #304675;
     border-radius: 4px;
-    transition: .2s;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+    transition: background .16s ease, border-color .16s ease, color .16s ease;
 }
 
 .competition:hover {
-    background: #172746;
-    border-color: #527dc5;
+    color: #ffffff;
+    background: #14264d;
+    border-color: #6b91d2;
 }
 
 .competition.active {
-    background: #17294b;
-    border-color: #70a7ff;
+    color: #ffffff;
+    background: #172b57;
+    border-color: #78aaff;
+    box-shadow: inset 0 0 0 1px rgba(120,170,255,.12);
 }
 
 .competition-logo {
-    width: 27px;
-    height: 27px;
+    width: 25px;
+    height: 25px;
     object-fit: contain;
-    flex: 0 0 27px;
+    flex: 0 0 25px;
 }
 
 .competition-info {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0;
+    justify-content: center;
     min-width: 0;
 }
 
 .competition-name {
+    color: inherit;
     font-size: 14px;
-    line-height: 1.2;
-    font-weight: 800;
-    letter-spacing: .2px;
+    line-height: 1.15;
+    font-weight: 750;
+    letter-spacing: 0;
     white-space: nowrap;
 }
 
@@ -1464,14 +1471,14 @@ tbody tr:hover {
     .competition {
         height: 46px;
         min-height: 46px;
-        padding: 7px 9px;
+        padding: 0 10px;
         gap: 7px;
     }
 
     .competition-logo {
-        width: 25px;
-        height: 25px;
-        flex-basis: 25px;
+        width: 23px;
+        height: 23px;
+        flex-basis: 23px;
     }
 
     .competition-name {
@@ -1841,7 +1848,7 @@ tbody tr:hover {
         </nav>
         <section id="recopa-final" class="section active">
         <div class="devils-header">
-            <img src="logo-transparente.png" class="competition-logo" alt="GTFL">
+            <img src="recopagtfl.png" class="competition-logo" alt="Recopa GTFL">
             <div>
                 <h2>RECOPA GTFL</h2>
                 <p>FINAL · TEMPORADA 1</p>
