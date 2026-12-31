@@ -323,142 +323,68 @@ main{
     font-size:12px;
 }
 
-/* PROFILE MODAL */
-
+/* PROFILE MODAL · MISMA FICHA QUE LIGA */
 .modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    z-index:20;
-    background:rgba(0,0,0,.86);
-    padding:20px;
-    overflow-y:auto;
-    align-items:center;
-    justify-content:center;
+    display:none;position:fixed;inset:0;z-index:20;
+    background:rgba(0,0,0,.86);padding:18px;overflow-y:auto;
+    align-items:center;justify-content:center;
 }
-
-.modal.open{
-    display:flex;
-}
-
+.modal.open{display:flex}
 .profile{
-    width:100%;
-    max-width:470px;
-    background:#111f49;
-    border:1px solid #304675;
-    border-radius:8px;
-    padding:24px;
-    position:relative;
-    text-align:center;
+    width:100%;max-width:470px;background:#101f43;color:#e8efff;
+    border:1px solid #304675;border-radius:0;padding:16px 18px 20px;
+    position:relative;text-align:left;box-shadow:0 16px 55px rgba(0,0,0,.38)
 }
-
 .close{
-    position:absolute;
-    right:13px;
-    top:12px;
-    background:#263963;
-    color:white;
-    border:0;
-    border-radius:5px;
-    padding:8px 11px;
-    cursor:pointer;
+    position:absolute;right:10px;top:9px;z-index:2;
+    width:30px;height:30px;background:transparent;color:white;
+    border:0;font-size:23px;cursor:pointer
 }
-
+.profile-head{
+    display:flex;align-items:center;gap:14px;min-height:100px;
+    padding:8px 28px 15px 0;border-bottom:1px solid #304675
+}
 .profile-avatar{
-    width:100px;
-    height:100px;
-    border-radius:5px;
-    object-fit:cover;
-    background:#263963;
-    margin:12px auto;
-    display:block;
+    width:80px;height:80px;flex:0 0 80px;border:1px solid #304675;
+    border-radius:0;object-fit:cover;background:#17264f;margin:0;display:block
 }
-
-.profile h2{
-    font-size:22px;
-    font-weight:800;
-    margin-top:8px;
+.profile-identity{min-width:0}
+.profile h2{font-size:19px;line-height:1.2;font-weight:800;margin:0;color:#fff;overflow-wrap:anywhere}
+.profile-role{color:#93c5fd;font-size:12px;margin-top:6px}
+.profile-clubline{display:flex;align-items:center;gap:8px;margin-top:5px;color:#dce7ff;font-size:12px}
+.profile-clubline img,.profile-club-badge img,.profile-history-club img{
+    width:19px;height:19px;object-fit:contain;flex:0 0 19px
 }
-
-.profile-role{
-    color:#93c5fd;
-    font-size:13px;
-    margin-top:7px;
+.profile-section{padding:13px 0;border-bottom:1px solid #263963}
+.profile-section-title{margin-bottom:9px;color:#93b7ed;font-size:11px;font-weight:700}
+.profile-current{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#dce7ff;font-size:12px}
+.profile-current-label{color:#9eb4da}
+.profile-club-badge{
+    display:inline-flex;align-items:center;gap:7px;padding:5px 9px;
+    border:1px solid #304675;background:#14264d;color:#eaf1ff;font-size:11px
 }
-
-.profile-club{
-    color:#aab9d7;
-    font-size:13px;
-    margin-top:5px;
-}
-
-.stats{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    margin:22px 0;
-}
-
-.stat{
-    background:#17264f;
-    padding:15px;
-    border-radius:5px;
-}
-
-.stat strong{
-    display:block;
-    font-size:25px;
-    color:#93c5fd;
-}
-
-.stat span{
-    font-size:11px;
-    color:#aab9d7;
-}
-
-.history{
-    text-align:left;
-    margin-top:15px;
-}
-
-.history h3{
-    font-size:13px;
-    margin-bottom:10px;
-    color:#93c5fd;
-}
-
-.history-item{
-    padding:9px 0;
-    border-bottom:1px solid #304675;
-    font-size:13px;
-    color:#d5e0f5;
-}
-
-.links{
-    display:flex;
-    gap:10px;
-    margin-top:18px;
-}
-
-.links a{
-    flex:1;
-    padding:11px;
-    border-radius:5px;
-    background:#263963;
-    color:white;
-    text-decoration:none;
-    font-size:12px;
-    font-weight:700;
-}
-
-.links a:hover{
-    background:#36518a;
-}
-
-.error{
-    color:#fca5a5;
-    text-align:center;
-    padding:20px;
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+.stat{min-width:0;padding:11px 5px 9px;border:1px solid #304675;border-radius:0;background:#14264d;text-align:center}
+.stat strong{display:block;color:#78aaff;font-size:22px;line-height:1.15}
+.stat span{display:block;margin-top:5px;color:#c4d2ec;font-size:9px;line-height:1.25}
+.profile-clubs{display:flex;flex-wrap:wrap;gap:7px}
+.profile-history-table{width:100%;border-collapse:collapse;min-width:0;background:transparent}
+.profile-history-table th{padding:5px 3px 7px;border:0;color:#91a7cf;font-size:9px;text-align:left}
+.profile-history-table td{padding:8px 3px;border-top:1px solid #263963;color:#e4ecfb;font-size:11px;text-align:left}
+.profile-history-club{display:inline-flex;align-items:center;gap:7px;font-weight:700}
+.profile-account{display:grid;grid-template-columns:90px minmax(0,1fr);gap:7px 10px;font-size:11px;line-height:1.4}
+.profile-account-label{color:#9eb4da}
+.profile-account-value{color:#e8efff;text-align:right;overflow-wrap:anywhere}
+.profile-account-value a{color:#8db7ff;text-decoration:none}
+.profile-account-value a:hover{text-decoration:underline}
+.links{display:flex;gap:10px;margin-top:0}
+.links a{flex:1;padding:11px;border:1px solid #304675;background:#14264d;color:white;text-decoration:none;font-size:11px;font-weight:700;text-align:center}
+.links a:hover{background:#263963}
+@media(max-width:420px){
+    .modal{padding:8px}.profile{padding:13px 12px 16px}
+    .profile-head{gap:10px}.profile-avatar{width:68px;height:68px;flex-basis:68px}
+    .profile h2{font-size:16px}.stat strong{font-size:19px}
+    .stat span{font-size:8px}.profile-account{grid-template-columns:72px minmax(0,1fr)}
 }
 
 /* RESPONSIVE */
@@ -1151,132 +1077,142 @@ function renderClubs(){
 async function openProfile(player){
 
     const token = ++profileRenderToken;
+    const club = clubFor(player.clubId ?? player.club_id);
+    const history = Array.isArray(player.clubHistory || player.club_history)
+        ? [...(player.clubHistory || player.club_history)] : [];
+    const currentClubId = player.clubId ?? player.club_id;
 
-    const club = clubFor(
-        player.clubId ?? player.club_id
-    );
+    if(currentClubId && !history.some(item =>
+        String(item.clubId ?? item.club_id) === String(currentClubId)
+    )){
+        history.push({
+            clubId:currentClubId,
+            clubName:club?.name || "Club actual",
+            season:"Season 1"
+        });
+    }
 
-    const history =
-        player.clubHistory ||
-        player.club_history ||
-        [];
+    const discordId = player.discordId || player.discord_id || "";
+    const discordName = getDiscordName(player);
+    const robloxUsername = getRobloxUsername(player);
+    const robloxIdSaved = player.robloxId || player.roblox_id || "";
+    const discordUsername = player.discordUsername || player.discord_username || "";
+    const goals = Number(player.goals ?? player.season1_goals ?? 0) || 0;
+    const assists = Number(player.assists ?? player.season1_assists ?? 0) || 0;
+    const currentClubName = club?.name || player.clubName || "Sin club";
 
-    const historyHtml = history.length
-        ? history.map(item=>`
-            <div class="history-item">
-                ${safe(
-                    item.clubName ||
-                    item.club_name ||
-                    item.name ||
-                    ""
-                )}
-            </div>
-        `).join("")
-        : `<div class="history-item">Sin historial registrado</div>`;
+    const seasonClubIds = new Set(history
+        .filter(item => String(item.season || "Season 1").toLowerCase() === "season 1")
+        .map(item => String(item.clubId ?? item.club_id)));
+    if(currentClubId) seasonClubIds.add(String(currentClubId));
 
-    const discordId =
-        player.discordId ||
-        player.discord_id;
+    const seasonClubBadges = [...seasonClubIds].map(id => {
+        const item = history.find(entry => String(entry.clubId ?? entry.club_id) === id);
+        const itemClub = clubFor(id);
+        const name = item?.clubName || item?.club_name || itemClub?.name ||
+            (String(id) === String(currentClubId) ? currentClubName : "Club");
+        return '<span class="profile-club-badge"><img src="' +
+            safe(itemClub?.logo || "") + '" alt="">' + safe(name) + '</span>';
+    }).join("");
+
+    const historyRows = history.length ? history.map(item => {
+        const name = item.clubName || item.club_name || item.name || "Club";
+        const itemClub = clubFor(item.clubId ?? item.club_id);
+        return '<tr><td>' + safe(item.season || "Season 1") +
+            '</td><td><span class="profile-history-club"><img src="' +
+            safe(itemClub?.logo || "") + '" alt="">' + safe(name) +
+            '</span></td></tr>';
+    }).join("") : '<tr><td colspan="2">Sin historial registrado</td></tr>';
 
     const discordLink = discordId
-        ? `https://discord.com/users/${encodeURIComponent(discordId)}`
-        : "";
-
-    const discordName = getDiscordName(player);
-
-    const robloxUsername = getRobloxUsername(player);
+        ? 'https://discord.com/users/' + encodeURIComponent(discordId) : "";
+    const robloxLink = robloxIdSaved
+        ? 'https://www.roblox.com/users/' + encodeURIComponent(robloxIdSaved) + '/profile' : "";
 
     $("profileContent").innerHTML = `
-
-        <button class="close" id="closeProfile">✕</button>
-
-        <img
-            class="profile-avatar"
-            id="profileAvatar"
-            alt=""
-            style="display:none"
-        >
-
-        <h2>${safe(discordName)}</h2>
-
-        <div class="profile-role">
-            ${safe(getPlayerRole(player))}
-        </div>
-
-        <div class="profile-club">
-            ${safe(club?.name || "Sin club")}
-        </div>
-
-        <div style="margin-top:8px;color:#aab9d7;font-size:12px">
-            ${robloxUsername ? `Roblox: ${safe(robloxUsername)}` : ""}
-        </div>
-
-        <div class="stats">
-
-            <div class="stat">
-                <strong>
-                    ${Number(player.goals ?? player.season1_goals)||0}
-                </strong>
-                <span>GOLES · SEASON 1</span>
+        <button class="close" id="closeProfile" aria-label="Cerrar">×</button>
+        <div class="profile-head">
+            <img class="profile-avatar" id="profileAvatar" alt="">
+            <div class="profile-identity">
+                <h2>${safe(discordName)}</h2>
+                <div class="profile-role">${safe(getPlayerRole(player))}</div>
+                <div class="profile-clubline">
+                    <img src="${safe(club?.logo || "")}" alt="">
+                    <span>${safe(currentClubName)}</span>
+                </div>
             </div>
+        </div>
 
-            <div class="stat">
-                <strong>
-                    ${Number(player.assists ?? player.season1_assists)||0}
-                </strong>
-                <span>ASISTENCIAS · SEASON 1</span>
+        <div class="profile-section">
+            <div class="profile-current">
+                <span class="profile-current-label">Club actual</span>
+                <span class="profile-club-badge">
+                    <img src="${safe(club?.logo || "")}" alt="">
+                    ${safe(currentClubName)}
+                </span>
             </div>
-
         </div>
 
-        <div class="history">
-            <h3>HISTORIAL DE CLUBES · SEASON 1</h3>
-            ${historyHtml}
+        <div class="profile-section">
+            <div class="profile-section-title">ESTADÍSTICAS</div>
+            <div class="stats">
+                <div class="stat"><strong>${goals}</strong><span>GOLES EN TOTAL</span></div>
+                <div class="stat"><strong>${assists}</strong><span>ASISTENCIAS EN TOTAL</span></div>
+            </div>
         </div>
 
-        <div class="links" id="profileLinks">
-            ${
-                discordLink
-                ? `<a href="${discordLink}" target="_blank" rel="noopener">DISCORD</a>`
-                : ""
-            }
+        <div class="profile-section">
+            <div class="profile-section-title">CLUBES ESTA TEMPORADA</div>
+            <div class="profile-clubs">${seasonClubBadges || '<span class="profile-current-label">Sin clubes registrados</span>'}</div>
+        </div>
+
+        <div class="profile-section">
+            <div class="profile-section-title">TRAYECTORIA</div>
+            <table class="profile-history-table">
+                <thead><tr><th>TEMPORADA</th><th>CLUB</th></tr></thead>
+                <tbody>${historyRows}</tbody>
+            </table>
+        </div>
+
+        <div class="profile-section">
+            <div class="profile-section-title">DISCORD</div>
+            <div class="profile-account">
+                <span class="profile-account-label">Apodo</span>
+                <span class="profile-account-value">${discordLink ? '<a href="' + discordLink + '" target="_blank" rel="noopener">' + safe(discordName) + '</a>' : safe(discordName)}</span>
+                <span class="profile-account-label">Usuario</span>
+                <span class="profile-account-value">${safe(discordUsername || discordName)}</span>
+            </div>
+        </div>
+
+        <div class="profile-section" style="border-bottom:0">
+            <div class="profile-section-title">ROBLOX</div>
+            <div class="profile-account">
+                <span class="profile-account-label">Usuario</span>
+                <span class="profile-account-value">${robloxLink ? '<a href="' + robloxLink + '" target="_blank" rel="noopener">' + safe(robloxUsername || "Ver perfil") + '</a>' : safe(robloxUsername || "—")}</span>
+                <span class="profile-account-label">ID</span>
+                <span class="profile-account-value">${safe(robloxIdSaved || "—")}</span>
+            </div>
         </div>
     `;
 
     $("profileModal").classList.add("open");
-
+    $("closeProfile").addEventListener("click", closeProfile);
     const profileImage = $("profileAvatar");
-
     loadRobloxAvatar(player,profileImage);
 
-    $("closeProfile").addEventListener(
-        "click",
-        closeProfile
-    );
-
     const robloxId = await getPlayerRobloxId(player);
-
-    if(
-        token !== profileRenderToken ||
-        !$("profileModal").classList.contains("open")
-    ){
-        return;
-    }
-
-    if(robloxId){
-
-        const links = $("profileLinks");
-
-        const link = document.createElement("a");
-
-        link.href =
-            `https://www.roblox.com/users/${encodeURIComponent(robloxId)}/profile`;
-
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "ROBLOX";
-
-        links.appendChild(link);
+    if(token !== profileRenderToken || !$("profileModal").classList.contains("open")) return;
+    if(robloxId && !robloxLink){
+        const labels = [...$("profileContent").querySelectorAll(".profile-account-label")];
+        const idLabel = labels.find(label => label.textContent === "ID");
+        if(idLabel?.nextElementSibling) idLabel.nextElementSibling.textContent = robloxId;
+        const usernameLabel = labels.find(label => label.textContent === "Usuario" &&
+            label.parentElement?.previousElementSibling?.textContent === "ROBLOX");
+        if(usernameLabel?.nextElementSibling){
+            usernameLabel.nextElementSibling.innerHTML = '<a href="https://www.roblox.com/users/' +
+                encodeURIComponent(robloxId) + '/profile" target="_blank" rel="noopener">' +
+                safe(robloxUsername || "Ver perfil") + '</a>';
+        }
     }
 }
 
