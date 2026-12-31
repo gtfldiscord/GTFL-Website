@@ -1442,9 +1442,10 @@ function playerName(id) {
     const robloxUsername = profile.robloxUsername || p.roblox_username || p.roblox_name;
 
     if (discordName && robloxUsername) {
-        return String(discordName).includes(String(robloxUsername))
+        return String(discordName).includes(`(${robloxUsername})`) ||
+            String(discordName).includes(`(@${robloxUsername})`)
             ? discordName
-            : `${discordName} (${robloxUsername})`;
+            : `${discordName} (@${robloxUsername})`;
     }
 
     return discordName ||
@@ -1551,6 +1552,7 @@ async function getStatsRobloxAvatarUrl(id) {
 
 async function loadStatsRobloxAvatar(player, image) {
     if (!player || !image) return;
+    image.style.display = "block";
 
     const savedAvatar = player.robloxAvatarUrl || player.roblox_avatar_url;
     if (savedAvatar) {
@@ -2060,7 +2062,7 @@ async function openStatsPlayerProfile(playerId) {
     const content = document.getElementById("statsProfileContent");
     content.innerHTML = `
         <button class="stats-profile-close" type="button" id="statsProfileClose">✕</button>
-        <img class="stats-profile-avatar" id="statsProfileAvatar" alt="" style="display:none">
+        <img class="stats-profile-avatar" id="statsProfileAvatar" alt="">
         <h2>${escapeHTML(discordName)}</h2>
         <div class="stats-profile-role">${escapeHTML(role)}</div>
         <div class="stats-profile-club">${escapeHTML(clubName)}</div>
