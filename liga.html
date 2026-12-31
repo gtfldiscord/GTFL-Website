@@ -2297,7 +2297,7 @@ async function loadLeague() {
 
         const reportsRes = await supabase
             .from("public_approved_match_reports")
-            .select("id,fixture_id,home_score,away_score,fft_home,fft_away,fft_type,fft_minute,fft_message")
+            .select("id,fixture_id,home_score,away_score,fft_home,fft_away,fft_type,fft_minute")
             .order("id", { ascending: false });
 
         if (reportsRes.error) throw reportsRes.error;
@@ -3085,8 +3085,8 @@ function renderDevilsMatch(match, options = {}) {
     const homeName = home?.name || options.homeLabel || "Por determinar";
     const awayName = away?.name || options.awayLabel || "Por determinar";
 
-    const homeLogo = home ? logoForClub(homeName) : "logo.png";
-    const awayLogo = away ? logoForClub(awayName) : "logo.png";
+    const homeLogo = home ? logoForClub(homeName) : "logo-transparente.png";
+    const awayLogo = away ? logoForClub(awayName) : "logo-transparente.png";
 
     const played = match.played === true;
 
@@ -3424,10 +3424,10 @@ async function loadRecopa(){
             const hs=played?Number(data.homeScore??0):"-",as=played?Number(data.awayScore??0):"-";
             const homeWinner=played&&Number(hs)>Number(as),awayWinner=played&&Number(as)>Number(hs);
             status.textContent=played?"Final de la Recopa GTFL disputada. Resultado oficial aprobado.":home&&away?"Participantes confirmados para la Recopa GTFL. La final está pendiente.":"Recopa GTFL desbloqueada. Dirección está confirmando los participantes.";
-            card.innerHTML='<div class="devils-team '+(played?(homeWinner?"winner":""):"pending-team")+'"><div class="devils-team-info"><img src="'+escapeHTML(home?logoForClub(homeName):"logo.png")+'" alt=""><span class="devils-team-name">'+escapeHTML(homeName)+'</span></div><span class="devils-score">'+hs+'</span></div><div class="devils-team '+(played?(awayWinner?"winner":""):"pending-team")+'"><div class="devils-team-info"><img src="'+escapeHTML(away?logoForClub(awayName):"logo.png")+'" alt=""><span class="devils-team-name">'+escapeHTML(awayName)+'</span></div><span class="devils-score">'+as+'</span></div><div class="devils-match-status '+(played?"finished":"waiting")+'">'+(played?"FINAL · JUGADO":"FINAL · PENDIENTE")+'</div>';
+            card.innerHTML='<div class="devils-team '+(played?(homeWinner?"winner":""):"pending-team")+'"><div class="devils-team-info"><img src="'+escapeHTML(home?logoForClub(homeName):"logo-transparente.png")+'" alt=""><span class="devils-team-name">'+escapeHTML(homeName)+'</span></div><span class="devils-score">'+hs+'</span></div><div class="devils-team '+(played?(awayWinner?"winner":""):"pending-team")+'"><div class="devils-team-info"><img src="'+escapeHTML(away?logoForClub(awayName):"logo-transparente.png")+'" alt=""><span class="devils-team-name">'+escapeHTML(awayName)+'</span></div><span class="devils-score">'+as+'</span></div><div class="devils-match-status '+(played?"finished":"waiting")+'">'+(played?"FINAL · JUGADO":"FINAL · PENDIENTE")+'</div>';
         }else{
             status.textContent="La Recopa GTFL permanece bloqueada. Dirección anunciará los participantes cuando se habilite.";
-            card.innerHTML='<div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Rival por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-team pending-team"><div class="devils-team-info"><img src="logo.png" alt=""><span class="devils-team-name">Rival por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-match-status waiting">BLOQUEADA</div>';
+            card.innerHTML='<div class="devils-team pending-team"><div class="devils-team-info"><img src="logo-transparente.png" alt=""><span class="devils-team-name">Rival por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-team pending-team"><div class="devils-team-info"><img src="logo-transparente.png" alt=""><span class="devils-team-name">Rival por confirmar</span></div><span class="devils-score">-</span></div><div class="devils-match-status waiting">BLOQUEADA</div>';
         }
     }catch(error){
         status.textContent="No se pudo cargar la Recopa GTFL: "+(error.message||"error desconocido");
