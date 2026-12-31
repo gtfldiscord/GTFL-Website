@@ -480,7 +480,9 @@ tbody tr:hover {
 
 /* ESTADÍSTICAS · DISEÑO LIMPIO TIPO ATF */
 
-#copa-estadisticas {
+#copa-estadisticas,
+#devils-estadisticas,
+#recopa-estadisticas {
     padding: 18px 0 4px;
     background: transparent;
     border: 0;
@@ -577,7 +579,7 @@ tbody tr:hover {
 }
 .stat-empty { padding: 14px 2px; color: #8295bd; font-size: 12px; }
 @media (max-width:650px) {
-    #copa-estadisticas { padding-top: 12px; }
+    #copa-estadisticas, #devils-estadisticas, #recopa-estadisticas { padding-top: 12px; }
     .stats-grid { grid-template-columns: 1fr; row-gap: 25px; }
 }
 
@@ -1904,12 +1906,13 @@ async function renderStatistics(prefix = "copa", scopedFixtures = fixtures) {
             return '<div class="stat-player"><img class="stat-player-avatar" data-roblox-player="'+escapeHTML(id)+'" alt=""><span class="stat-player-name">'+name+'</span><strong class="stat-player-value">'+n+'</strong></div>';
         }).join('')+'</div>';
     }
-    document.getElementById(prefix+"-scorers-stat").innerHTML=ranking(goals);
-    document.getElementById(prefix+"-assists-stat").innerHTML=ranking(assists);
-    document.getElementById(prefix+"-motm-stat").innerHTML=ranking(motm);
-    document.getElementById(prefix+"-yellow-stat").innerHTML=ranking(yellows);
-    document.getElementById(prefix+"-red-stat").innerHTML=ranking(reds);
-    document.getElementById(prefix+"-clean-stat").innerHTML=ranking(cleanSheets);
+    const targetPrefix = prefix === "copa" ? "" : prefix + "-";
+    document.getElementById(targetPrefix+"scorers-stat").innerHTML=ranking(goals);
+    document.getElementById(targetPrefix+"assists-stat").innerHTML=ranking(assists);
+    document.getElementById(targetPrefix+"motm-stat").innerHTML=ranking(motm);
+    document.getElementById(targetPrefix+"yellow-stat").innerHTML=ranking(yellows);
+    document.getElementById(targetPrefix+"red-stat").innerHTML=ranking(reds);
+    document.getElementById(targetPrefix+"clean-stat").innerHTML=ranking(cleanSheets);
 
     document.querySelectorAll(".stat-player-avatar[data-roblox-player]").forEach(image=>{
         const player=avatarPlayers.get(String(image.dataset.robloxPlayer));
