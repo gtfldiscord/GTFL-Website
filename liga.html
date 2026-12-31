@@ -1383,6 +1383,7 @@ let devilsFixtures = [];
 let recopaFixtures = [];
 let matchDetails = [];
 let publicSquadProfiles = new Map();
+let publicSquadProfilesLoaded = false;
 
 /* UTILIDADES */
 
@@ -1961,19 +1962,22 @@ async function renderStatistics(prefix = "copa", scopedFixtures = fixtures) {
     details.forEach(d=>add(motm,d.motm_player_id));
 
     // Resolver IDs y avatares desde la Edge Function para evitar el bloqueo CORS de Roblox.
-    let serverAvatarPlayers = new Map();
-    try {
-        const { data: squadsData, error: squadsError } = await supabase.functions.invoke("gtfl-panel", {
-            body: { action: "public_squadsheets" }
-        });
-        if (squadsError) throw squadsError;
-        publicSquadProfiles = new Map();
-        (squadsData?.players || []).forEach(profile => {
-            serverAvatarPlayers.set(String(profile.id), profile);
-            publicSquadProfiles.set(String(profile.id), profile);
-        });
-    } catch (error) {
-        console.error("No se pudieron cargar los perfiles Roblox desde el servidor:", error);
+    let serverAvatarPlayers = new Map(publicSquadProfiles);
+    if (!publicSquadProfilesLoaded) {
+        try {
+            const { data: squadsData, error: squadsError } = await supabase.functions.invoke("gtfl-panel", {
+                body: { action: "public_squadsheets" }
+            });
+            if (squadsError) throw squadsError;
+            publicSquadProfiles = new Map();
+            (squadsData?.players || []).forEach(profile => {
+                serverAvatarPlayers.set(String(profile.id), profile);
+                publicSquadProfiles.set(String(profile.id), profile);
+            });
+            publicSquadProfilesLoaded = true;
+        } catch (error) {
+            console.error("No se pudieron cargar los perfiles Roblox desde el servidor:", error);
+        }
     }
 
     const allIds=new Set([...goals.keys(),...assists.keys(),...yellows.keys(),...reds.keys(),...motm.keys()]);
