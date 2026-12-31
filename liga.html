@@ -544,15 +544,25 @@ tbody tr:hover {
 }
 .stat-list { display: flex; flex-direction: column; }
 .stat-player {
+    width: 100%;
     display: flex;
     align-items: center;
     gap: 7px;
     min-height: 49px;
     padding: 8px 4px;
+    border: 0;
     border-bottom: 1px solid #263858;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
     transition: background .15s ease;
 }
-.stat-player:hover { background: rgba(120,170,255,.045); }
+.stat-player:hover,
+.stat-player:focus-visible {
+    background: rgba(120,170,255,.09);
+    outline: none;
+}
 .stat-player:last-child { border-bottom: 0; }
 .stat-player-avatar {
     width: 29px;
@@ -582,6 +592,79 @@ tbody tr:hover {
     #copa-estadisticas, #devils-estadisticas, #recopa-estadisticas { padding-top: 12px; }
     .stats-grid { grid-template-columns: 1fr; row-gap: 25px; }
 }
+
+
+/* PERFIL DE JUGADOR DESDE ESTADÍSTICAS: MISMO FORMATO QUE SQUADSHEETS */
+.stats-profile-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.86);
+}
+.stats-profile-modal.open { display: flex; }
+.stats-profile {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    padding: 24px;
+    border: 1px solid #304675;
+    border-radius: 8px;
+    background: #111f49;
+    text-align: center;
+}
+.stats-profile-close {
+    position: absolute;
+    top: 12px;
+    right: 13px;
+    padding: 8px 11px;
+    border: 0;
+    border-radius: 5px;
+    background: #263963;
+    color: #fff;
+    cursor: pointer;
+}
+.stats-profile-avatar {
+    display: block;
+    width: 100px;
+    height: 100px;
+    margin: 12px auto;
+    border-radius: 5px;
+    object-fit: cover;
+    background: #263963;
+}
+.stats-profile h2 { margin-top: 8px; font-size: 22px; font-weight: 800; }
+.stats-profile-role { margin-top: 7px; color: #93c5fd; font-size: 13px; }
+.stats-profile-club { margin-top: 5px; color: #aab9d7; font-size: 13px; }
+.stats-profile-roblox { margin-top: 8px; color: #aab9d7; font-size: 12px; }
+.stats-profile-numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 22px 0;
+}
+.stats-profile-number { padding: 15px; border-radius: 5px; background: #17264f; }
+.stats-profile-number strong { display: block; color: #93c5fd; font-size: 25px; }
+.stats-profile-number span { color: #aab9d7; font-size: 11px; }
+.stats-profile-history { margin-top: 15px; text-align: left; }
+.stats-profile-history h3 { margin-bottom: 10px; color: #93c5fd; font-size: 13px; }
+.stats-profile-history-item { padding: 9px 0; border-bottom: 1px solid #304675; color: #d5e0f5; font-size: 13px; }
+.stats-profile-links { display: flex; gap: 10px; margin-top: 18px; }
+.stats-profile-links a {
+    flex: 1;
+    padding: 11px;
+    border-radius: 5px;
+    background: #263963;
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+.stats-profile-links a:hover { background: #36518a; }
 
 /* COMPETICIONES PENDIENTES */
 
@@ -1265,6 +1348,10 @@ tbody tr:hover {
 
 </main>
 
+<div class="stats-profile-modal" id="statsProfileModal" aria-hidden="true">
+    <div class="stats-profile" id="statsProfileContent"></div>
+</div>
+
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -1295,6 +1382,7 @@ let devilsMatches = [];
 let devilsFixtures = [];
 let recopaFixtures = [];
 let matchDetails = [];
+let publicSquadProfiles = new Map();
 
 /* UTILIDADES */
 
@@ -1349,15 +1437,23 @@ function playerName(id) {
 
     if (!p) return "Jugador";
 
-    return p.roblox_display_name ||
+    const profile = publicSquadProfiles.get(String(id)) || {};
+    const discordName = profile.discordName || p.discord_name || p.discord_username;
+    const robloxUsername = profile.robloxUsername || p.roblox_username || p.roblox_name;
+
+    if (discordName && robloxUsername) {
+        return String(discordName).includes(String(robloxUsername))
+            ? discordName
+            : `${discordName} (${robloxUsername})`;
+    }
+
+    return discordName ||
+        p.roblox_display_name ||
         p.display_name ||
-        p.roblox_username ||
-        p.roblox_name ||
+        robloxUsername ||
         p.username ||
         p.player_name ||
         p.name ||
-        p.discord_name ||
-        p.discord_username ||
         "Jugador";
 }
 
@@ -1869,8 +1965,10 @@ async function renderStatistics(prefix = "copa", scopedFixtures = fixtures) {
             body: { action: "public_squadsheets" }
         });
         if (squadsError) throw squadsError;
+        publicSquadProfiles = new Map();
         (squadsData?.players || []).forEach(profile => {
             serverAvatarPlayers.set(String(profile.id), profile);
+            publicSquadProfiles.set(String(profile.id), profile);
         });
     } catch (error) {
         console.error("No se pudieron cargar los perfiles Roblox desde el servidor:", error);
@@ -1903,7 +2001,7 @@ async function renderStatistics(prefix = "copa", scopedFixtures = fixtures) {
         if(!entries.length)return '<div class="stat-empty">Todavía no hay datos registrados.</div>';
         return '<div class="stat-list">'+entries.map(([id,n])=>{
             const name=escapeHTML(playerName(id));
-            return '<div class="stat-player"><img class="stat-player-avatar" data-roblox-player="'+escapeHTML(id)+'" alt=""><span class="stat-player-name">'+name+'</span><strong class="stat-player-value">'+n+'</strong></div>';
+            return '<button type="button" class="stat-player" onclick="openStatsPlayerProfile(\''+escapeHTML(id)+'\')" aria-label="Ver perfil de '+name+'"><img class="stat-player-avatar" data-roblox-player="'+escapeHTML(id)+'" alt=""><span class="stat-player-name">'+name+'</span><strong class="stat-player-value">'+n+'</strong></button>';
         }).join('')+'</div>';
     }
     const targetPrefix = prefix === "copa" ? "" : prefix + "-";
@@ -1919,6 +2017,102 @@ async function renderStatistics(prefix = "copa", scopedFixtures = fixtures) {
         if(player)loadStatsRobloxAvatar(player,image);
     });
 }
+
+
+/* PERFIL DE JUGADOR DESDE LOS RANKINGS */
+
+function statsProfileValue(player, profile, ...keys) {
+    for (const key of keys) {
+        const value = profile?.[key] ?? player?.[key];
+        if (value !== undefined && value !== null && value !== "") return value;
+    }
+    return "";
+}
+
+async function openStatsPlayerProfile(playerId) {
+    const player = players.find(p => String(p.id) === String(playerId));
+    if (!player) return;
+
+    const profile = publicSquadProfiles.get(String(playerId)) || {};
+    const merged = { ...player, ...profile };
+    const clubId = statsProfileValue(merged, profile, "clubId", "club_id");
+    const club = findClub(clubId);
+    const clubName = profile.clubName || club?.name || "Sin club";
+    const discordName = profile.discordName || player.discord_name ||
+        player.discord_username || player.name || player.roblox_display_name || "Jugador";
+    const robloxUsername = profile.robloxUsername || player.roblox_username ||
+        player.roblox_name || "";
+    const role = profile.role || profile.playerRole || player.player_role || "Jugador";
+    const goals = Number(player.season1_goals ?? player.goals ?? profile.goals ?? 0) || 0;
+    const assists = Number(player.season1_assists ?? player.assists ?? profile.assists ?? 0) || 0;
+    const history = profile.clubHistory || profile.club_history ||
+        player.clubHistory || player.club_history || [];
+    const discordId = profile.discordId || player.discord_id || "";
+    const historyHtml = Array.isArray(history) && history.length
+        ? history.map(item => '<div class="stats-profile-history-item">' +
+            escapeHTML(item.clubName || item.club_name || item.name || "") + '</div>').join("")
+        : '<div class="stats-profile-history-item">Sin historial registrado</div>';
+    const discordLink = discordId
+        ? 'https://discord.com/users/' + encodeURIComponent(discordId)
+        : "";
+
+    const modal = document.getElementById("statsProfileModal");
+    const content = document.getElementById("statsProfileContent");
+    content.innerHTML = `
+        <button class="stats-profile-close" type="button" id="statsProfileClose">✕</button>
+        <img class="stats-profile-avatar" id="statsProfileAvatar" alt="" style="display:none">
+        <h2>${escapeHTML(discordName)}</h2>
+        <div class="stats-profile-role">${escapeHTML(role)}</div>
+        <div class="stats-profile-club">${escapeHTML(clubName)}</div>
+        <div class="stats-profile-roblox">${robloxUsername ? 'Roblox: ' + escapeHTML(robloxUsername) : ''}</div>
+        <div class="stats-profile-numbers">
+            <div class="stats-profile-number"><strong>${goals}</strong><span>GOLES · SEASON 1</span></div>
+            <div class="stats-profile-number"><strong>${assists}</strong><span>ASISTENCIAS · SEASON 1</span></div>
+        </div>
+        <div class="stats-profile-history">
+            <h3>HISTORIAL DE CLUBES · SEASON 1</h3>
+            ${historyHtml}
+        </div>
+        <div class="stats-profile-links">
+            ${discordLink ? '<a href="' + discordLink + '" target="_blank" rel="noopener">DISCORD</a>' : ''}
+        </div>
+    `;
+
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.getElementById("statsProfileClose").addEventListener("click", closeStatsPlayerProfile);
+
+    const avatar = document.getElementById("statsProfileAvatar");
+    loadStatsRobloxAvatar(merged, avatar);
+
+    const robloxId = await getStatsRobloxId(merged);
+    if (!modal.classList.contains("open") || !content.isConnected) return;
+
+    if (robloxId) {
+        const links = content.querySelector(".stats-profile-links");
+        const link = document.createElement("a");
+        link.href = 'https://www.roblox.com/users/' + encodeURIComponent(robloxId) + '/profile';
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "ROBLOX";
+        links.appendChild(link);
+    }
+}
+
+function closeStatsPlayerProfile() {
+    const modal = document.getElementById("statsProfileModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+}
+
+window.openStatsPlayerProfile = openStatsPlayerProfile;
+
+document.getElementById("statsProfileModal").addEventListener("click", event => {
+    if (event.target.id === "statsProfileModal") closeStatsPlayerProfile();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeStatsPlayerProfile();
+});
 
 /* COPA DEVILS */
 
