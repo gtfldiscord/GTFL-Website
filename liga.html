@@ -2183,7 +2183,7 @@ async function openStatsPlayerProfile(playerId) {
 
     // El endpoint público calcula los totales con todos los informes aprobados.
     const totalGoals = Number(profile.goals ?? player.goals ?? 0) || 0;
-    const seasonGoals = Number(player.season1_goals ?? 0) || 0;
+    const seasonGoals = Number(profile.season1Goals ?? profile.season1_goals ?? 0) || 0;
     const totalAssists = Number(profile.assists ?? player.assists ?? 0) || 0;
 
     const history = Array.isArray(profile.clubHistory || profile.club_history ||
