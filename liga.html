@@ -135,19 +135,20 @@ body {
 
 .competitions {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1.15fr 1.15fr .86fr;
     gap: 12px;
     margin-bottom: 30px;
 }
 
 .competition {
+    min-width: 0;
     min-height: 115px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: 16px;
     text-align: left;
-    padding: 18px 22px;
+    padding: 15px 25px;
     cursor: pointer;
     background: #101c35;
     border: 1px solid #263858;
@@ -165,9 +166,9 @@ body {
     border-color: #70a7ff;
 }
 
- .competition-logo {
-    width: 62px;
-    height: 62px;
+  .competition-logo {
+    width: 58px;
+    height: 58px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -306,12 +307,17 @@ body {
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 750px;
+    min-width: 900px;
     background: #101f43;
 }
 
 thead {
-    background: #14264d;
+    background: #101f43;
+}
+
+#standings-body tr {
+    height: 59px;
+    transition: background .15s ease;
 }
 
 #standings-body tr.champion-row {
@@ -341,10 +347,11 @@ thead {
 
 th {
     padding: 15px 10px;
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: #91a7cf;
+    font-size: 14px;
+    letter-spacing: .2px;
+    color: #dce5f5;
     text-align: center;
+    font-weight: 700;
 }
 
 th:nth-child(2) {
@@ -352,10 +359,12 @@ th:nth-child(2) {
 }
 
 td {
-    padding: 15px 10px;
+    padding: 11px 10px;
     border-top: 1px solid #263858;
     text-align: center;
-    font-size: 12px;
+    font-size: 16px;
+    color: #e7edf9;
+    font-weight: 600;
 }
 
 td:nth-child(2) {
@@ -366,24 +375,53 @@ tbody tr:hover {
     background: #172746;
 }
 
+#standings-body tr.champion-row:hover {
+    background: #18345c;
+}
+
 .position {
     width: 45px;
-    color: #8295bd;
-    font-weight: bold;
+    color: #78aaff;
+    font-size: 17px;
+    font-weight: 800;
 }
 
 .club {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-weight: 700;
+    gap: 13px;
+    color: #f0f4fc;
+    font-size: 17px;
+    font-weight: 800;
+    white-space: nowrap;
 }
 
 .club-logo {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     object-fit: contain;
+    flex: 0 0 36px;
 }
+
+.form-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.form-dot {
+    width: 11px;
+    height: 11px;
+    display: inline-block;
+    border-radius: 50%;
+    background: #8998b8;
+}
+
+.form-dot.win { background: #55c99a; }
+.form-dot.draw { background: #e6b84f; }
+.form-dot.loss { background: #8998b8; }
+.form-dot.empty { background: #53627f; }
 
 .points {
     font-weight: 800;
@@ -1250,26 +1288,26 @@ tbody tr:hover {
 
 @media(max-width:750px) {
     .competitions {
-        grid-template-columns: repeat(3, minmax(235px, 1fr));
+        grid-template-columns: repeat(3, minmax(225px, 1fr));
         gap: 10px;
         overflow-x: auto;
         padding-bottom: 5px;
     }
 
     .competition {
-        min-height: 96px;
+        min-height: 105px;
         padding: 12px 15px;
         gap: 10px;
     }
 
     .competition-logo {
-        width: 48px;
-        height: 48px;
+        width: 50px;
+        height: 50px;
     }
 
     .competition-name {
-        font-size: 12px;
-        letter-spacing: .5px;
+        font-size: 13px;
+        letter-spacing: .6px;
     }
 
     .competition-status {
@@ -1433,7 +1471,7 @@ tbody tr:hover {
 
         <div class="competition"
              onclick="selectCompetition('recopa-gtfl',this)">
-            <img src="recopagtfl.png" class="competition-logo" alt="Recopa GTFL">
+            <img src="logo-transparente.png" class="competition-logo" alt="Recopa GTFL">
             <div class="competition-info">
                 <div class="competition-name">RECOPA GTFL</div>
                 <div class="competition-status">PENDIENTE DE RIVALES</div>
@@ -1471,10 +1509,11 @@ tbody tr:hover {
                             <th>GC</th>
                             <th>DG</th>
                             <th>PTS</th>
+                            <th>FORMA</th>
                         </tr>
                     </thead>
                     <tbody id="standings-body">
-                        <tr><td colspan="10">Cargando...</td></tr>
+                        <tr><td colspan="11">Cargando...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -2180,14 +2219,48 @@ function renderStandings() {
     const body = document.getElementById("standings-body");
 
     if (!clubs.length) {
-        body.innerHTML = '<tr><td colspan="10">No hay clubes registrados.</td></tr>';
+        body.innerHTML = '<tr><td colspan="11">No hay clubes registrados.</td></tr>';
         return;
     }
 
     const ranking = calculateStandings();
 
+    function getClubForm(clubId) {
+        const played = fixtures
+            .map(fixture => {
+                const report = getApprovedReport(fixture.id);
+                if (!report || report.is_reverted === true) return null;
+
+                const homeId = String(fixture.home_club_id);
+                const awayId = String(fixture.away_club_id);
+                const id = String(clubId);
+                if (homeId !== id && awayId !== id) return null;
+
+                const score = getOfficialScore(report);
+                const own = homeId === id ? Number(score.home) : Number(score.away);
+                const rival = homeId === id ? Number(score.away) : Number(score.home);
+                if (!Number.isFinite(own) || !Number.isFinite(rival)) return null;
+
+                return {
+                    date: fixture.match_date || "",
+                    id: Number(fixture.id) || 0,
+                    result: own > rival ? "win" : own < rival ? "loss" : "draw"
+                };
+            })
+            .filter(Boolean)
+            .sort((a, b) => String(a.date).localeCompare(String(b.date)) || a.id - b.id);
+
+        const lastThree = played.slice(-3);
+        return Array.from({length: 3}, (_, index) => {
+            const result = lastThree[index]?.result || "empty";
+            const title = result === "win" ? "Victoria" : result === "draw" ? "Empate" : result === "loss" ? "Derrota" : "Sin partido";
+            return `<span class="form-dot ${result}" title="${title}"></span>`;
+        }).join("");
+    }
+
     body.innerHTML = ranking.map((t, i) => {
         const diff = t.gf - t.ga;
+        const form = getClubForm(t.club.id);
 
         return `<tr class="${i === 0 ? "champion-row" : ""}">
             <td class="position">${i + 1}</td>
@@ -2206,6 +2279,7 @@ function renderStandings() {
             <td>${t.ga}</td>
             <td>${diff > 0 ? "+" : ""}${diff}</td>
             <td class="points ${t.points < 0 ? "negative-points" : ""}">${t.points}</td>
+            <td><div class="form-dots">${form}</div></td>
         </tr>`;
     }).join("");
 }
