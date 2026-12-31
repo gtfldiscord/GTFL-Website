@@ -135,7 +135,7 @@ body {
 
 .competitions {
     display: grid;
-    grid-template-columns: 1.15fr 1.15fr .86fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 30px;
 }
@@ -436,6 +436,170 @@ tbody tr:hover {
     font-size: 10px;
     color: #ff9999;
     margin-left: 5px;
+}
+
+/* DETALLE DE PARTIDO · ESTILO ATF */
+.match-detail-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(3, 8, 22, .82);
+    backdrop-filter: blur(3px);
+}
+
+.match-detail-overlay.open { display: flex; }
+
+.match-detail-modal {
+    position: relative;
+    width: min(100%, 630px);
+    max-height: min(92vh, 900px);
+    overflow-y: auto;
+    padding: 25px 24px 22px;
+    color: #eef3ff;
+    background: #10214a;
+    border: 1px solid #2d477d;
+    border-radius: 4px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.45);
+}
+
+.match-detail-close {
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    border: 0;
+    background: transparent;
+    color: #f3f6ff;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.match-detail-meta {
+    margin: 8px 35px 22px;
+    text-align: center;
+    color: #aebbd7;
+    font-size: 14px;
+}
+
+.match-detail-scoreline {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 150px minmax(0,1fr);
+    align-items: center;
+    gap: 10px;
+    margin: 0 35px 22px;
+    text-align: center;
+}
+
+.match-detail-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.match-detail-side img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+}
+
+.match-detail-score {
+    color: #f5f7ff;
+    font-size: clamp(35px, 7vw, 54px);
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.match-detail-fft {
+    margin: 0 0 20px;
+    padding: 13px 15px;
+    border: 1px solid #49649b;
+    border-radius: 4px;
+    background: #1a3268;
+    color: #f0f4ff;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.match-detail-section { margin-top: 20px; }
+.match-detail-section h3 {
+    margin: 0 0 9px;
+    color: #f1f5ff;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.match-timeline-row {
+    display: grid;
+    grid-template-columns: 40px 30px minmax(0,1fr);
+    align-items: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 6px 0;
+    border-bottom: 1px solid #263e70;
+    color: #e8eefb;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.match-timeline-minute {
+    color: #78aaff;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.match-timeline-club {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+}
+
+.match-timeline-player {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 800;
+}
+
+.match-timeline-avatar {
+    width: 27px;
+    height: 27px;
+    object-fit: cover;
+    border-radius: 3px;
+    background: #263858;
+}
+
+.match-detail-person {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 49px;
+    padding: 7px 10px;
+    margin: 5px 0;
+    border-radius: 3px;
+    background: #1a3268;
+    font-weight: 700;
+}
+
+.match-detail-person img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.match-detail-person .match-timeline-avatar { object-fit: cover; }
+
+.fixture { cursor: pointer; }
+.fixture:focus-visible {
+    outline: 2px solid #78aaff;
+    outline-offset: -2px;
 }
 
 /* SELECTOR DE JORNADAS ESTILO ATF */
@@ -1729,6 +1893,13 @@ tbody tr:hover {
 
 </main>
 
+<div class="match-detail-overlay" id="matchDetailModal" aria-hidden="true">
+    <div class="match-detail-modal" role="dialog" aria-modal="true" aria-label="Detalle del partido">
+        <button type="button" class="match-detail-close" onclick="closeMatchDetail()" aria-label="Cerrar">×</button>
+        <div id="matchDetailContent"></div>
+    </div>
+</div>
+
 <div class="stats-profile-modal" id="statsProfileModal" aria-hidden="true">
     <div class="stats-profile" id="statsProfileContent"></div>
 </div>
@@ -2126,7 +2297,7 @@ async function loadLeague() {
 
         const reportsRes = await supabase
             .from("public_approved_match_reports")
-            .select("id,fixture_id,home_score,away_score,fft_home,fft_away,fft_type,fft_minute")
+            .select("id,fixture_id,home_score,away_score,fft_home,fft_away,fft_type,fft_minute,fft_message")
             .order("id", { ascending: false });
 
         if (reportsRes.error) throw reportsRes.error;
@@ -2212,6 +2383,167 @@ async function loadLeague() {
         setStatus("devils-status", "No se pudo calcular la clasificación de Copa Devils.", "error");
     }
 }
+
+/* DETALLE PÚBLICO DE PARTIDO */
+
+function matchDetailPlayer(playerId) {
+    if (playerId == null) return null;
+    return players.find(player => String(player.id) === String(playerId)) || null;
+}
+
+function matchDetailPlayerLabel(playerId) {
+    if (playerId == null) return "";
+    return escapeHTML(playerName(playerId));
+}
+
+function matchDetailAvatar(playerId) {
+    const player = matchDetailPlayer(playerId);
+    if (!player) return "";
+    return `<img class="match-timeline-avatar" data-match-player="${escapeHTML(playerId)}" alt="">`;
+}
+
+function matchDetailEventIcon(event) {
+    const type = String(event.event_type || "").toLowerCase();
+    if (event.own_goal === true) return "🥅";
+    if (type === "goal" || type === "gol") return "⚽";
+    if (type.includes("yellow") || type.includes("amarilla")) return "🟨";
+    if (type.includes("red") || type.includes("roja")) return "🟥";
+    return "•";
+}
+
+function matchDetailMinute(event) {
+    const minute = Number(event.minute || 0);
+    const stoppage = Number(event.stoppage_time || 0);
+    return String(minute) + (stoppage > 0 ? "+" + stoppage : "") + "'";
+}
+
+function openMatchDetail(fixtureId) {
+    const fixture = fixtures.find(item => String(item.id) === String(fixtureId));
+    if (!fixture) return;
+
+    const home = findClub(fixture.home_club_id);
+    const away = findClub(fixture.away_club_id);
+    const homeName = home?.name || "Local";
+    const awayName = away?.name || "Visitante";
+    const report = getApprovedReport(fixture.id);
+    const date = fixture.match_date ? formatDate(fixture.match_date) : "Fecha sin definir";
+    const competition = fixture.competition || "GTFL";
+    const round = fixture.jornada ? "Jornada " + fixture.jornada : "";
+    const meta = [competition, round, date].filter(Boolean).join(" · ");
+
+    const homeLogo = escapeHTML(logoForClub(homeName));
+    const awayLogo = escapeHTML(logoForClub(awayName));
+    const score = report ? getOfficialScore(report) : null;
+    const isFft = Boolean(report && (report.fft_home === true || report.fft_away === true));
+    const fftType = String(report?.fft_type || "normal").toLowerCase();
+    const offender = report?.fft_home && report?.fft_away
+        ? homeName + " y " + awayName
+        : report?.fft_home ? homeName : awayName;
+
+    let html = `<div class="match-detail-meta">${escapeHTML(meta)}</div>
+        <div class="match-detail-scoreline">
+            <div class="match-detail-side"><img src="${homeLogo}" alt=""><span>${escapeHTML(homeName)}</span></div>
+            <div class="match-detail-score">${report ? score.home + " - " + score.away : "VS"}</div>
+            <div class="match-detail-side"><img src="${awayLogo}" alt=""><span>${escapeHTML(awayName)}</span></div>
+        </div>`;
+
+    if (isFft) {
+        let fftText = "";
+        if (fftType === "played") {
+            fftText = "⚑ FFT — Walkover en el minuto " + String(report.fft_minute ?? "?") + "' (" + offender + ")";
+        } else if (fftType === "post") {
+            fftText = "⚑ FFT — Walkover post-partido (" + offender + ")";
+        } else {
+            fftText = "⚑ FFT — No se presentó (" + offender + ")";
+        }
+        html += `<div class="match-detail-fft">${escapeHTML(fftText)}</div>`;
+    }
+
+    const matchEvents = report
+        ? events.filter(event => String(event.report_id) === String(report.id))
+            .sort((a,b) => Number(a.minute || 0) - Number(b.minute || 0) ||
+                Number(a.stoppage_time || 0) - Number(b.stoppage_time || 0))
+        : [];
+
+    const showTimeline = Boolean(report) && (!isFft || fftType === "played" || fftType === "post");
+    if (showTimeline) {
+        html += `<section class="match-detail-section"><h3>Timeline</h3>`;
+        html += `<div class="match-timeline-row"><strong class="match-timeline-minute">0'</strong><span>⚽</span><span>Inicio del partido</span></div>`;
+
+        matchEvents.forEach(event => {
+            const club = findClub(event.club_id);
+            const playerLabel = matchDetailPlayerLabel(event.player_id);
+            const assistLabel = event.assist_player_id ? matchDetailPlayerLabel(event.assist_player_id) : "";
+            html += `<div class="match-timeline-row">
+                <strong class="match-timeline-minute">${escapeHTML(matchDetailMinute(event))}</strong>
+                <img class="match-timeline-club" src="${escapeHTML(logoForClub(club?.name || ""))}" alt="">
+                <span><span class="match-timeline-player">${matchDetailAvatar(event.player_id)}${playerLabel}</span> ${matchDetailEventIcon(event)}${assistLabel ? ` <span style="color:#aebbd7">· Asistencia: ${assistLabel}</span>` : ""}</span>
+            </div>`;
+        });
+
+        if (!isFft || fftType === "post") {
+            html += `<div class="match-timeline-row"><strong class="match-timeline-minute">${isFft ? "90'" : "90'"}</strong><span>⚽</span><span>Final del partido</span></div>`;
+        } else {
+            html += `<div class="match-timeline-row"><strong class="match-timeline-minute">${escapeHTML(String(report.fft_minute ?? "?"))}'</strong><span>⚽</span><span>Final del partido</span></div>`;
+        }
+        html += `</section>`;
+    }
+
+    if (report && !isFft) {
+        const detail = matchDetails.find(item => String(item.report_id) === String(report.id));
+        const motmId = detail?.motm_player_id;
+        if (motmId) {
+            const player = matchDetailPlayer(motmId);
+            const club = player ? findClub(player.club_id) : null;
+            html += `<section class="match-detail-section"><h3>Man of the Match</h3>
+                <div class="match-detail-person"><img src="${escapeHTML(logoForClub(club?.name || ""))}" alt="">${matchDetailAvatar(motmId)}<span>${matchDetailPlayerLabel(motmId)}</span> 🏆</div>
+            </section>`;
+        }
+
+        const mentions = [
+            detail?.mention_1_player_id,
+            detail?.mention_2_player_id,
+            detail?.mention_3_player_id
+        ].filter(id => id != null);
+        if (mentions.length) {
+            html += `<section class="match-detail-section"><h3>Menciones</h3>`;
+            mentions.forEach((id,index) => {
+                const player = matchDetailPlayer(id);
+                const club = player ? findClub(player.club_id) : null;
+                const medal = ["🥇","🥈","🥉"][index];
+                html += `<div class="match-detail-person"><span>${medal}</span>${matchDetailAvatar(id)}<span>${matchDetailPlayerLabel(id)}</span><img src="${escapeHTML(logoForClub(club?.name || ""))}" alt=""></div>`;
+            });
+            html += `</section>`;
+        }
+    }
+
+    const modal = document.getElementById("matchDetailModal");
+    document.getElementById("matchDetailContent").innerHTML = html;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    modal.querySelectorAll("img[data-match-player]").forEach(image => {
+        const player = matchDetailPlayer(image.dataset.matchPlayer);
+        if (player) loadStatsRobloxAvatar(player, image);
+    });
+}
+
+function closeMatchDetail() {
+    const modal = document.getElementById("matchDetailModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+}
+
+document.addEventListener("click", event => {
+    const modal = document.getElementById("matchDetailModal");
+    if (event.target === modal) closeMatchDetail();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMatchDetail();
+});
 
 /* MOSTRAR CLASIFICACIÓN */
 
@@ -2368,7 +2700,7 @@ function renderFixtures() {
             </div>`;
         }
 
-        return `<div class="fixture">
+        return `<div class="fixture" role="button" tabindex="0" onclick="openMatchDetail('${escapeHTML(f.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMatchDetail('${escapeHTML(f.id)}')}">
             <div class="team home">
                 ${escapeHTML(hn)}
                 <img src="${escapeHTML(logoForClub(hn))}" class="fixture-logo" alt="">
