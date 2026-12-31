@@ -136,22 +136,22 @@ body {
 .competitions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 25px;
+    gap: 12px;
+    margin-bottom: 30px;
 }
 
 .competition {
-    min-height: 72px;
+    min-height: 115px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 16px;
     text-align: left;
-    padding: 9px 13px;
+    padding: 18px 22px;
     cursor: pointer;
     background: #101c35;
     border: 1px solid #263858;
-    border-radius: 5px;
+    border-radius: 7px;
     transition: .2s;
 }
 
@@ -166,8 +166,8 @@ body {
 }
 
  .competition-logo {
-    width: 39px;
-    height: 39px;
+    width: 62px;
+    height: 62px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -179,13 +179,13 @@ body {
 }
 
  .competition-name {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
  .competition-status {
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: .8px;
     color: #8fa4ca;
 }
@@ -980,12 +980,61 @@ tbody tr:hover {
 }
 
 .devils-round h3 {
-    font-size: 12px;
-    color: #8db7ff;
-    letter-spacing: 1px;
-    padding-bottom: 13px;
-    margin-bottom: 15px;
-    border-bottom: 1px solid #304365;
+    font-size: 18px;
+    color: #f0f4ff;
+    letter-spacing: 0;
+    font-weight: 800;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 0;
+}
+
+/* Tarjetas compactas de eliminatoria, como el cuadro ATF */
+.devils-round .devils-match {
+    min-height: 94px;
+    padding: 9px 14px;
+    margin-bottom: 18px;
+    border-radius: 4px;
+    background: #101f43;
+    border-color: #263d70;
+}
+
+.devils-round .devils-match-number,
+.devils-round .devils-match-date,
+.devils-round .devils-match-status {
+    display: none;
+}
+
+.devils-round .devils-team {
+    min-height: 38px;
+    padding: 4px 0;
+    gap: 10px;
+    color: #e8eefb;
+    font-size: 15px;
+}
+
+.devils-round .devils-team-info {
+    gap: 9px;
+}
+
+.devils-round .devils-team-info img {
+    width: 27px;
+    height: 27px;
+}
+
+.devils-round .devils-score {
+    min-width: 22px;
+    color: #f5f7fc;
+    font-size: 18px;
+}
+
+.devils-round .devils-team.winner,
+.devils-round .devils-team.winner .devils-score {
+    color: #f5f7fc;
+}
+
+.devils-round .devils-team.pending-team {
+    color: #aebbd2;
 }
 
 /* TARJETAS DE LOS PARTIDOS */
@@ -1169,28 +1218,30 @@ tbody tr:hover {
 
 @media(max-width:750px) {
     .competitions {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 7px;
+        grid-template-columns: repeat(3, minmax(235px, 1fr));
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 5px;
     }
 
     .competition {
-        min-height: 64px;
-        padding: 7px;
-        gap: 6px;
+        min-height: 96px;
+        padding: 12px 15px;
+        gap: 10px;
     }
 
     .competition-logo {
-        width: 30px;
-        height: 30px;
+        width: 48px;
+        height: 48px;
     }
 
     .competition-name {
-        font-size: 10px;
-        letter-spacing: .3px;
+        font-size: 12px;
+        letter-spacing: .5px;
     }
 
     .competition-status {
-        font-size: 7px;
+        font-size: 8px;
     }
 
     .round-label {
@@ -2131,15 +2182,22 @@ function renderStandings() {
 
 let selectedFixtureRound = 1;
 
-function changeFixtureRound(direction) {
-    const rounds = [...new Set(fixtures.map(f => f.jornada).filter(value => value !== null && value !== undefined))]
-        .sort((a, b) => Number(a) - Number(b));
+window.changeFixtureRound = function(direction) {
+    const rounds = [...new Set(
+        fixtures
+            .map(f => Number(f.jornada))
+            .filter(value => Number.isFinite(value))
+    )].sort((a, b) => a - b);
+
     if (!rounds.length) return;
-    const currentIndex = rounds.findIndex(round => String(round) === String(selectedFixtureRound));
-    const nextIndex = Math.max(0, Math.min(rounds.length - 1, (currentIndex < 0 ? 0 : currentIndex) + direction));
+
+    const currentIndex = rounds.indexOf(Number(selectedFixtureRound));
+    const baseIndex = currentIndex < 0 ? 0 : currentIndex;
+    const nextIndex = Math.max(0, Math.min(rounds.length - 1, baseIndex + Number(direction || 0)));
+
     selectedFixtureRound = rounds[nextIndex];
     renderFixtures();
-}
+};
 
 function renderFixtures() {
     const container = document.getElementById("fixtures-container");
@@ -2155,21 +2213,24 @@ function renderFixtures() {
         return;
     }
 
-    const rounds = [...new Set(fixtures.map(f => f.jornada).filter(value => value !== null && value !== undefined))]
-        .sort((a, b) => Number(a) - Number(b));
+    const rounds = [...new Set(
+        fixtures
+            .map(f => Number(f.jornada))
+            .filter(value => Number.isFinite(value))
+    )].sort((a, b) => a - b);
 
-    if (rounds.length && !rounds.some(round => String(round) === String(selectedFixtureRound))) {
+    if (rounds.length && !rounds.includes(Number(selectedFixtureRound))) {
         selectedFixtureRound = rounds[0];
     }
 
     const selectedFixtures = rounds.length
-        ? fixtures.filter(f => String(f.jornada) === String(selectedFixtureRound))
+        ? fixtures.filter(f => Number(f.jornada) === Number(selectedFixtureRound))
         : fixtures.filter(f => f.jornada == null);
 
     if (roundLabel) {
         roundLabel.textContent = rounds.length ? "Jornada " + selectedFixtureRound : "Sin jornada";
     }
-    const selectedIndex = rounds.findIndex(round => String(round) === String(selectedFixtureRound));
+    const selectedIndex = rounds.indexOf(Number(selectedFixtureRound));
     if (prevButton) prevButton.disabled = !rounds.length || selectedIndex <= 0;
     if (nextButton) nextButton.disabled = !rounds.length || selectedIndex >= rounds.length - 1;
 
