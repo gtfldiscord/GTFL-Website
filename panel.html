@@ -2049,9 +2049,9 @@ function createReportMetadata(match,goalkeeperIds={},includeAwards=true,includeG
   container.appendChild(text("h3","Datos del acta"));
 
   const referees=document.createElement("input");
-  referees.placeholder="IDs Discord separados por comas (máx. 3 adicionales)";
+  referees.placeholder="IDs Discord separados por comas (máx. 4 árbitros)";
   addField(container,"Árbitros",referees);
-  container.appendChild(text("small","Añade los árbitros que participaron en el encuentro. No se añade automáticamente quien envía el acta."));
+  container.appendChild(text("small","Añade solo los árbitros que participaron. El usuario que envía el acta no se añade automáticamente."));
 
   const streamers=document.createElement("input");
   streamers.placeholder="IDs Discord separados por comas";
@@ -2430,13 +2430,12 @@ function renderMatches(){
 
                 const fftForm=createFftForm(match);
                 const eventForm=createEventForm(match);eventForm.classList.add("hidden");
-                const metadataForm=createReportMetadata(match,{home:lineupSelections.home[(formationRows(formationSelect.value).length-1)+'-0'],away:lineupSelections.away[(formationRows(formationSelect.value).length-1)+'-0']},false,true);metadataForm.classList.add("hidden");
+                const metadataForm=createReportMetadata(match,{},false,false);
                 const goalkeeperFields=[...metadataForm.querySelectorAll(".field")].filter(field=>field.querySelector("label")?.textContent.startsWith("Portero"));
                 fftForm.querySelector("select").addEventListener("change",()=>{
                     const selectedType=fftForm.querySelector("select").value;
                     const hasTimeline=selectedType==="played";
                     eventForm.classList.toggle("hidden",!hasTimeline);
-                    metadataForm.classList.toggle("hidden",selectedType==="normal");
                     goalkeeperFields.forEach(field=>field.classList.toggle("hidden",selectedType!=="played"));
                 });
 
@@ -2446,7 +2445,7 @@ function renderMatches(){
                         try{
                             const fft=fftForm.collectFft();
                             const events=fft.fftType==="played"?eventForm.collectEvents():[];
-                            const metadata=fft.fftType==="normal"?{}:metadataForm.collectMetadata();
+                            const metadata=metadataForm.collectMetadata();
                             if(!confirm("Enviar FFT "+fft.fftType.toUpperCase()+"?\\nLocal: "+(fft.fftHome?"Infractor (-1 punto)":"Sin sanción")+"\\nVisitante: "+(fft.fftAway?"Infractor (-1 punto)":"Sin sanción")+"\\nEventos: "+events.length+"\\nComunicado: "+fft.fftMessage))return;
                             const result=await callPanel("submit",{fixtureId:match.id,mode:"fft",events,fftType:fft.fftType,fftMinute:fft.fftMinute,fftHome:fft.fftHome,fftAway:fft.fftAway,fftMessage:fft.fftMessage,...metadata});
 
