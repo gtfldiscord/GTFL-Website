@@ -478,20 +478,108 @@ tbody tr:hover {
     line-height: 1;
 }
 
-/* ESTADÍSTICAS */
+/* ESTADÍSTICAS · DISEÑO LIMPIO TIPO ATF */
 
-.stats-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:42px; row-gap:30px; }
-.stat-card { min-width:0; padding:0; background:transparent; border:0; border-radius:0; }
-.stat-card h3 { display:flex; align-items:center; gap:9px; min-height:34px; margin-bottom:0; padding-bottom:12px; border-bottom:1px solid #263858; color:#f0f4ff; font-size:17px; font-weight:800; }
-.stat-card p { margin:0; color:#c1cde3; font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
-.stat-list { display:flex; flex-direction:column; }
-.stat-player { display:flex; align-items:center; gap:7px; min-height:47px; padding:7px 3px; border-bottom:1px solid #263858; }
-.stat-player:last-child { border-bottom:0; }
-.stat-player-avatar { width:27px; height:27px; flex:0 0 27px; border:1px solid #304365; background:#172746; object-fit:cover; }
-.stat-player-name { min-width:0; flex:1; color:#e5ecfb; font-size:12px; overflow-wrap:anywhere; }
-.stat-player-value { flex:0 0 auto; margin-left:8px; color:#78aaff; font-size:17px; font-weight:900; }
-.stat-empty { padding:14px 2px; color:#8295bd; font-size:12px; }
-@media (max-width:650px) { .stats-grid { grid-template-columns:1fr; row-gap:25px; } }
+#copa-estadisticas {
+    padding: 18px 0 4px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+#copa-estadisticas > .section-title,
+#copa-estadisticas > .section-description {
+    display: none;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 42px;
+    row-gap: 30px;
+}
+.stat-card {
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+.stat-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    margin: 0;
+    padding: 0 0 11px;
+    border-bottom: 1px solid #263858;
+    color: #f0f4ff;
+    font-size: 17px;
+    font-weight: 800;
+}
+.stat-icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #e7efff;
+}
+.stat-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.stat-card p {
+    margin: 0;
+    color: #c1cde3;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.stat-list { display: flex; flex-direction: column; }
+.stat-player {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 41px;
+    padding: 6px 3px;
+    border-bottom: 1px solid #263858;
+    transition: background .15s ease;
+}
+.stat-player:hover { background: rgba(120,170,255,.045); }
+.stat-player:last-child { border-bottom: 0; }
+.stat-player-avatar {
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    border: 1px solid #304365;
+    background: #172746;
+    object-fit: cover;
+}
+.stat-player-name {
+    min-width: 0;
+    flex: 1;
+    color: #e5ecfb;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.stat-player-value {
+    flex: 0 0 auto;
+    margin-left: 8px;
+    color: #78aaff;
+    font-size: 17px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+.stat-empty { padding: 14px 2px; color: #8295bd; font-size: 12px; }
+@media (max-width:650px) {
+    #copa-estadisticas { padding-top: 12px; }
+    .stats-grid { grid-template-columns: 1fr; row-gap: 25px; }
+}
 
 /* COMPETICIONES PENDIENTES */
 
@@ -987,38 +1075,35 @@ tbody tr:hover {
         </section>
 
         <section id="copa-estadisticas" class="section">
-            <h2 class="section-title">ESTADÍSTICAS</h2>
-            <p class="section-description">Estadísticas de la Copa GTFL · Temporada 1</p>
-
             <div class="stats-grid">
                 <div class="stat-card">
-                    <h3>GOLEADORES</h3>
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 5 4 2 4-2M3.5 9.5l4.5 1 1 5-3 3M20.5 9.5l-4.5 1-1 5 3 3M9 16l3 2 3-2"></path></svg></span>Goleadores</h3>
                     <p id="scorers-stat">Cargando...</p>
                 </div>
 
                 <div class="stat-card">
-                    <h3>ASISTENCIAS</h3>
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-2a4 4 0 0 1 4-4h5"></path><circle cx="9" cy="7" r="3"></circle><path d="m16 13 2 2 4-5M16 20h5"></path></svg></span>Asistencias</h3>
                     <p id="assists-stat">Cargando...</p>
                 </div>
 
                 <div class="stat-card">
-                    <h3>MOTM</h3>
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"></path></svg></span>MOTM</h3>
                     <p id="motm-stat">Cargando...</p>
                 </div>
 
                 <div class="stat-card">
-                    <h3>TARJETAS AMARILLAS</h3>
-                    <p id="yellow-stat">Cargando...</p>
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M8 20v-5h8v5M9 10h.01M15 10h.01"></path></svg></span>Vallas invictas</h3>
+                    <p id="clean-stat">Cargando...</p>
                 </div>
 
                 <div class="stat-card">
-                    <h3>TARJETAS ROJAS</h3>
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1"></rect><path d="M10 7h4"></path></svg></span>Tarjetas rojas</h3>
                     <p id="red-stat">Cargando...</p>
                 </div>
 
                 <div class="stat-card">
-                    <h3>PORTERÍAS IMBATIDAS · PORTEROS</h3>
-                    <p id="clean-stat">Cargando...</p>
+                    <h3><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1" fill="#facc15" stroke="#facc15"></rect></svg></span>Tarjetas amarillas</h3>
+                    <p id="yellow-stat">Cargando...</p>
                 </div>
             </div>
         </section>
