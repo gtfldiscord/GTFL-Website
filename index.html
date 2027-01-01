@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>GTFL | Glory Touch Football League</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="logo-transparente.png">
 
 
 <!-- DISCORD EMBED -->
@@ -357,6 +357,23 @@ body {
         text-align: center;
     }
 }
+
+/* CABECERA GTFL UNIFICADA */
+.main-header{width:100%;height:76px;min-height:76px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,26px);background:#070d20;border-bottom:1px solid #263858}
+.main-header .brand{display:flex;align-items:center;flex:0 0 auto;gap:12px;min-width:0;text-decoration:none;white-space:nowrap}
+.main-header .brand img{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:contain}
+.main-header .brand-text{display:flex;flex-direction:column;justify-content:center;gap:3px;line-height:1;white-space:nowrap}
+.main-header .brand-text strong,.main-header .brand-text .brand-title{display:block;margin:0;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:800;letter-spacing:1.2px;line-height:1.1}
+.main-header .brand-text span,.main-header .brand-text .brand-subtitle{display:block;margin:0;color:#8fa4ca;font-family:Arial,Helvetica,sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;line-height:1.1}
+.main-header .main-nav{display:flex;align-items:stretch;justify-content:center;flex:0 1 auto;flex-wrap:nowrap;gap:clamp(12px,1.65vw,24px);height:76px;min-width:0}
+.main-header .main-nav a{position:relative;display:flex;align-items:center;justify-content:center;height:76px;padding:0;margin:0;color:#aab9d7;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:.8px;line-height:1;text-decoration:none;text-transform:uppercase;white-space:nowrap;transition:color .2s ease}
+.main-header .main-nav a:hover,.main-header .main-nav a.active{color:#fff}
+.main-header .main-nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;width:100%;height:3px;background:#78aaff}
+.main-header .discord-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:38px;padding:0 15px;border:1px solid #477fd5;border-radius:4px;background:rgba(67,132,230,.12);color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:.7px;line-height:1;text-decoration:none;white-space:nowrap}
+.main-header .discord-button:hover{background:#2869c5}
+@media(max-width:1120px){.main-header{height:auto;min-height:76px;padding:10px 4%;flex-wrap:wrap;row-gap:8px}.main-header .main-nav{order:3;flex:1 0 100%;justify-content:center;flex-wrap:wrap;gap:0 clamp(14px,2.4vw,25px);height:auto;min-height:40px}.main-header .main-nav a{height:40px;padding:0}.main-header .main-nav a.active::after{bottom:0}}
+@media(max-width:620px){.main-header{padding:10px 14px;column-gap:10px}.main-header .brand{gap:8px}.main-header .brand img{width:42px;height:42px;flex-basis:42px}.main-header .brand-text strong,.main-header .brand-text .brand-title{font-size:13px}.main-header .brand-text span,.main-header .brand-text .brand-subtitle{font-size:8px;letter-spacing:1.5px}.main-header .discord-button{min-height:34px;padding:0 9px;font-size:9px}.main-header .main-nav{justify-content:flex-start;gap:0 15px}.main-header .main-nav a{height:36px;font-size:10px;letter-spacing:.5px}}
+
 </style>
 </head>
 
@@ -365,8 +382,8 @@ body {
 <header class="main-header">
 
     <a href="index.html" class="brand">
-       <img src="logo-transparente.png" alt="Escudo GTFL">
-        <span>GTFL</span>
+        <img src="logo-transparente.png" alt="GTFL">
+        <span class="brand-text"><strong>GLORY TOUCH</strong><span>FOOTBALL LEAGUE</span></span>
     </a>
 
     <nav class="main-nav">
