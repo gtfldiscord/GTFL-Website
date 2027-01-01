@@ -511,8 +511,14 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .match-editor .field input,.match-editor .field select{min-width:0;margin:0}
 .match-editor .event-form>h3,.match-editor .metadata-form>h3{margin:10px 0 4px;font-size:13px}
 .match-editor .event-form>p{margin:0 0 7px;font-size:11px;color:var(--muted)}
-.match-editor .metadata-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.match-editor .metadata-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:5px;padding:13px;background:#0b1730;border:1px solid #263b68;border-radius:9px}
 .match-editor .metadata-form>h3{grid-column:1/-1}
+.match-editor .metadata-form>.small{grid-column:1/-1;margin:2px 0 5px}
+.match-editor .metadata-personnel-field{padding:10px;background:#101f43;border:1px solid #263b68;border-radius:8px}
+.match-editor .metadata-personnel-field label{display:block;margin:0 0 7px;color:#c7d9fa;font-size:12px;font-weight:800}
+.match-editor .metadata-personnel-field input{width:100%;min-height:39px;padding:9px 11px;background:#08142d;border:1px solid #344d7d;border-radius:6px;color:#f8fafc}
+.match-editor .metadata-personnel-field input:focus{outline:2px solid rgba(59,130,246,.35);border-color:#60a5fa}
+@media(max-width:650px){.match-editor .metadata-form{grid-template-columns:1fr}}
 .match-editor .match-editor-content{display:flex;flex-direction:column;gap:8px}
 .match-editor .match-editor-content>button{align-self:flex-start;margin-top:5px}
 
@@ -603,7 +609,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .checkline input{width:auto;margin:0}
 .hint{color:var(--muted);font-size:12px}
 
-.fft-timeline-list{display:flex;flex-direction:column;gap:7px;margin-top:10px}.fft-timeline-entry{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 12px;background:#101f43;border:1px solid #263b68;border-radius:7px;font-size:12px}.fft-timeline-minute{color:#93c5fd;font-weight:800;font-variant-numeric:tabular-nums}.event-row-actions{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}.event-row-actions button{font-size:11px}.fft-timeline-entry button{padding:6px 9px;font-size:10px}\n.fft-info{
+.fft-timeline-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}.fft-timeline-entry{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 13px;background:linear-gradient(110deg,#101f43,#132653);border:1px solid #2b4378;border-radius:8px;font-size:12px}.fft-timeline-minute{color:#93c5fd;font-weight:900;font-variant-numeric:tabular-nums;font-size:13px}.timeline-event-body{display:flex;flex-direction:column;gap:5px;min-width:0}.timeline-event-heading{color:#eaf2ff;font-size:12px}.timeline-player-line,.timeline-assist-line{display:flex;align-items:center;gap:7px;min-width:0;color:#f8fafc;font-weight:700}.timeline-player-line .player-avatar,.timeline-assist-line .player-avatar,.timeline-player-line .player-avatar-placeholder,.timeline-assist-line .player-avatar-placeholder{width:25px;height:25px}.timeline-team-name{font-size:10px;color:#93a9ca}.timeline-assist-line{margin-left:3px;font-size:11px;color:#cbd5e1}.timeline-assist-label{color:#8fb7ff;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}.event-row-actions{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}.event-row-actions button{font-size:11px}.fft-timeline-entry button{padding:6px 9px;font-size:10px}\n.fft-info{
     padding:12px;
     margin-top:10px;
     background:#0c1525;
@@ -2021,14 +2027,32 @@ function createEventForm(match){
    items.push(item);
    const label=ownGoal?"Gol en propia · beneficia a "+(item.clubId===Number(match.home_club_id)?match.away_name:match.home_name):eventType==="goal"?"Gol":eventType==="yellow_card"?(previousYellows?"Segunda amarilla · expulsión":"Tarjeta amarilla"):"Tarjeta roja";
    const entry=document.createElement("div");entry.className="fft-timeline-entry";
-   entry.append(text("span",formatMinute({minute:item.minute,stoppage_time:item.stoppageTime}),"fft-timeline-minute"),text("strong",label+" · "+clubName(item.clubId)+" · "+playerDisplayName(playerById(item.playerId))));
+   const minuteTag=text("span",formatMinute({minute:item.minute,stoppage_time:item.stoppageTime}),"fft-timeline-minute");
+   const eventBody=document.createElement("div");eventBody.className="timeline-event-body";
+   const eventHeading=text("strong",label,"timeline-event-heading");
+   const identity=document.createElement("div");identity.className="timeline-player-line";
+   const scorer=playerById(item.playerId);
+   identity.append(playerAvatar(scorer));
+   const scorerName=document.createElement("span");scorerName.textContent=playerDisplayName(scorer);identity.append(scorerName);
+   eventBody.append(eventHeading,identity,text("span",clubName(item.clubId),"timeline-team-name"));
+   if(item.assistPlayerId){
+    const assistPlayer=playerById(item.assistPlayerId),assistLine=document.createElement("div");assistLine.className="timeline-assist-line";
+    assistLine.append(text("span","Asistencia","timeline-assist-label"),playerAvatar(assistPlayer));
+    const assistName=text("span",playerDisplayName(assistPlayer));assistLine.append(assistName);eventBody.append(assistLine);
+   }
+   entry.append(minuteTag,eventBody);
    entry.append(button("Quitar",()=>{const idx=items.indexOf(item);if(idx>=0)items.splice(idx,1);entry.remove();},"secondary"));
    timeline.append(entry);
    if(previousYellows){
     const red={type:"red_card",clubId:item.clubId,playerId:item.playerId,minute:item.minute,stoppageTime:item.stoppageTime,assistPlayerId:null,ownGoal:false,secondYellow:true};
     items.push(red);
     const redEntry=document.createElement("div");redEntry.className="fft-timeline-entry";
-    redEntry.append(text("span",formatMinute({minute:red.minute,stoppage_time:red.stoppageTime}),"fft-timeline-minute"),text("strong","Roja por doble amarilla · "+clubName(red.clubId)+" · "+playerDisplayName(playerById(red.playerId))));
+    const redBody=document.createElement("div");redBody.className="timeline-event-body";
+    redBody.append(text("strong","Roja por doble amarilla","timeline-event-heading"));
+    const redIdentity=document.createElement("div");redIdentity.className="timeline-player-line";
+    redIdentity.append(playerAvatar(playerById(red.playerId)),text("span",playerDisplayName(playerById(red.playerId))));
+    redBody.append(redIdentity,text("span",clubName(red.clubId),"timeline-team-name"));
+    redEntry.append(text("span",formatMinute({minute:red.minute,stoppage_time:red.stoppageTime}),"fft-timeline-minute"),redBody);
     redEntry.append(button("Quitar",()=>{const idx=items.indexOf(red);if(idx>=0)items.splice(idx,1);redEntry.remove();},"secondary"));
     timeline.append(redEntry);
     alert("Segunda amarilla detectada: se ha añadido también la expulsión por doble amarilla.");
@@ -2051,16 +2075,21 @@ function createReportMetadata(match,goalkeeperIds={},includeAwards=true,includeG
   container.appendChild(text("h3","Datos del acta"));
 
   const referees=document.createElement("input");
-  referees.placeholder="IDs Discord separados por comas (máx. 4 árbitros)";
-  addField(container,"Árbitros",referees);
-  container.appendChild(text("small","Añade solo los árbitros que participaron. El usuario que envía el acta no se añade automáticamente."));
-
+  referees.placeholder="Discord ID de cada árbitro, separados por comas";
+  referees.autocomplete="off";
+  const refereeField=addField(container,"Árbitros · máximo 4",referees);
+  refereeField.classList.add("metadata-personnel-field");
   const streamers=document.createElement("input");
-  streamers.placeholder="IDs Discord separados por comas";
-  addField(container,"Streamers",streamers);
+  streamers.placeholder="Discord ID de los streamers";
+  streamers.autocomplete="off";
+  const streamerField=addField(container,"Streamers",streamers);
+  streamerField.classList.add("metadata-personnel-field");
   const journalists=document.createElement("input");
-  journalists.placeholder="IDs Discord separados por comas";
-  addField(container,"Periodistas",journalists);
+  journalists.placeholder="Discord ID de los periodistas";
+  journalists.autocomplete="off";
+  const journalistField=addField(container,"Periodistas",journalists);
+  journalistField.classList.add("metadata-personnel-field");
+  container.appendChild(text("small","Puedes añadir varios IDs separados por comas. El usuario que envía el acta no se añade automáticamente como árbitro."));
 
   let homeGK=null,awayGK=null;
   if(includeGoalkeepers){
