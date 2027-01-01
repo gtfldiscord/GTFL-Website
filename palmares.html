@@ -62,6 +62,54 @@ body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#e8efff;backg
 @media(max-width:1050px){.main-header{flex-wrap:wrap;padding:12px 25px}.main-nav{order:3;width:100%;flex-wrap:wrap;gap:18px}.main-nav a{padding:12px 0}.main-nav a.active:after{bottom:4px}}
 @media(max-width:750px){.page-container{padding:40px 25px 60px}.content-header h1{font-size:48px}.award-body{grid-template-columns:1fr;padding-left:14px}.totals{grid-template-columns:1fr}.section-title h2{font-size:21px}}
 @media(max-width:500px){.main-header{padding:12px 18px}.main-nav{gap:12px}.main-nav a{font-size:9px}.discord-button{padding:10px 12px;font-size:9px}.page-container{padding:35px 18px 50px}.content-header h1{font-size:38px}.content-header p{font-size:14px}.award summary{gap:12px}.award-logo{width:55px;height:55px;flex-basis:55px}.award-name{font-size:16px}}
+
+/* FICHA DE JUGADOR · MISMO DISEÑO QUE SQUADSHEETS */
+.profile-modal{display:none;position:fixed;inset:0;z-index:1000;padding:18px;overflow-y:auto;align-items:center;justify-content:center;background:rgba(0,0,0,.86)}
+.profile-modal.open{display:flex}
+.profile{position:relative;width:100%;max-width:470px;padding:16px 18px 20px;border:1px solid #304675;border-radius:0;background:#101f43;color:#e8efff;text-align:left;box-shadow:0 16px 55px rgba(0,0,0,.38)}
+.profile-close{position:absolute;top:9px;right:10px;z-index:2;width:30px;height:30px;border:0;background:transparent;color:#fff;font-size:23px;cursor:pointer}
+.profile-head{display:flex;align-items:center;gap:14px;min-height:100px;padding:8px 28px 15px 0;border-bottom:1px solid #304675}
+.profile-avatar{display:block;width:80px;height:80px;flex:0 0 80px;border:1px solid #304675;object-fit:cover;background:#17264f}
+.profile-identity{min-width:0}
+.profile h2{margin:0;color:#fff;font-size:19px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+.profile-role{margin-top:6px;color:#93c5fd;font-size:12px}
+.profile-clubline{display:flex;align-items:center;gap:8px;margin-top:5px;color:#dce7ff;font-size:12px}
+.profile-clubline img,.profile-club-badge img,.profile-history-club img{width:19px;height:19px;object-fit:contain;flex:0 0 19px}
+.profile-section{padding:13px 0;border-bottom:1px solid #263963}
+.profile-section-title{margin-bottom:9px;color:#93b7ed;font-size:11px;font-weight:700}
+.profile-current{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#dce7ff;font-size:12px}
+.profile-current-label{color:#9eb4da}
+.profile-club-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #304675;background:#14264d;color:#eaf1ff;font-size:11px}
+.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+.profile-stat{min-width:0;padding:11px 5px 9px;border:1px solid #304675;background:#14264d;text-align:center}
+.profile-stat strong{display:block;color:#78aaff;font-size:22px;line-height:1.15}
+.profile-stat span{display:block;margin-top:5px;color:#c4d2ec;font-size:9px;line-height:1.25}
+.profile-history-table{width:100%;border-collapse:collapse;min-width:0;background:transparent}
+.profile-history-table th{padding:5px 3px 7px;border:0;color:#91a7cf;font-size:9px;text-align:left}
+.profile-history-table td{padding:8px 3px;border-top:1px solid #263963;color:#e4ecfb;font-size:11px;text-align:left}
+.profile-history-club{display:inline-flex;align-items:center;gap:7px;font-weight:700}
+.profile-account{display:grid;grid-template-columns:90px minmax(0,1fr);gap:7px 10px;font-size:11px;line-height:1.4}
+.profile-account-label{color:#9eb4da}
+.profile-account-value{color:#e8efff;text-align:right;overflow-wrap:anywhere}
+.profile-account-value a{color:#8db7ff;text-decoration:none}
+.profile-account-value a:hover{text-decoration:underline}
+.winner-person{width:100%;display:flex;align-items:center;gap:12px;padding:12px 15px;border:0;border-bottom:1px solid #263963;background:transparent;color:#e8efff;text-align:left;cursor:pointer}
+.winner-person:hover{background:rgba(120,170,255,.09)}
+.winner-avatar{width:38px;height:38px;flex:0 0 38px;border:1px solid #304675;background:#172746;object-fit:cover}
+.winner-person-name{flex:1;min-width:0;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.winner-person-meta{display:block;margin-top:3px;color:#91a7cf;font-size:10px;font-weight:500}
+.winner-person-value{color:#78aaff;font-size:18px;font-weight:900}
+.winner-team{display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid #263963;color:#e8efff}
+.winner-team img{width:38px;height:38px;object-fit:contain}
+.winner-team strong{flex:1;font-size:13px}
+.winner-award-list{display:flex;flex-direction:column;gap:7px}
+.winner-award-entry{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid #263963;background:rgba(12,26,57,.5)}
+.winner-award-entry img{width:35px;height:35px;object-fit:contain}
+.winner-award-entry button{border:0;background:none;color:#edf3ff;text-align:left;font:700 12px Arial;cursor:pointer}
+.winner-award-entry button:hover{color:#78aaff}
+@media(max-width:750px){.award-body{grid-template-columns:1fr}}
+@media(max-width:420px){.profile-modal{padding:8px}.profile{padding:13px 12px 16px}.profile-head{gap:10px}.profile-avatar{width:68px;height:68px;flex-basis:68px}.profile h2{font-size:16px}.profile-stat strong{font-size:19px}.profile-stat span{font-size:8px}.profile-account{grid-template-columns:72px minmax(0,1fr)}}
+
 </style>
 </head>
 <body>
@@ -112,16 +160,106 @@ body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#e8efff;backg
 <div class="winners-empty" id="winnersContent">Los equipos aparecerán aquí cuando se registren los primeros campeones oficiales.</div>
 </div>
 </main>
+<div class="profile-modal" id="profileModal" aria-hidden="true"><div class="profile" id="profileContent"></div></div>
 <footer class="footer">GLORY TOUCH FOOTBALL LEAGUE · PALMARÉS OFICIAL</footer>
-<script>
-const tabButtons=document.querySelectorAll(".winners-tabs button");
-const winnersContent=document.getElementById("winnersContent");
-tabButtons.forEach(button=>button.addEventListener("click",()=>{
- tabButtons.forEach(item=>item.classList.toggle("active",item===button));
- winnersContent.textContent=button.dataset.tab==="teams"
- ? "Los equipos aparecerán aquí cuando se registren los primeros campeones oficiales."
- : "Los jugadores aparecerán aquí cuando se registren los primeros premios individuales oficiales.";
-}));
+
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+const supabase=createClient("https://jnnmdcczryxcktyineps.supabase.co","sb_publishable_RNyNyZwdHnLA58Lr6B8XGA_f0wk9yA0");
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const data={clubs:[],players:[]};
+const avatarCache=new Map();
+
+/* GANADORES OFICIALES: aquí se registran los campeones que indique Dirección.
+   Para jugadores usa el nombre exacto de Discord; para clubes, el nombre oficial.
+   No se calculan automáticamente: los ganadores los confirma Dirección. */
+const PALMARES={
+ "Copa GTFL":[],
+ "Copa Devils":[],
+ "Recopa GTFL":[],
+ "Balón de Oro":[],
+ "Bota de Oro":[],
+ "Golden Boy":[],
+ "Guante de Oro":[],
+ "Máximo Asistidor":[],
+ "Mejor Defensa":[],
+ "Mejor Manager":[],
+ "Premio Puskás":[]
+};
+// Formato de cada registro: {season:"Season 1", winner:"Nombre exacto"}
+// En premios individuales winner es el DiscordName; en títulos colectivos, el club.
+
+const awardNames=Object.keys(PALMARES);
+function discordName(p){return p.discordName||p.discord_name||p.discordUsername||p.discord_username||p.name||p.robloxDisplayName||p.roblox_display_name||"Jugador"}
+function role(p){return p.role||p.player_role||p.playerRole||"Jugador"}
+function robloxName(p){return p.robloxUsername||p.roblox_username||p.robloxName||p.roblox_name||""}
+function clubFor(id){return data.clubs.find(c=>String(c.id)===String(id))}
+function clubName(p){return clubFor(p.clubId??p.club_id)?.name||p.clubName||p.club_name||"Sin club"}
+function safeLink(url,label){return url?'<a href="'+url+'" target="_blank" rel="noopener">'+label+'</a>':label}
+async function avatarFor(p){
+ const saved=p.robloxAvatarUrl||p.roblox_avatar_url;if(saved)return saved;
+ const id=p.robloxId||p.roblox_id;if(!id)return "";
+ if(avatarCache.has(String(id)))return avatarCache.get(String(id));
+ try{const r=await fetch("https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds="+encodeURIComponent(id)+"&size=150x150&format=Png&isCircular=false");if(!r.ok)return "";const j=await r.json();const u=j.data?.[0]?.imageUrl||"";if(u)avatarCache.set(String(id),u);return u}catch{return ""}
+}
+function findPlayer(name){return data.players.find(p=>discordName(p).toLowerCase()===String(name).toLowerCase()||String(p.discord_username||"").toLowerCase()===String(name).toLowerCase()||String(p.roblox_username||"").toLowerCase()===String(name).toLowerCase())}
+function renderAwardWinners(){
+ document.querySelectorAll(".award").forEach(card=>{
+  const name=card.querySelector(".award-name")?.textContent;
+  const winners=PALMARES[name]||[];
+  const body=card.querySelector(".award-body");
+  const isIndividual=card.querySelector(".award-kicker")?.textContent.includes("INDIVIDUAL");
+  if(!winners.length){body.querySelector(".winner-empty").innerHTML='<strong>Season 1</strong>'+(isIndividual?"Ganador pendiente":"Campeón pendiente");return}
+  body.querySelector(".winner-empty").outerHTML='<div class="winner-award-list">'+winners.map(w=>{
+   const player=isIndividual?findPlayer(w.winner):null;
+   const club=isIndividual?null:data.clubs.find(c=>String(c.name).toLowerCase()===String(w.winner).toLowerCase());
+   if(isIndividual)return '<div class="winner-award-entry"><img src="'+esc(card.querySelector(".award-logo").src)+'" alt=""><button type="button" data-player="'+esc(w.winner)+'">'+esc(w.winner)+'<small style="display:block;color:#91a7cf;font-size:10px;margin-top:4px">'+esc(w.season||"Season 1")+'</small></button></div>';
+   return '<div class="winner-award-entry"><img src="'+esc(club?.logo||"")+'" alt=""><button type="button" disabled>'+esc(w.winner)+'<small style="display:block;color:#91a7cf;font-size:10px;margin-top:4px">'+esc(w.season||"Season 1")+'</small></button></div>';
+  }).join("")+'</div>';
+ });
+ document.querySelectorAll("[data-player]").forEach(b=>b.addEventListener("click",()=>{const p=findPlayer(b.dataset.player);if(p)openProfile(p);else alert("No se encontró a ese jugador en las plantillas públicas.")}));
+}
+function renderTopWinners(tab){
+ const root=$("winnersContent");
+ if(tab==="teams"){
+  const counts=new Map();
+  awardNames.slice(0,3).forEach(n=>(PALMARES[n]||[]).forEach(w=>counts.set(w.winner,(counts.get(w.winner)||0)+1)));
+  const rows=[...counts.entries()].sort((a,b)=>b[1]-a[1]);
+  root.innerHTML=rows.length?rows.map(([name,count])=>{const c=data.clubs.find(x=>x.name.toLowerCase()===name.toLowerCase());return '<div class="winner-team"><img src="'+esc(c?.logo||"")+'" alt=""><strong>'+esc(name)+'</strong><b class="winner-person-value">'+count+'</b></div>'}).join(""):'<div class="winners-empty">Los equipos aparecerán aquí cuando se registren los primeros campeones oficiales.</div>';
+ }else{
+  const counts=new Map();
+  awardNames.slice(3).forEach(n=>(PALMARES[n]||[]).forEach(w=>counts.set(w.winner,(counts.get(w.winner)||0)+1)));
+  const rows=[...counts.entries()].sort((a,b)=>b[1]-a[1]);
+  root.innerHTML=rows.length?rows.map(([name,count])=>{const p=findPlayer(name);return '<button class="winner-person" type="button" data-top-player="'+esc(name)+'"><img class="winner-avatar" src="" alt=""><span class="winner-person-name">'+esc(name)+'<small class="winner-person-meta">Premios individuales</small></span><b class="winner-person-value">'+count+'</b></button>'}).join(""):'<div class="winners-empty">Los jugadores aparecerán aquí cuando se registren los primeros premios individuales oficiales.</div>';
+  root.querySelectorAll("[data-top-player]").forEach(b=>{const p=findPlayer(b.dataset.topPlayer);b.addEventListener("click",()=>p&&openProfile(p));if(p)avatarFor(p).then(url=>{if(url&&b.isConnected)b.querySelector("img").src=url})});
+ }
+}
+async function openProfile(p){
+ const club=clubFor(p.clubId??p.club_id),name=discordName(p),current=club?.name||"Sin club";
+ const goals=Number(p.goals??p.season1_goals??0)||0,assists=Number(p.assists??p.season1_assists??0)||0;
+ const history=Array.isArray(p.clubHistory||p.club_history)?(p.clubHistory||p.club_history):[];
+ const historyRows=history.length?history.map(h=>{const c=clubFor(h.clubId??h.club_id);return '<tr><td>'+esc(h.season||"Season 1")+'</td><td><span class="profile-history-club"><img src="'+esc(c?.logo||"")+'" alt="">'+esc(h.clubName||h.club_name||c?.name||"Club")+'</span></td><td>'+(Number(h.goals)||0)+'</td><td>'+(Number(h.assists)||0)+'</td></tr>'}).join(""):'<tr><td colspan="4">Sin historial registrado</td></tr>';
+ const did=p.discordId||p.discord_id||"",duser=p.discordUsername||p.discord_username||"",rid=p.robloxId||p.roblox_id||"",ruser=robloxName(p);
+ const dlink=did?"https://discord.com/users/"+encodeURIComponent(did):"",rlink=rid?"https://www.roblox.com/users/"+encodeURIComponent(rid)+"/profile":"";
+ $("profileContent").innerHTML='<button class="profile-close" id="closeProfile" aria-label="Cerrar">×</button><div class="profile-head"><img class="profile-avatar" id="profileAvatar" alt=""><div class="profile-identity"><h2>'+esc(name)+'</h2><div class="profile-role">'+esc(role(p))+'</div><div class="profile-clubline"><img src="'+esc(club?.logo||"")+'" alt=""><span>'+esc(current)+'</span></div></div></div><div class="profile-section"><div class="profile-current"><span class="profile-current-label">Club actual</span><span class="profile-club-badge"><img src="'+esc(club?.logo||"")+'" alt="">'+esc(current)+'</span></div></div><div class="profile-section"><div class="profile-section-title">ESTADÍSTICAS</div><div class="profile-stats"><div class="profile-stat"><strong>'+goals+'</strong><span>GOLES EN TOTAL</span></div><div class="profile-stat"><strong>'+Number(p.season1_goals||0)+'</strong><span>GOLES SEASON 1</span></div><div class="profile-stat"><strong>'+assists+'</strong><span>ASISTENCIAS EN TOTAL</span></div></div></div><div class="profile-section"><div class="profile-section-title">TRAYECTORIA</div><table class="profile-history-table"><thead><tr><th>TEMPORADA</th><th>CLUB</th><th>G</th><th>A</th></tr></thead><tbody>'+historyRows+'</tbody></table></div><div class="profile-section"><div class="profile-section-title">DISCORD</div><div class="profile-account"><span class="profile-account-label">Apodo</span><span class="profile-account-value">'+safeLink(dlink,esc(name))+'</span><span class="profile-account-label">Usuario</span><span class="profile-account-value">'+esc(duser||name)+'</span></div></div><div class="profile-section" style="border-bottom:0"><div class="profile-section-title">ROBLOX</div><div class="profile-account"><span class="profile-account-label">Usuario</span><span class="profile-account-value">'+safeLink(rlink,esc(ruser||"—"))+'</span><span class="profile-account-label">ID</span><span class="profile-account-value">'+esc(rid||"—")+'</span></div></div>';
+ $("profileModal").classList.add("open");$("profileModal").setAttribute("aria-hidden","false");$("closeProfile").onclick=closeProfile;
+ const url=await avatarFor(p);if(url&&$("profileModal").classList.contains("open"))$("profileAvatar").src=url;
+}
+function closeProfile(){$("profileModal").classList.remove("open");$("profileModal").setAttribute("aria-hidden","true")}
+$("profileModal").addEventListener("click",e=>{if(e.target===$("profileModal"))closeProfile()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProfile()});
+document.querySelectorAll(".winners-tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".winners-tabs button").forEach(x=>x.classList.toggle("active",x===b));renderTopWinners(b.dataset.tab)}));
+async function loadSquads(){
+ try{
+  const {data:result,error}=await supabase.functions.invoke("gtfl-panel",{body:{action:"public_squadsheets"}});
+  if(error)throw error;
+  if(!result||!Array.isArray(result.clubs))throw new Error("No se pudieron cargar las plantillas.");
+  data.clubs=result.clubs;data.players=Array.isArray(result.players)?result.players:[];
+  renderAwardWinners();renderTopWinners("teams");
+ }catch(error){console.error("Palmarés GTFL:",error);$("winnersContent").innerHTML='<div class="winners-empty">No se pudieron cargar los perfiles de jugadores. Los ganadores registrados seguirán apareciendo cuando se restablezca la conexión.</div>'}
+}
+loadSquads();
 </script>
 </body>
 </html>
