@@ -50,7 +50,7 @@ body{min-height:100vh;background:#07122e;color:#edf2ff;font-family:Arial,Helveti
 .team-player{width:34px;height:34px;padding:0;border:0;background:#263d75;cursor:pointer}
 .team-player img{width:100%;height:100%;object-fit:cover}
 .team-player:hover{outline:2px solid #78aaff}
-.totals{margin-top:55px}
+.legacy{margin-top:58px}.legacy h2{margin-bottom:12px;color:#e5edff;font-size:46px;font-weight:800;letter-spacing:-1.5px}.legacy-intro{margin-bottom:20px;color:#aab9d7;font-size:15px;line-height:1.7}.legacy-seasons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.legacy-season{padding:12px 18px;border:1px solid #263d75;background:transparent;color:#d4def3;font-size:14px;font-weight:700;cursor:pointer}.legacy-season.active,.legacy-season:hover{border-color:#78aaff;background:#172b59;color:#fff}.legacy-content{padding-top:2px}.legacy-group{margin:22px 0}.legacy-group h3{margin-bottom:12px;color:#edf2ff;font-size:23px}.legacy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.legacy-entry{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #263d75;background:#10204a}.legacy-entry img{width:42px;height:48px;object-fit:contain}.legacy-entry strong{display:block;color:#edf2ff;font-size:14px}.legacy-entry span{display:block;margin-top:4px;color:#aab9d7;font-size:13px}@media(max-width:800px){.legacy-grid{grid-template-columns:1fr}.legacy h2{font-size:39px}}.totals{margin-top:55px}
 .totals h2{margin-bottom:18px;color:#e5edff;font-size:46px;font-weight:800;letter-spacing:-1.5px}
 .tabs,.category-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:9px}
 .tab{min-height:46px;padding:0 17px;border:1px solid #263d75;background:transparent;color:#d4def3;font-size:14px;font-weight:700;cursor:pointer}
@@ -105,6 +105,7 @@ body{min-height:100vh;background:#07122e;color:#edf2ff;font-family:Arial,Helveti
 <div class="award-column"><h2>Premios de Equipo</h2><div class="award-stack" id="teamAwards"></div></div>
 <div class="award-column"><h2>Premios de Jugador</h2><div class="award-stack" id="playerAwards"></div></div>
 </section>
+<section class="legacy" id="legado"><h2>Legado</h2><p class="legacy-intro">El historial de campeones y galardonados de cada temporada de la Glory Touch Football League.</p><div class="legacy-seasons" id="legacySeasons"></div><div class="legacy-content" id="legacyContent"><div class="empty">El legado se irá construyendo al cerrar cada temporada y registrar oficialmente sus campeones y premios.</div></div></section>
 <section class="totals" id="totales"><h2>Totales</h2><div class="tabs"><button class="tab active" data-kind="players">Jugadores</button><button class="tab" data-kind="teams">Clubes</button></div><div class="category-tabs" id="categoryTabs"></div><div class="ranking-caption" id="rankingCaption">Totales</div><div class="ranking-list" id="rankingList"></div></section>
 </main>
 <div class="profile-modal" id="profileModal" aria-hidden="true"><div class="profile" id="profileContent"></div></div>
@@ -117,17 +118,17 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const data={clubs:[],players:[]};
 const avatarCache=new Map();
 const PALMARES={
- "Copa GTFL":[{season:"Season 1",winner:"Real Zaragoza"}],
- "Copa Devils":[{season:"Season 1",winner:"Real Zaragoza"}],
- "Recopa GTFL":[{season:"Season 1",winner:"Real Zaragoza"}],
- "Balón de Oro":[{season:"Season 1",winner:"alexisan1"}],
- "Bota de Oro":[{season:"Season 1",winner:"alexisan1"}],
- "Golden Boy":[{season:"Season 1",winner:"alexisan1"}],
- "Guante de Oro":[{season:"Season 1",winner:"alexisan1"}],
- "Máximo Asistidor":[{season:"Season 1",winner:"alexisan1"}],
- "Mejor Defensa":[{season:"Season 1",winner:"alexisan1"}],
- "Mejor Manager":[{season:"Season 1",winner:"Hugoo",discord:"@Tortitasconfresa"}],
- "Premio Puskás":[{season:"Season 1",winner:"alexisan1"}]
+ "Copa GTFL":[],
+ "Copa Devils":[],
+ "Recopa GTFL":[],
+ "Balón de Oro":[],
+ "Bota de Oro":[],
+ "Golden Boy":[],
+ "Guante de Oro":[],
+ "Máximo Asistidor":[],
+ "Mejor Defensa":[],
+ "Mejor Manager":[],
+ "Premio Puskás":[]
 };
 const TEAM_AWARDS=[
  {name:"Copa GTFL",logo:"copagtfl.png"},
@@ -168,6 +169,25 @@ async function avatarFor(p){
 }
 function clubByName(name){return data.clubs.find(c=>String(c.name).toLowerCase()===String(name).toLowerCase())}
 function winnersFor(name){return PALMARES[name]||[]}
+function renderLegacy(season){
+ const seasons=[...new Set(Object.values(PALMARES).flat().map(w=>w.season).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ $("legacySeasons").innerHTML=seasons.map(x=>'<button type="button" class="legacy-season '+(x===season?"active":"")+'" data-legacy-season="'+esc(x)+'">'+esc(x)+'</button>').join("");
+ $("legacySeasons").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>renderLegacy(b.dataset.legacySeason)));
+ if(!season||!seasons.includes(season)){
+  $("legacyContent").innerHTML='<div class="empty">Todavía no hay temporadas cerradas. Al finalizar la Season 1, sus campeones y premios quedarán guardados aquí; cuando empiece la Season 2, podrás consultar ambas temporadas por separado.</div>';
+  return;
+ }
+ const groups=[["Títulos colectivos",TEAM_AWARDS],["Premios individuales",PLAYER_AWARDS]];
+ $("legacyContent").innerHTML=groups.map(([label,awards])=>{
+  const entries=awards.flatMap(a=>(winnersFor(a.name)||[]).filter(w=>w.season===season).map(w=>{
+   const p=PLAYER_AWARDS.includes(a)?resolvePlayer(w.winner,w.discord):null;
+   const winner=p?discordName(p):w.winner;
+   return '<div class="legacy-entry"><img src="'+esc(a.logo)+'" alt=""><div><strong>'+esc(a.name)+'</strong><span>'+esc(winner)+'</span></div></div>';
+  }));
+  return entries.length?'<section class="legacy-group"><h3>'+label+'</h3><div class="legacy-grid">'+entries.join("")+'</div></section>':"";
+ }).join("")||'<div class="empty">No hay ganadores registrados para '+esc(season)+'.</div>';
+}
+
 function playerCard(w,award){
  const p=findPlayer(w.winner,w.discord);
  const title=p?discordName(p):w.winner;
@@ -278,8 +298,8 @@ async function loadSquads(){
   if(error)throw error;
   if(!result||!Array.isArray(result.clubs)||!Array.isArray(result.players))throw new Error("La función pública no ha devuelto las plantillas completas.");
   data.clubs=result.clubs;data.players=result.players;
-  renderAwards();renderTabs();renderRanking();
- }catch(error){console.error("Palmarés GTFL:",error);renderAwards();renderTabs();renderRanking();$("rankingList").innerHTML='<div class="empty">No se pudieron cargar los datos de las plantillas públicas.</div>'}
+  renderAwards();renderTabs();renderRanking();renderLegacy();
+ }catch(error){console.error("Palmarés GTFL:",error);renderAwards();renderTabs();renderRanking();renderLegacy();$("rankingList").innerHTML='<div class="empty">No se pudieron cargar los datos de las plantillas públicas.</div>'}
 }
 loadSquads();
 </script>
