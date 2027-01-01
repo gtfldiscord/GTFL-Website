@@ -189,29 +189,57 @@ function renderAwards(){
 }
 let currentKind="players",currentCategory="all";
 const categories={players:[["gold","Balones de Oro"],["individual","Individuales"],["all","Totales"]],teams:[["league","Ligas Totales"],["cups","Copas Totales"],["international","Torneos Internacionales"],["all","Totales"]]};
+function norm(v){return String(v??"").trim().replace(/^@/,"").toLowerCase().replace(/[\\s._-]+/g,"")}
+function playerAliases(p){
+ return [p.id,p.discord_id,p.discordId,p.discord_username,p.discordUsername,p.discord_name,p.discordName,p.name,p.roblox_username,p.robloxUsername,p.roblox_name,p.robloxName,p.roblox_display_name,p.robloxDisplayName].filter(v=>v!==undefined&&v!==null&&String(v).trim()!=="").map(norm);
+}
+function resolvePlayer(winner,discord){
+ const a=norm(winner),b=norm(discord);
+ return data.players.find(p=>{const aliases=playerAliases(p);return aliases.includes(a)||(b&&aliases.includes(b))})||null;
+}
 function categoryAwardNames(kind,cat){
  if(kind==="players"){
   if(cat==="gold")return ["Balón de Oro"];
   if(cat==="individual")return PLAYER_AWARDS.map(a=>a.name);
   return PLAYER_AWARDS.map(a=>a.name);
  }
- if(cat==="league")return [];
- if(cat==="cups")return TEAM_AWARDS.map(a=>a.name);
+ if(cat==="league")return ["Copa GTFL"];
+ if(cat==="cups")return ["Copa Devils","Recopa GTFL"];
  if(cat==="international")return [];
  return TEAM_AWARDS.map(a=>a.name);
 }
+function playerKey(p,w){
+ return p?String(p.id??p.discord_id??p.discordId??discordName(p)):norm(w.winner);
+}
 function renderRanking(){
  const names=categoryAwardNames(currentKind,currentCategory),counts=new Map();
- names.forEach(n=>winnersFor(n).forEach(w=>{const key=w.winner;counts.set(key,(counts.get(key)||0)+1)}));
- const rows=[...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ names.forEach(n=>winnersFor(n).forEach(w=>{
+  if(currentKind==="players"){
+   const p=resolvePlayer(w.winner,w.discord),key=playerKey(p,w);
+   const item=counts.get(key)||{count:0,player:p,name:p?discordName(p):w.winner};
+   item.count++;if(!item.player&&p)item.player=p;counts.set(key,item);
+  }else{
+   const c=clubByName(w.winner),key=String(c?.id??norm(w.winner));
+   const item=counts.get(key)||{count:0,club:c,name:c?.name||w.winner};
+   item.count++;if(!item.club&&c)item.club=c;counts.set(key,item);
+  }
+ }));
+ const rows=[...counts.entries()].map(([key,v])=>({key,...v})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
  $("rankingCaption").textContent=categories[currentKind].find(x=>x[0]===currentCategory)?.[1]||"Totales";
  if(!rows.length){$("rankingList").innerHTML='<div class="empty">Los ganadores aparecerán aquí cuando se registren los premios oficiales.</div>';return}
- $("rankingList").innerHTML=rows.map(([name,count],i)=>{
-  if(currentKind==="teams"){const c=clubByName(name);return '<div class="rank-row"><span class="rank-number">'+(i+1)+'</span><img class="rank-avatar" src="'+esc(c?.logo||"")+'" alt=""><span class="rank-name">'+esc(name)+'</span><b class="rank-count">'+count+'</b></div>'}
-  const p=findPlayer(name),key=p?(p.id||p.discord_id||discordName(p)):"";
-  return '<button class="rank-row" type="button" data-rank-player="'+esc(key)+'"><span class="rank-number">'+(i+1)+'</span><img class="rank-avatar" data-rank-avatar="'+esc(key)+'" alt=""><span class="rank-name">'+esc(p?discordName(p):name)+'</span><b class="rank-count">'+count+'</b></button>';
+ $("rankingList").innerHTML=rows.map((r,i)=>{
+  if(currentKind==="teams")return '<button class="rank-row" type="button" data-rank-club="'+esc(r.key)+'"><span class="rank-number">'+(i+1)+'</span><img class="rank-avatar" src="'+esc(r.club?.logo||"")+'" alt=""><span class="rank-name">'+esc(r.name)+'</span><b class="rank-count">'+r.count+'</b></button>';
+  return '<button class="rank-row" type="button" data-rank-player="'+esc(r.key)+'"><span class="rank-number">'+(i+1)+'</span><img class="rank-avatar" data-rank-avatar="'+esc(r.key)+'" alt=""><span class="rank-name">'+esc(r.name)+'</span><b class="rank-count">'+r.count+'</b></button>';
  }).join("");
- $("rankingList").querySelectorAll("[data-rank-player]").forEach(b=>{const p=data.players.find(x=>String(x.id||x.discord_id||discordName(x))===b.dataset.rankPlayer);b.addEventListener("click",()=>p&&openProfile(p));if(p)avatarFor(p).then(url=>{const img=b.querySelector("img");if(url&&img?.isConnected)img.src=url})});
+ $("rankingList").querySelectorAll("[data-rank-player]").forEach(b=>{
+  const p=data.players.find(x=>String(x.id??x.discord_id??x.discordId??discordName(x))===b.dataset.rankPlayer);
+  b.addEventListener("click",()=>p&&openProfile(p));
+  if(p)avatarFor(p).then(url=>{const img=b.querySelector("img");if(url&&img?.isConnected)img.src=url});
+ });
+ $("rankingList").querySelectorAll("[data-rank-club]").forEach(b=>{
+  const c=data.clubs.find(x=>String(x.id)===b.dataset.rankClub)||clubByName(b.querySelector(".rank-name")?.textContent);
+  b.addEventListener("click",()=>c&&openClubProfile(c));
+ });
 }
 function renderTabs(){
  $("categoryTabs").innerHTML=categories[currentKind].map(([key,label])=>'<button class="tab '+(currentCategory===key?"active":"")+'" data-category="'+key+'">'+label+'</button>').join("");
@@ -228,6 +256,15 @@ function openProfile(p){
  $("profileContent").innerHTML='<button class="profile-close" id="closeProfile" aria-label="Cerrar">×</button><div class="profile-head"><img class="profile-avatar" id="profileAvatar" alt=""><div><h2>'+esc(name)+'</h2><div class="profile-count">'+total+' '+(total===1?"título":"títulos")+'</div></div></div><div class="profile-body"><section class="profile-group"><h3>Títulos individuales · '+individual.length+'</h3>'+indHtml+'</section><section class="profile-group"><h3>Títulos colectivos · '+collective.length+'</h3>'+teamHtml+'</section></div>';
  $("profileModal").classList.add("open");$("profileModal").setAttribute("aria-hidden","false");$("closeProfile").onclick=closeProfile;
  avatarFor(p).then(url=>{if(url&&$("profileModal").classList.contains("open"))$("profileAvatar").src=url});
+}
+function openClubProfile(c){
+ const titles=TEAM_AWARDS.flatMap(a=>winnersFor(a.name).filter(w=>String(w.winner).toLowerCase()===String(c.name).toLowerCase()).map(w=>({name:a.name,logo:a.logo,season:w.season||"Season 1"})));
+ const members=data.players.filter(p=>String(p.clubId??p.club_id)===String(c.id));
+ const titleHtml=titles.length?titles.map(t=>'<div class="profile-title"><img src="'+esc(t.logo)+'" alt=""><div><strong>'+esc(t.name)+'</strong><span>'+esc(t.season)+'</span></div></div>').join(""):'<div class="empty">Todavía no tiene títulos registrados.</div>';
+ const memberHtml=members.length?members.map(p=>'<button class="rank-row" type="button" data-club-member="'+esc(p.id??p.discord_id??discordName(p))+'"><img class="rank-avatar" data-club-avatar="'+esc(p.id??p.discord_id??discordName(p))+'" alt=""><span class="rank-name">'+esc(discordName(p))+'</span></button>').join(""):'<div class="empty">No hay jugadores en la plantilla pública.</div>';
+ $("profileContent").innerHTML='<button class="profile-close" id="closeProfile" aria-label="Cerrar">×</button><div class="profile-head"><img class="profile-avatar" src="'+esc(c.logo||"")+'" alt=""><div><h2>'+esc(c.name)+'</h2><div class="profile-count">'+titles.length+' '+(titles.length===1?"título":"títulos")+'</div></div></div><div class="profile-body"><section class="profile-group"><h3>Títulos colectivos · '+titles.length+'</h3>'+titleHtml+'</section><section class="profile-group"><h3>Plantilla · '+members.length+'</h3>'+memberHtml+'</section></div>';
+ $("profileModal").classList.add("open");$("profileModal").setAttribute("aria-hidden","false");$("closeProfile").onclick=closeProfile;
+ $("profileContent").querySelectorAll("[data-club-member]").forEach(b=>{const p=data.players.find(x=>String(x.id??x.discord_id??discordName(x))===b.dataset.clubMember);b.addEventListener("click",()=>p&&openProfile(p));if(p)avatarFor(p).then(url=>{const img=b.querySelector("img");if(url&&img?.isConnected)img.src=url})});
 }
 function closeProfile(){$("profileModal").classList.remove("open");$("profileModal").setAttribute("aria-hidden","true")}
 $("profileModal").addEventListener("click",e=>{if(e.target===$("profileModal"))closeProfile()});
