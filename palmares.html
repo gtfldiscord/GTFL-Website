@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTFL | Palmarés</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#e8efff;background:#07122e}
+.main-header{width:100%;min-height:75px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:25px;background:#050d22;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
+.brand img{width:55px;height:55px;object-fit:contain}
+.brand-text{display:flex;flex-direction:column;gap:3px}
+.brand-text strong{color:#fff;font-size:15px;font-weight:800;letter-spacing:1.2px}
+.brand-text span{color:#8fa4ca;font-size:9px;font-weight:700;letter-spacing:2px}
+.main-nav{display:flex;align-items:center;justify-content:center;gap:25px}
+.main-nav a{position:relative;padding:28px 0;color:#aab9d7;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;transition:.2s;white-space:nowrap}
+.main-nav a:hover,.main-nav a.active{color:#fff}
+.main-nav a.active:after{content:"";position:absolute;bottom:17px;left:0;width:100%;height:3px;background:#5798ff}
+.discord-button{padding:12px 18px;border:1px solid #477fd5;border-radius:5px;background:rgba(67,132,230,.12);color:#fff;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;white-space:nowrap;transition:.2s}
+.discord-button:hover{background:#2869c5}
+.page-container{max-width:1470px;margin:auto;padding:65px 55px 90px}
+.content-header{margin-bottom:42px}
+.small-title{margin-bottom:12px;color:#70aaff;font-size:11px;font-weight:700;letter-spacing:3px}
+.content-header h1{margin-bottom:12px;color:#e5edff;font-size:clamp(45px,6vw,76px);font-weight:800;letter-spacing:-2px}
+.content-header p{max-width:700px;color:#aab9d7;font-size:16px;line-height:1.8}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.total-card{padding:21px 23px;border:1px solid #263963;background:rgba(12,26,57,.72);border-radius:5px}
+.total-card span{display:block;color:#8fa4ca;font-size:10px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}
+.total-card strong{display:block;margin-top:9px;color:#f1f5ff;font-size:30px;font-weight:800}
+.legacy{margin-bottom:38px;border:1px solid #263963;border-radius:5px;background:rgba(8,20,45,.65);overflow:hidden}
+.legacy summary{display:flex;align-items:center;padding:19px 22px;cursor:pointer;list-style:none;color:#edf3ff;font-size:16px;font-weight:800}
+.legacy summary::-webkit-details-marker{display:none}
+.legacy summary:after{content:"▾";margin-left:auto;color:#dce7ff;font-size:15px;transition:transform .2s}
+.legacy[open] summary:after{transform:rotate(180deg)}
+.legacy-content{padding:0 22px 20px;color:#aab9d7;font-size:13px;line-height:1.8}
+.section-title{display:flex;align-items:center;gap:14px;margin:40px 0 18px}
+.section-title h2{color:#edf3ff;font-size:25px;font-weight:800;letter-spacing:-.5px}
+.section-title:after{content:"";height:1px;flex:1;background:#263963}
+.subheading{margin:25px 0 12px;color:#70aaff;font-size:11px;font-weight:700;letter-spacing:2px}
+.award-list{border-top:1px solid #263963}
+.award{border-bottom:1px solid #263963}
+.award summary{display:flex;align-items:center;gap:18px;padding:18px 12px;cursor:pointer;list-style:none;min-height:92px}
+.award summary::-webkit-details-marker{display:none}
+.award summary:after{content:"▾";margin-left:auto;color:#dce7ff;font-size:15px;transition:transform .2s}
+.award[open] summary:after{transform:rotate(180deg)}
+.award-logo{width:66px;height:66px;flex:0 0 66px;object-fit:contain}
+.award-name{color:#edf3ff;font-size:19px;font-weight:800;letter-spacing:-.3px}
+.award-kicker{display:block;margin-bottom:5px;color:#8fa4ca;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.award[open] .award-name{color:#70aaff}
+.award-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:25px;align-items:center;padding:4px 14px 22px 96px}
+.award-description{color:#aab9d7;font-size:13px;line-height:1.8}
+.winner-empty{padding:14px;border:1px solid rgba(87,152,255,.2);border-radius:4px;background:rgba(40,105,197,.08);color:#aab9d7;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px}
+.winner-empty strong{display:block;margin-bottom:5px;color:#edf3ff;font-size:13px}
+.winners-panel{border:1px solid #263963;border-radius:5px;overflow:hidden}
+.winners-tabs{display:flex;border-bottom:1px solid #263963}
+.winners-tabs button{flex:1;padding:15px;border:0;background:transparent;color:#aab9d7;font-size:12px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.winners-tabs button.active{background:rgba(68,132,230,.14);color:#fff;box-shadow:inset 0 -2px #5798ff}
+.winners-empty{padding:25px;color:#aab9d7;text-align:center;font-size:13px;line-height:1.7}
+.footer{max-width:1470px;margin:auto;padding:25px 30px 45px;border-top:1px solid #263963;color:#8192b5;text-align:center;font-size:10px;letter-spacing:2px}
+@media(max-width:1050px){.main-header{flex-wrap:wrap;padding:12px 25px}.main-nav{order:3;width:100%;flex-wrap:wrap;gap:18px}.main-nav a{padding:12px 0}.main-nav a.active:after{bottom:4px}}
+@media(max-width:750px){.page-container{padding:40px 25px 60px}.content-header h1{font-size:48px}.award-body{grid-template-columns:1fr;padding-left:14px}.totals{grid-template-columns:1fr}.section-title h2{font-size:21px}}
+@media(max-width:500px){.main-header{padding:12px 18px}.main-nav{gap:12px}.main-nav a{font-size:9px}.discord-button{padding:10px 12px;font-size:9px}.page-container{padding:35px 18px 50px}.content-header h1{font-size:38px}.content-header p{font-size:14px}.award summary{gap:12px}.award-logo{width:55px;height:55px;flex-basis:55px}.award-name{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="main-header">
+<a href="index.html" class="brand"><img src="logo-transparente.png" alt="GTFL"><div class="brand-text"><strong>GLORY TOUCH</strong><span>FOOTBALL LEAGUE</span></div></a>
+<nav class="main-nav">
+<a href="index.html">INICIO</a><a href="noticias.html">NOTICIAS</a><a href="liga.html">LIGA</a><a href="squadsheets.html">SQUADSHEETS</a><a href="palmares.html" class="active">PALMARÉS</a><a href="reglamento.html">REGLAMENTO</a>
+</nav>
+<a href="https://discord.gg/dz94xTadxc" class="discord-button" target="_blank" rel="noopener">NUESTRO DISCORD</a>
+</header>
+<main class="page-container">
+<div class="content-header">
+<div class="small-title">HISTORIA OFICIAL</div>
+<h1>Palmarés</h1>
+<p>Cada campeón, cada figura, cada temporada que construye la historia de la Glory Touch Football League.</p>
+</div>
+<section class="totals" aria-label="Totales del palmarés">
+<div class="total-card"><span>Temporadas</span><strong>1</strong></div>
+<div class="total-card"><span>Títulos colectivos</span><strong>3</strong></div>
+<div class="total-card"><span>Premios individuales</span><strong>8</strong></div>
+</section>
+<details class="legacy">
+<summary>Legado</summary>
+<div class="legacy-content">Historial de campeones y galardonados de la GTFL. La Season 1 continúa en curso; sus ganadores se incorporarán al cerrar la temporada. Las temporadas anteriores permanecerán disponibles desde este apartado.</div>
+</details>
+<div class="section-title"><h2>Títulos colectivos</h2></div>
+<div class="subheading">COMPETICIONES OFICIALES</div>
+<div class="award-list">
+<details class="award"><summary><img class="award-logo" src="copagtfl.png" alt="Copa GTFL"><span><span class="award-kicker">TÍTULO COLECTIVO</span><span class="award-name">Copa GTFL</span></span></summary><div class="award-body"><p class="award-description">Campeón de la competición principal de la Glory Touch Football League.</p><div class="winner-empty"><strong>Season 1</strong>Campeón pendiente</div></div></details>
+<details class="award"><summary><img class="award-logo" src="copadevils.png" alt="Copa Devils"><span><span class="award-kicker">TÍTULO COLECTIVO</span><span class="award-name">Copa Devils</span></span></summary><div class="award-body"><p class="award-description">Campeón de la competición eliminatoria de la GTFL.</p><div class="winner-empty"><strong>Season 1</strong>Campeón pendiente</div></div></details>
+<details class="award"><summary><img class="award-logo" src="recopagtfl.png" alt="Recopa GTFL"><span><span class="award-kicker">TÍTULO COLECTIVO</span><span class="award-name">Recopa GTFL</span></span></summary><div class="award-body"><p class="award-description">Campeón de la final entre los equipos clasificados para la Recopa GTFL.</p><div class="winner-empty"><strong>Season 1</strong>Campeón pendiente</div></div></details>
+</div>
+<div class="section-title"><h2>Premios individuales</h2></div>
+<div class="subheading">DISTINCIONES OFICIALES</div>
+<div class="award-list">
+<details class="award"><summary><img class="award-logo" src="balond'or.png" alt="Balón de Oro"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Balón de Oro</span></span></summary><div class="award-body"><p class="award-description">Reconocimiento al mejor jugador de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
+<details class="award"><summary><img class="award-logo" src="botadeoro.png" alt="Bota de Oro"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Bota de Oro</span></span></summary><div class="award-body"><p class="award-description">Reconocimiento al máximo goleador de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
+<details class="award"><summary><img class="award-logo" src="goldenboy.png" alt="Golden Boy"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Golden Boy</span></span></summary><div class="award-body"><p class="award-description">Distinción al mejor jugador joven de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
+<details class="award"><summary><img class="award-logo" src="guantedeoro.png" alt="Guante de Oro"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Guante de Oro</span></span></summary><div class="award-body"><p class="award-description">Reconocimiento al mejor portero de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
+<details class="award"><summary><img class="award-logo" src="maximoasistidor.png" alt="Máximo Asistidor"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Máximo Asistidor</span></span></summary><div class="award-body"><p class="award-description">Reconocimiento al jugador con más asistencias.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
+<details class="award"><summary><img class="award-logo" src="mejordefensa.png" alt="Mejor Defensa"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Mejor Defensa</span></span></summary><div class="award-body"><p class="award-description">Distinción al defensor más destacado de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
+<details class="award"><summary><img class="award-logo" src="mejormanager.png" alt="Mejor Manager"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Mejor Manager</span></span></summary><div class="award-body"><p class="award-description">Reconocimiento al manager más destacado de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
+<details class="award"><summary><img class="award-logo" src="puskas.png" alt="Premio Puskás"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Premio Puskás</span></span></summary><div class="award-body"><p class="award-description">Premio al mejor gol de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
+</div>
+<div class="section-title"><h2>Máximos ganadores</h2></div>
+<div class="winners-panel">
+<div class="winners-tabs"><button type="button" class="active" data-tab="teams">EQUIPOS</button><button type="button" data-tab="players">JUGADORES</button></div>
+<div class="winners-empty" id="winnersContent">Los equipos aparecerán aquí cuando se registren los primeros campeones oficiales.</div>
+</div>
+</main>
+<footer class="footer">GLORY TOUCH FOOTBALL LEAGUE · PALMARÉS OFICIAL</footer>
+<script>
+const tabButtons=document.querySelectorAll(".winners-tabs button");
+const winnersContent=document.getElementById("winnersContent");
+tabButtons.forEach(button=>button.addEventListener("click",()=>{
+ tabButtons.forEach(item=>item.classList.toggle("active",item===button));
+ winnersContent.textContent=button.dataset.tab==="teams"
+ ? "Los equipos aparecerán aquí cuando se registren los primeros campeones oficiales."
+ : "Los jugadores aparecerán aquí cuando se registren los primeros premios individuales oficiales.";
+}));
+</script>
+</body>
+</html>
