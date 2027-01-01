@@ -2045,7 +2045,7 @@ function createEventForm(match){
 // DATOS DEL ACTA
 // ======================================
 
-function createReportMetadata(match,goalkeeperIds={},includeAwards=true,includeGoalkeepers=true){
+function createReportMetadata(match,goalkeeperIds={},includeAwards=true,includeGoalkeepers=true,onGoalkeeperChange=null){
   const container=document.createElement("div");
   container.className="metadata-form";
   container.appendChild(text("h3","Datos del acta"));
@@ -2071,27 +2071,9 @@ function createReportMetadata(match,goalkeeperIds={},includeAwards=true,includeG
     homeGK.value=goalkeeperIds.home?String(goalkeeperIds.home):"";
     awayGK.value=goalkeeperIds.away?String(goalkeeperIds.away):"";
 
-    // Sincroniza los porteros elegidos en el acta con la posición POR
-    // del cuadro de alineaciones. No modifica ni guarda la alineación.
-    function syncGoalkeeperToLineup(side,playerId){
-      if(typeof lineupSelections==="undefined")return;
-      const slotKey=(formationRows(formationSelect.value).length-1)+"-0";
-      const selections=lineupSelections[side];
-      const selectedId=playerId?String(playerId):"";
-
-      // Evita que el mismo jugador aparezca dos veces en el once.
-      Object.keys(selections).forEach(key=>{
-        if(key!==slotKey&&String(selections[key]||"")===selectedId&&selectedId){
-          selections[key]="";
-        }
-      });
-
-      selections[slotKey]=selectedId;
-      if(activeLineupSide===side)renderLineup();
-    }
-
-    homeGK.addEventListener("change",()=>syncGoalkeeperToLineup("home",homeGK.value));
-    awayGK.addEventListener("change",()=>syncGoalkeeperToLineup("away",awayGK.value));
+    // El cuadro de alineaciones recibe el portero elegido en el acta.
+    homeGK.addEventListener("change",()=>onGoalkeeperChange?.("home",homeGK.value));
+    awayGK.addEventListener("change",()=>onGoalkeeperChange?.("away",awayGK.value));
 
     addField(container,"Portero · "+match.home_name,homeGK);
     addField(container,"Portero · "+match.away_name,awayGK);
@@ -2397,7 +2379,27 @@ function renderMatches(){
                 formContainer.replaceChildren();
 
                 const eventForm=createEventForm(match);
-                const metadataForm=createReportMetadata(match,{home:lineupSelections.home[(formationRows(formationSelect.value).length-1)+'-0'],away:lineupSelections.away[(formationRows(formationSelect.value).length-1)+'-0']});
+                const metadataForm=createReportMetadata(
+                    match,
+                    {
+                        home:lineupSelections.home[(formationRows(formationSelect.value).length-1)+"-0"],
+                        away:lineupSelections.away[(formationRows(formationSelect.value).length-1)+"-0"]
+                    },
+                    true,
+                    true,
+                    (side,playerId)=>{
+                        const slotKey=(formationRows(formationSelect.value).length-1)+"-0";
+                        const selections=lineupSelections[side];
+                        const selectedId=playerId?String(playerId):"";
+                        Object.keys(selections).forEach(key=>{
+                            if(key!==slotKey&&selectedId&&String(selections[key]||"")===selectedId){
+                                selections[key]="";
+                            }
+                        });
+                        selections[slotKey]=selectedId;
+                        if(activeLineupSide===side)renderLineup();
+                    }
+                );
 
                 const submit=button(
                     "Enviar informe normal",
