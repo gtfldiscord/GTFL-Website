@@ -1627,6 +1627,20 @@ tbody tr:hover {
 .main-header .brand .brand-text{flex:0 0 auto;min-width:max-content}
 
 </style>
+
+<style id="gtfl-brand-size-fix">
+.main-header .brand-text strong,
+.main-header .brand-text .brand-title {
+    font-size: 26px !important;
+    line-height: 1.1 !important;
+}
+@media (max-width: 620px) {
+    .main-header .brand-text strong,
+    .main-header .brand-text .brand-title {
+        font-size: 21px !important;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -3535,16 +3549,3 @@ loadLeague();
 </script>
 </body>
 </html>
-
-
-/* GTFL: texto de marca más grande junto al escudo */
-.main-header .brand-text strong,
-.main-header .brand-text .brand-title {
-    font-size: 23px !important;
-}
-@media (max-width: 620px) {
-    .main-header .brand-text strong,
-    .main-header .brand-text .brand-title {
-        font-size: 19px !important;
-    }
-}
