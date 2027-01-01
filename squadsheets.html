@@ -503,19 +503,19 @@ main{
 
 
 /* Ajuste definitivo del escudo: proporción idéntica en todas las páginas */
-.main-header .brand{height:56px;min-height:56px;align-items:center}
+.main-header .brand{height:56px;min-height:56px;align-items:center;flex:0 0 auto}
 .main-header .brand img{
     display:block!important;
-    width:48px!important;
-    min-width:48px!important;
-    max-width:48px!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:72px!important;
     height:48px!important;
     min-height:48px!important;
     max-height:48px!important;
-    aspect-ratio:1/1;
-    flex:0 0 48px!important;
+    aspect-ratio:auto!important;
+    flex:0 0 auto!important;
     object-fit:contain!important;
-    object-position:center center!important;
+    object-position:center!important;
     transform:none!important;
 }
 .main-header .brand .brand-text{flex:0 0 auto;min-width:max-content}
