@@ -374,6 +374,25 @@ body {
 @media(max-width:1120px){.main-header{height:auto;min-height:76px;padding:10px 4%;flex-wrap:wrap;row-gap:8px}.main-header .main-nav{order:3;flex:1 0 100%;justify-content:center;flex-wrap:wrap;gap:0 clamp(14px,2.4vw,25px);height:auto;min-height:40px}.main-header .main-nav a{height:40px;padding:0}.main-header .main-nav a.active::after{bottom:0}}
 @media(max-width:620px){.main-header{padding:10px 14px;column-gap:10px}.main-header .brand{gap:8px}.main-header .brand img{width:42px;height:42px;flex-basis:42px}.main-header .brand-text strong,.main-header .brand-text .brand-title{font-size:13px}.main-header .brand-text span,.main-header .brand-text .brand-subtitle{font-size:8px;letter-spacing:1.5px}.main-header .discord-button{min-height:34px;padding:0 9px;font-size:9px}.main-header .main-nav{justify-content:flex-start;gap:0 15px}.main-header .main-nav a{height:36px;font-size:10px;letter-spacing:.5px}}
 
+
+/* Ajuste definitivo del escudo: proporción idéntica en todas las páginas */
+.main-header .brand{height:56px;min-height:56px;align-items:center}
+.main-header .brand img{
+    display:block!important;
+    width:48px!important;
+    min-width:48px!important;
+    max-width:48px!important;
+    height:48px!important;
+    min-height:48px!important;
+    max-height:48px!important;
+    aspect-ratio:1/1;
+    flex:0 0 48px!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+    transform:none!important;
+}
+.main-header .brand .brand-text{flex:0 0 auto;min-width:max-content}
+
 </style>
 </head>
 
@@ -382,9 +401,12 @@ body {
 <header class="main-header">
 
     <a href="index.html" class="brand">
-        <img src="logo-transparente.png" alt="GTFL">
-        <span class="brand-text"><strong>GLORY TOUCH</strong><span>FOOTBALL LEAGUE</span></span>
-    </a>
+    <img src="logo-transparente.png" alt="GTFL">
+    <span class="brand-text">
+        <strong>GLORY TOUCH</strong>
+        <span>FOOTBALL LEAGUE</span>
+    </span>
+</a>
 
     <nav class="main-nav">
         <a href="index.html" class="active">INICIO</a>
