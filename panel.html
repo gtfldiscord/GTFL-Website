@@ -2070,9 +2070,32 @@ function createReportMetadata(match,goalkeeperIds={},includeAwards=true,includeG
     awayGK=makeSelect(awayKeepers,"Seleccionar portero visitante");
     homeGK.value=goalkeeperIds.home?String(goalkeeperIds.home):"";
     awayGK.value=goalkeeperIds.away?String(goalkeeperIds.away):"";
+
+    // Sincroniza los porteros elegidos en el acta con la posición POR
+    // del cuadro de alineaciones. No modifica ni guarda la alineación.
+    function syncGoalkeeperToLineup(side,playerId){
+      if(typeof lineupSelections==="undefined")return;
+      const slotKey=(formationRows(formationSelect.value).length-1)+"-0";
+      const selections=lineupSelections[side];
+      const selectedId=playerId?String(playerId):"";
+
+      // Evita que el mismo jugador aparezca dos veces en el once.
+      Object.keys(selections).forEach(key=>{
+        if(key!==slotKey&&String(selections[key]||"")===selectedId&&selectedId){
+          selections[key]="";
+        }
+      });
+
+      selections[slotKey]=selectedId;
+      if(activeLineupSide===side)renderLineup();
+    }
+
+    homeGK.addEventListener("change",()=>syncGoalkeeperToLineup("home",homeGK.value));
+    awayGK.addEventListener("change",()=>syncGoalkeeperToLineup("away",awayGK.value));
+
     addField(container,"Portero · "+match.home_name,homeGK);
     addField(container,"Portero · "+match.away_name,awayGK);
-    container.appendChild(text("small","Si has preparado la alineación, se detecta el jugador colocado en POR. Puedes corregirlo aquí antes de enviar el acta."));
+    container.appendChild(text("small","Los porteros seleccionados aquí se colocan automáticamente en POR en el cuadro de alineaciones de ambos equipos."));
   }
 
   let mvp=null,first=null,second=null,third=null;
