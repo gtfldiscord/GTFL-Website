@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GTFL | Palmarés</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#e8efff;background:#07122e}
+body{min-height:100vh;background:#07122e;color:#edf2ff;font-family:Arial,Helvetica,sans-serif}
 .main-header{width:100%;min-height:75px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:25px;background:#050d22;border-bottom:1px solid rgba(255,255,255,.08)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
 .brand img{width:55px;height:55px;object-fit:contain}
@@ -15,154 +15,100 @@ body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#e8efff;backg
 .brand-text strong{color:#fff;font-size:15px;font-weight:800;letter-spacing:1.2px}
 .brand-text span{color:#8fa4ca;font-size:9px;font-weight:700;letter-spacing:2px}
 .main-nav{display:flex;align-items:center;justify-content:center;gap:25px}
-.main-nav a{position:relative;padding:28px 0;color:#aab9d7;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;transition:.2s;white-space:nowrap}
+.main-nav a{position:relative;padding:28px 0;color:#aab9d7;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;white-space:nowrap}
 .main-nav a:hover,.main-nav a.active{color:#fff}
 .main-nav a.active:after{content:"";position:absolute;bottom:17px;left:0;width:100%;height:3px;background:#5798ff}
-.discord-button{padding:12px 18px;border:1px solid #477fd5;border-radius:5px;background:rgba(67,132,230,.12);color:#fff;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;white-space:nowrap;transition:.2s}
+.discord-button{padding:12px 18px;border:1px solid #477fd5;border-radius:5px;background:rgba(67,132,230,.12);color:#fff;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;white-space:nowrap}
 .discord-button:hover{background:#2869c5}
-.page-container{max-width:1470px;margin:auto;padding:65px 55px 90px}
-.content-header{margin-bottom:42px}
-.small-title{margin-bottom:12px;color:#70aaff;font-size:11px;font-weight:700;letter-spacing:3px}
-.content-header h1{margin-bottom:12px;color:#e5edff;font-size:clamp(45px,6vw,76px);font-weight:800;letter-spacing:-2px}
-.content-header p{max-width:700px;color:#aab9d7;font-size:16px;line-height:1.8}
-.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
-.total-card{padding:21px 23px;border:1px solid #263963;background:rgba(12,26,57,.72);border-radius:5px}
-.total-card span{display:block;color:#8fa4ca;font-size:10px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}
-.total-card strong{display:block;margin-top:9px;color:#f1f5ff;font-size:30px;font-weight:800}
-.legacy{margin-bottom:38px;border:1px solid #263963;border-radius:5px;background:rgba(8,20,45,.65);overflow:hidden}
-.legacy summary{display:flex;align-items:center;padding:19px 22px;cursor:pointer;list-style:none;color:#edf3ff;font-size:16px;font-weight:800}
-.legacy summary::-webkit-details-marker{display:none}
-.legacy summary:after{content:"▾";margin-left:auto;color:#dce7ff;font-size:15px;transition:transform .2s}
-.legacy[open] summary:after{transform:rotate(180deg)}
-.legacy-content{padding:0 22px 20px;color:#aab9d7;font-size:13px;line-height:1.8}
-.section-title{display:flex;align-items:center;gap:14px;margin:40px 0 18px}
-.section-title h2{color:#edf3ff;font-size:25px;font-weight:800;letter-spacing:-.5px}
-.section-title:after{content:"";height:1px;flex:1;background:#263963}
-.subheading{margin:25px 0 12px;color:#70aaff;font-size:11px;font-weight:700;letter-spacing:2px}
-.award-list{border-top:1px solid #263963}
-.award{border-bottom:1px solid #263963}
-.award summary{display:flex;align-items:center;gap:18px;padding:18px 12px;cursor:pointer;list-style:none;min-height:92px}
-.award summary::-webkit-details-marker{display:none}
-.award summary:after{content:"▾";margin-left:auto;color:#dce7ff;font-size:15px;transition:transform .2s}
-.award[open] summary:after{transform:rotate(180deg)}
-.award-logo{width:66px;height:66px;flex:0 0 66px;object-fit:contain}
-.award-name{color:#edf3ff;font-size:19px;font-weight:800;letter-spacing:-.3px}
-.award-kicker{display:block;margin-bottom:5px;color:#8fa4ca;font-size:9px;font-weight:700;letter-spacing:1.5px}
-.award[open] .award-name{color:#70aaff}
-.award-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:25px;align-items:center;padding:4px 14px 22px 96px}
-.award-description{color:#aab9d7;font-size:13px;line-height:1.8}
-.winner-empty{padding:14px;border:1px solid rgba(87,152,255,.2);border-radius:4px;background:rgba(40,105,197,.08);color:#aab9d7;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px}
-.winner-empty strong{display:block;margin-bottom:5px;color:#edf3ff;font-size:13px}
-.winners-panel{border:1px solid #263963;border-radius:5px;overflow:hidden}
-.winners-tabs{display:flex;border-bottom:1px solid #263963}
-.winners-tabs button{flex:1;padding:15px;border:0;background:transparent;color:#aab9d7;font-size:12px;font-weight:800;letter-spacing:1px;cursor:pointer}
-.winners-tabs button.active{background:rgba(68,132,230,.14);color:#fff;box-shadow:inset 0 -2px #5798ff}
-.winners-empty{padding:25px;color:#aab9d7;text-align:center;font-size:13px;line-height:1.7}
-.footer{max-width:1470px;margin:auto;padding:25px 30px 45px;border-top:1px solid #263963;color:#8192b5;text-align:center;font-size:10px;letter-spacing:2px}
-@media(max-width:1050px){.main-header{flex-wrap:wrap;padding:12px 25px}.main-nav{order:3;width:100%;flex-wrap:wrap;gap:18px}.main-nav a{padding:12px 0}.main-nav a.active:after{bottom:4px}}
-@media(max-width:750px){.page-container{padding:40px 25px 60px}.content-header h1{font-size:48px}.award-body{grid-template-columns:1fr;padding-left:14px}.totals{grid-template-columns:1fr}.section-title h2{font-size:21px}}
-@media(max-width:500px){.main-header{padding:12px 18px}.main-nav{gap:12px}.main-nav a{font-size:9px}.discord-button{padding:10px 12px;font-size:9px}.page-container{padding:35px 18px 50px}.content-header h1{font-size:38px}.content-header p{font-size:14px}.award summary{gap:12px}.award-logo{width:55px;height:55px;flex-basis:55px}.award-name{font-size:16px}}
-
-/* FICHA DE JUGADOR · MISMO DISEÑO QUE SQUADSHEETS */
+.page{max-width:1390px;margin:auto;padding:55px 43px 85px}
+.hero-title{margin-bottom:30px}
+.hero-title .eyebrow{margin-bottom:10px;color:#75aaff;font-size:11px;font-weight:700;letter-spacing:3px}
+.hero-title h1{color:#e5edff;font-size:clamp(48px,6vw,76px);line-height:1.04;font-weight:800;letter-spacing:-2px}
+.hero-title p{margin-top:15px;color:#aab9d7;font-size:16px;line-height:1.7}
+.season-heading{margin:28px 0 22px;color:#edf2ff;font-size:42px;font-weight:800;letter-spacing:-1.3px}
+.season-hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:280px;margin-bottom:42px;background:#050d22;overflow:hidden}
+.season-copy{display:flex;flex-direction:column;justify-content:center;padding:45px 55px}
+.season-copy h2{margin-bottom:12px;color:#edf2ff;font-size:36px;font-weight:800}
+.season-copy p{color:#aab9d7;font-size:15px;line-height:1.7}
+.season-image{min-height:280px;background:#101f43;position:relative}
+.season-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.section-heading{margin:38px 0 15px;color:#edf2ff;font-size:26px;font-weight:800;letter-spacing:-.4px}
+.award-columns{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.award-column h2{margin-bottom:12px;color:#edf2ff;font-size:26px;font-weight:800}
+.award-stack{display:flex;flex-direction:column;gap:10px}
+.award-card{display:flex;align-items:center;gap:17px;min-height:82px;padding:12px 16px;border:1px solid #263d75;border-radius:3px;background:#10204a}
+.award-icon{width:48px;height:58px;flex:0 0 48px;object-fit:contain}
+.award-info{min-width:0;flex:1}
+.award-label{display:block;margin-bottom:5px;color:#b5c5e4;font-size:14px;line-height:1.25}
+.award-winner{display:block;color:#f4f7ff;font-size:17px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.award-subline{display:flex;align-items:center;gap:8px;margin-top:8px;color:#edf2ff;font-size:13px;font-weight:700}
+.mini-avatar{width:40px;height:40px;flex:0 0 40px;object-fit:cover;background:#263d75}
+.award-pending{color:#91a7cf;font-size:13px;font-weight:600}
+.winner-click{padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.winner-click:hover .award-winner,.winner-click:hover .award-subline{color:#8bb8ff}
+.team-players{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.team-player{width:34px;height:34px;padding:0;border:0;background:#263d75;cursor:pointer}
+.team-player img{width:100%;height:100%;object-fit:cover}
+.team-player:hover{outline:2px solid #78aaff}
+.totals{margin-top:55px}
+.totals h2{margin-bottom:18px;color:#e5edff;font-size:46px;font-weight:800;letter-spacing:-1.5px}
+.tabs,.category-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:9px}
+.tab{min-height:46px;padding:0 17px;border:1px solid #263d75;background:transparent;color:#d4def3;font-size:14px;font-weight:700;cursor:pointer}
+.tab.active{border-color:#78aaff;background:#172b59;color:#fff;box-shadow:inset 0 0 0 1px #78aaff}
+.category-tabs .tab{min-height:44px}
+.ranking-caption{margin:22px 0 13px;color:#aab9d7;font-size:14px}
+.ranking-list{border-top:1px solid #263d75}
+.rank-row{width:100%;min-height:70px;display:flex;align-items:center;gap:16px;padding:10px 5px;border:0;border-bottom:1px solid #263d75;background:transparent;color:#edf2ff;text-align:left;cursor:pointer}
+.rank-row:hover{background:rgba(120,170,255,.06)}
+.rank-number{width:38px;flex:0 0 38px;color:#aab9d7;font-size:19px;font-weight:800;text-align:center}
+.rank-row:first-child .rank-number{color:#78aaff}
+.rank-avatar{width:46px;height:46px;flex:0 0 46px;object-fit:cover;background:#263d75}
+.rank-name{flex:1;min-width:0;color:#edf2ff;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.rank-count{padding-right:7px;color:#edf2ff;font-size:22px;font-weight:800}
+.rank-row:first-child .rank-count{color:#78aaff;font-size:28px}
+.empty{padding:25px 4px;color:#aab9d7;font-size:14px;line-height:1.7}
+.footer{max-width:1390px;margin:auto;padding:24px 30px 42px;border-top:1px solid #263963;color:#8192b5;text-align:center;font-size:10px;letter-spacing:2px}
 .profile-modal{display:none;position:fixed;inset:0;z-index:1000;padding:18px;overflow-y:auto;align-items:center;justify-content:center;background:rgba(0,0,0,.86)}
 .profile-modal.open{display:flex}
-.profile{position:relative;width:100%;max-width:470px;padding:16px 18px 20px;border:1px solid #304675;border-radius:0;background:#101f43;color:#e8efff;text-align:left;box-shadow:0 16px 55px rgba(0,0,0,.38)}
-.profile-close{position:absolute;top:9px;right:10px;z-index:2;width:30px;height:30px;border:0;background:transparent;color:#fff;font-size:23px;cursor:pointer}
-.profile-head{display:flex;align-items:center;gap:14px;min-height:100px;padding:8px 28px 15px 0;border-bottom:1px solid #304675}
-.profile-avatar{display:block;width:80px;height:80px;flex:0 0 80px;border:1px solid #304675;object-fit:cover;background:#17264f}
-.profile-identity{min-width:0}
-.profile h2{margin:0;color:#fff;font-size:19px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
-.profile-role{margin-top:6px;color:#93c5fd;font-size:12px}
-.profile-clubline{display:flex;align-items:center;gap:8px;margin-top:5px;color:#dce7ff;font-size:12px}
-.profile-clubline img,.profile-club-badge img,.profile-history-club img{width:19px;height:19px;object-fit:contain;flex:0 0 19px}
-.profile-section{padding:13px 0;border-bottom:1px solid #263963}
-.profile-section-title{margin-bottom:9px;color:#93b7ed;font-size:11px;font-weight:700}
-.profile-current{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#dce7ff;font-size:12px}
-.profile-current-label{color:#9eb4da}
-.profile-club-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #304675;background:#14264d;color:#eaf1ff;font-size:11px}
-.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
-.profile-stat{min-width:0;padding:11px 5px 9px;border:1px solid #304675;background:#14264d;text-align:center}
-.profile-stat strong{display:block;color:#78aaff;font-size:22px;line-height:1.15}
-.profile-stat span{display:block;margin-top:5px;color:#c4d2ec;font-size:9px;line-height:1.25}
-.profile-history-table{width:100%;border-collapse:collapse;min-width:0;background:transparent}
-.profile-history-table th{padding:5px 3px 7px;border:0;color:#91a7cf;font-size:9px;text-align:left}
-.profile-history-table td{padding:8px 3px;border-top:1px solid #263963;color:#e4ecfb;font-size:11px;text-align:left}
-.profile-history-club{display:inline-flex;align-items:center;gap:7px;font-weight:700}
-.profile-account{display:grid;grid-template-columns:90px minmax(0,1fr);gap:7px 10px;font-size:11px;line-height:1.4}
-.profile-account-label{color:#9eb4da}
-.profile-account-value{color:#e8efff;text-align:right;overflow-wrap:anywhere}
-.profile-account-value a{color:#8db7ff;text-decoration:none}
-.profile-account-value a:hover{text-decoration:underline}
-.winner-person{width:100%;display:flex;align-items:center;gap:12px;padding:12px 15px;border:0;border-bottom:1px solid #263963;background:transparent;color:#e8efff;text-align:left;cursor:pointer}
-.winner-person:hover{background:rgba(120,170,255,.09)}
-.winner-avatar{width:38px;height:38px;flex:0 0 38px;border:1px solid #304675;background:#172746;object-fit:cover}
-.winner-person-name{flex:1;min-width:0;font-size:13px;font-weight:700;overflow-wrap:anywhere}
-.winner-person-meta{display:block;margin-top:3px;color:#91a7cf;font-size:10px;font-weight:500}
-.winner-person-value{color:#78aaff;font-size:18px;font-weight:900}
-.winner-team{display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid #263963;color:#e8efff}
-.winner-team img{width:38px;height:38px;object-fit:contain}
-.winner-team strong{flex:1;font-size:13px}
-.winner-award-list{display:flex;flex-direction:column;gap:7px}
-.winner-award-entry{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid #263963;background:rgba(12,26,57,.5)}
-.winner-award-entry img{width:35px;height:35px;object-fit:contain}
-.winner-award-entry button{border:0;background:none;color:#edf3ff;text-align:left;font:700 12px Arial;cursor:pointer}
-.winner-award-entry button:hover{color:#78aaff}
-@media(max-width:750px){.award-body{grid-template-columns:1fr}}
-@media(max-width:420px){.profile-modal{padding:8px}.profile{padding:13px 12px 16px}.profile-head{gap:10px}.profile-avatar{width:68px;height:68px;flex-basis:68px}.profile h2{font-size:16px}.profile-stat strong{font-size:19px}.profile-stat span{font-size:8px}.profile-account{grid-template-columns:72px minmax(0,1fr)}}
-
+.profile{position:relative;width:100%;max-width:550px;max-height:92vh;overflow-y:auto;border:1px solid #263d75;background:#10204a;color:#e8efff;box-shadow:0 16px 55px rgba(0,0,0,.45)}
+.profile-head{display:flex;align-items:center;gap:17px;min-height:145px;padding:28px 55px 25px 28px;background:#050d22}
+.profile-avatar{width:104px;height:104px;flex:0 0 104px;object-fit:cover;background:#172b59}
+.profile h2{color:#fff;font-size:25px;font-weight:800;overflow-wrap:anywhere}
+.profile-count{margin-top:8px;color:#d7e3fb;font-size:15px}
+.profile-close{position:absolute;top:10px;right:13px;z-index:2;border:0;background:none;color:#fff;font-size:27px;cursor:pointer}
+.profile-body{padding:22px 28px 28px}
+.profile-group{margin-bottom:25px}
+.profile-group h3{margin-bottom:12px;color:#f0f4ff;font-size:23px;font-weight:800}
+.profile-title{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid #263d75}
+.profile-title img{width:38px;height:38px;flex:0 0 38px;object-fit:contain}
+.profile-title strong{display:block;color:#f0f4ff;font-size:14px}
+.profile-title span{display:block;margin-top:4px;color:#aab9d7;font-size:12px}
+.profile-team-link{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid #263d75}
+.profile-team-link img{width:38px;height:38px;object-fit:contain}
+.profile-team-link strong{font-size:14px}
+@media(max-width:1050px){.main-header{flex-wrap:wrap;padding:12px 25px}.main-nav{order:3;width:100%;flex-wrap:wrap;gap:18px}.main-nav a{padding:12px 0}.main-nav a.active:after{bottom:4px}}
+@media(max-width:800px){.page{padding:40px 24px 60px}.award-columns{grid-template-columns:1fr}.season-hero{grid-template-columns:1fr}.season-image{min-height:210px}.season-copy{padding:35px}.totals h2{font-size:39px}}
+@media(max-width:500px){.main-header{padding:12px 16px}.main-nav{gap:12px}.main-nav a{font-size:9px}.discord-button{padding:10px 12px;font-size:9px}.page{padding:35px 16px 50px}.hero-title h1{font-size:46px}.hero-title p{font-size:14px}.season-heading{font-size:34px}.season-copy{padding:28px 22px}.season-copy h2{font-size:29px}.award-column h2{font-size:23px}.award-card{gap:12px;padding:10px}.award-icon{width:42px;height:50px;flex-basis:42px}.award-winner{font-size:15px}.totals h2{font-size:36px}.tab{padding:0 12px;font-size:12px}.profile-modal{padding:8px}.profile-head{min-height:115px;padding:20px 45px 20px 17px;gap:12px}.profile-avatar{width:76px;height:76px;flex-basis:76px}.profile h2{font-size:19px}.profile-body{padding:18px}.profile-group h3{font-size:20px}}
 </style>
 </head>
 <body>
 <header class="main-header">
 <a href="index.html" class="brand"><img src="logo-transparente.png" alt="GTFL"><div class="brand-text"><strong>GLORY TOUCH</strong><span>FOOTBALL LEAGUE</span></div></a>
-<nav class="main-nav">
-<a href="index.html">INICIO</a><a href="noticias.html">NOTICIAS</a><a href="liga.html">LIGA</a><a href="squadsheets.html">SQUADSHEETS</a><a href="palmares.html" class="active">PALMARÉS</a><a href="reglamento.html">REGLAMENTO</a>
-</nav>
+<nav class="main-nav"><a href="index.html">INICIO</a><a href="noticias.html">NOTICIAS</a><a href="liga.html">LIGA</a><a href="squadsheets.html">SQUADSHEETS</a><a href="palmares.html" class="active">PALMARÉS</a><a href="reglamento.html">REGLAMENTO</a></nav>
 <a href="https://discord.gg/dz94xTadxc" class="discord-button" target="_blank" rel="noopener">NUESTRO DISCORD</a>
 </header>
-<main class="page-container">
-<div class="content-header">
-<div class="small-title">HISTORIA OFICIAL</div>
-<h1>Palmarés</h1>
-<p>Cada campeón, cada figura, cada temporada que construye la historia de la Glory Touch Football League.</p>
-</div>
-<section class="totals" aria-label="Totales del palmarés">
-<div class="total-card"><span>Temporadas</span><strong>1</strong></div>
-<div class="total-card"><span>Títulos colectivos</span><strong>3</strong></div>
-<div class="total-card"><span>Premios individuales</span><strong>8</strong></div>
+<main class="page">
+<div class="hero-title"><div class="eyebrow">HISTORIA OFICIAL · GLORY TOUCH FOOTBALL LEAGUE</div><h1>Palmarés</h1><p>Cada campeón, cada figura, cada temporada que construyó la historia de la liga.</p></div>
+<h2 class="season-heading">Temporada 1</h2>
+<section class="season-hero"><div class="season-copy"><h2>Temporada 1</h2><p>La primera temporada de la Glory Touch Football League está en juego. Los campeones y galardonados se incorporarán aquí al finalizar la competición.</p></div><div class="season-image"><img src="banner.jpg" alt="Glory Touch Football League" onerror="this.remove()"></div></section>
+<section class="award-columns">
+<div class="award-column"><h2>Premios de Equipo</h2><div class="award-stack" id="teamAwards"></div></div>
+<div class="award-column"><h2>Premios de Jugador</h2><div class="award-stack" id="playerAwards"></div></div>
 </section>
-<details class="legacy">
-<summary>Legado</summary>
-<div class="legacy-content">Historial de campeones y galardonados de la GTFL. La Season 1 continúa en curso; sus ganadores se incorporarán al cerrar la temporada. Las temporadas anteriores permanecerán disponibles desde este apartado.</div>
-</details>
-<div class="section-title"><h2>Títulos colectivos</h2></div>
-<div class="subheading">COMPETICIONES OFICIALES</div>
-<div class="award-list">
-<details class="award"><summary><img class="award-logo" src="copagtfl.png" alt="Copa GTFL"><span><span class="award-kicker">TÍTULO COLECTIVO</span><span class="award-name">Copa GTFL</span></span></summary><div class="award-body"><p class="award-description">Campeón de la competición principal de la Glory Touch Football League.</p><div class="winner-empty"><strong>Season 1</strong>Campeón pendiente</div></div></details>
-<details class="award"><summary><img class="award-logo" src="copadevils.png" alt="Copa Devils"><span><span class="award-kicker">TÍTULO COLECTIVO</span><span class="award-name">Copa Devils</span></span></summary><div class="award-body"><p class="award-description">Campeón de la competición eliminatoria de la GTFL.</p><div class="winner-empty"><strong>Season 1</strong>Campeón pendiente</div></div></details>
-<details class="award"><summary><img class="award-logo" src="recopagtfl.png" alt="Recopa GTFL"><span><span class="award-kicker">TÍTULO COLECTIVO</span><span class="award-name">Recopa GTFL</span></span></summary><div class="award-body"><p class="award-description">Campeón de la final entre los equipos clasificados para la Recopa GTFL.</p><div class="winner-empty"><strong>Season 1</strong>Campeón pendiente</div></div></details>
-</div>
-<div class="section-title"><h2>Premios individuales</h2></div>
-<div class="subheading">DISTINCIONES OFICIALES</div>
-<div class="award-list">
-<details class="award"><summary><img class="award-logo" src="balond'or.png" alt="Balón de Oro"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Balón de Oro</span></span></summary><div class="award-body"><p class="award-description">Reconocimiento al mejor jugador de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
-<details class="award"><summary><img class="award-logo" src="botadeoro.png" alt="Bota de Oro"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Bota de Oro</span></span></summary><div class="award-body"><p class="award-description">Reconocimiento al máximo goleador de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
-<details class="award"><summary><img class="award-logo" src="goldenboy.png" alt="Golden Boy"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Golden Boy</span></span></summary><div class="award-body"><p class="award-description">Distinción al mejor jugador joven de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
-<details class="award"><summary><img class="award-logo" src="guantedeoro.png" alt="Guante de Oro"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Guante de Oro</span></span></summary><div class="award-body"><p class="award-description">Reconocimiento al mejor portero de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
-<details class="award"><summary><img class="award-logo" src="maximoasistidor.png" alt="Máximo Asistidor"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Máximo Asistidor</span></span></summary><div class="award-body"><p class="award-description">Reconocimiento al jugador con más asistencias.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
-<details class="award"><summary><img class="award-logo" src="mejordefensa.png" alt="Mejor Defensa"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Mejor Defensa</span></span></summary><div class="award-body"><p class="award-description">Distinción al defensor más destacado de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
-<details class="award"><summary><img class="award-logo" src="mejormanager.png" alt="Mejor Manager"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Mejor Manager</span></span></summary><div class="award-body"><p class="award-description">Reconocimiento al manager más destacado de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
-<details class="award"><summary><img class="award-logo" src="puskas.png" alt="Premio Puskás"><span><span class="award-kicker">PREMIO INDIVIDUAL</span><span class="award-name">Premio Puskás</span></span></summary><div class="award-body"><p class="award-description">Premio al mejor gol de la temporada.</p><div class="winner-empty"><strong>Season 1</strong>Ganador pendiente</div></div></details>
-</div>
-<div class="section-title"><h2>Máximos ganadores</h2></div>
-<div class="winners-panel">
-<div class="winners-tabs"><button type="button" class="active" data-tab="teams">EQUIPOS</button><button type="button" data-tab="players">JUGADORES</button></div>
-<div class="winners-empty" id="winnersContent">Los equipos aparecerán aquí cuando se registren los primeros campeones oficiales.</div>
-</div>
+<section class="totals" id="totales"><h2>Totales</h2><div class="tabs"><button class="tab active" data-kind="players">Jugadores</button><button class="tab" data-kind="teams">Clubes</button></div><div class="category-tabs" id="categoryTabs"></div><div class="ranking-caption" id="rankingCaption">Totales</div><div class="ranking-list" id="rankingList"></div></section>
 </main>
 <div class="profile-modal" id="profileModal" aria-hidden="true"><div class="profile" id="profileContent"></div></div>
 <footer class="footer">GLORY TOUCH FOOTBALL LEAGUE · PALMARÉS OFICIAL</footer>
-
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
 const supabase=createClient("https://jnnmdcczryxcktyineps.supabase.co","sb_publishable_RNyNyZwdHnLA58Lr6B8XGA_f0wk9yA0");
@@ -170,10 +116,6 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const data={clubs:[],players:[]};
 const avatarCache=new Map();
-
-/* GANADORES OFICIALES: aquí se registran los campeones que indique Dirección.
-   Para jugadores usa el nombre exacto de Discord; para clubes, el nombre oficial.
-   No se calculan automáticamente: los ganadores los confirma Dirección. */
 const PALMARES={
  "Copa GTFL":[{season:"Season 1",winner:"Real Zaragoza"}],
  "Copa Devils":[{season:"Season 1",winner:"Real Zaragoza"}],
@@ -187,80 +129,117 @@ const PALMARES={
  "Mejor Manager":[{season:"Season 1",winner:"Hugoo",discord:"@Tortitasconfresa"}],
  "Premio Puskás":[{season:"Season 1",winner:"alexisan1"}]
 };
-// Formato de cada registro: {season:"Season 1", winner:"Nombre exacto"}
-// En premios individuales winner es el DiscordName; en títulos colectivos, el club.
-
-const awardNames=Object.keys(PALMARES);
+const TEAM_AWARDS=[
+ {name:"Copa GTFL",logo:"copagtfl.png"},
+ {name:"Copa Devils",logo:"copadevils.png"},
+ {name:"Recopa GTFL",logo:"recopagtfl.png"}
+];
+const PLAYER_AWARDS=[
+ {name:"Balón de Oro",logo:"balond'or.png"},
+ {name:"Guante de Oro",logo:"guantedeoro.png"},
+ {name:"Golden Boy",logo:"goldenboy.png"},
+ {name:"Bota de Oro",logo:"botadeoro.png"},
+ {name:"Mejor Defensa",logo:"mejordefensa.png"},
+ {name:"Mejor Manager",logo:"mejormanager.png"},
+ {name:"Máximo Asistidor",logo:"maximoasistidor.png"},
+ {name:"Premio Puskás",logo:"puskas.png"}
+];
 function discordName(p){return p.discordName||p.discord_name||p.discordUsername||p.discord_username||p.name||p.robloxDisplayName||p.roblox_display_name||"Jugador"}
-function role(p){return p.role||p.player_role||p.playerRole||"Jugador"}
 function robloxName(p){return p.robloxUsername||p.roblox_username||p.robloxName||p.roblox_name||""}
+function role(p){return p.role||p.player_role||p.playerRole||"Jugador"}
 function clubFor(id){return data.clubs.find(c=>String(c.id)===String(id))}
-function clubName(p){return clubFor(p.clubId??p.club_id)?.name||p.clubName||p.club_name||"Sin club"}
-function safeLink(url,label){return url?'<a href="'+url+'" target="_blank" rel="noopener">'+label+'</a>':label}
+function findPlayer(name,discord){
+ const q=String(name||"").trim().toLowerCase(),d=String(discord||"").replace(/^@/,"").toLowerCase();
+ return data.players.find(p=>{
+  const vals=[discordName(p),p.discord_username,p.discordUsername,robloxName(p),p.roblox_display_name,p.robloxDisplayName].filter(Boolean).map(x=>String(x).replace(/^@/,"").toLowerCase());
+  return vals.includes(q)|| (d&&vals.includes(d));
+ });
+}
+async function robloxId(p){
+ const saved=p.robloxId||p.roblox_id;if(saved)return String(saved);
+ const username=robloxName(p);if(!username)return "";
+ try{const r=await fetch("https://users.roblox.com/v1/usernames/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({usernames:[username],excludeBannedUsers:true})});if(!r.ok)return "";const j=await r.json();return j.data?.[0]?.id?String(j.data[0].id):""}catch{return ""}
+}
 async function avatarFor(p){
  const saved=p.robloxAvatarUrl||p.roblox_avatar_url;if(saved)return saved;
- const id=p.robloxId||p.roblox_id;if(!id)return "";
- if(avatarCache.has(String(id)))return avatarCache.get(String(id));
- try{const r=await fetch("https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds="+encodeURIComponent(id)+"&size=150x150&format=Png&isCircular=false");if(!r.ok)return "";const j=await r.json();const u=j.data?.[0]?.imageUrl||"";if(u)avatarCache.set(String(id),u);return u}catch{return ""}
+ const id=await robloxId(p);if(!id)return "";
+ if(avatarCache.has(id))return avatarCache.get(id);
+ try{const r=await fetch("https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds="+encodeURIComponent(id)+"&size=150x150&format=Png&isCircular=false");if(!r.ok)return "";const j=await r.json();const url=j.data?.[0]?.imageUrl||"";if(url)avatarCache.set(id,url);return url}catch{return ""}
 }
-function findPlayer(name){return data.players.find(p=>discordName(p).toLowerCase()===String(name).toLowerCase()||String(p.discord_username||"").toLowerCase()===String(name).toLowerCase()||String(p.roblox_username||"").toLowerCase()===String(name).toLowerCase())}
-function renderAwardWinners(){
- document.querySelectorAll(".award").forEach(card=>{
-  const name=card.querySelector(".award-name")?.textContent;
-  const winners=PALMARES[name]||[];
-  const body=card.querySelector(".award-body");
-  const isIndividual=card.querySelector(".award-kicker")?.textContent.includes("INDIVIDUAL");
-  if(!winners.length){body.querySelector(".winner-empty").innerHTML='<strong>Season 1</strong>'+(isIndividual?"Ganador pendiente":"Campeón pendiente");return}
-  body.querySelector(".winner-empty").outerHTML='<div class="winner-award-list">'+winners.map(w=>{
-   const player=isIndividual?findPlayer(w.winner):null;
-   const club=isIndividual?null:data.clubs.find(c=>String(c.name).toLowerCase()===String(w.winner).toLowerCase());
-   if(isIndividual)return '<div class="winner-award-entry"><img src="'+esc(card.querySelector(".award-logo").src)+'" alt=""><button type="button" data-player="'+esc(w.winner)+'">'+esc(w.winner)+'<small style="display:block;color:#91a7cf;font-size:10px;margin-top:4px">'+esc(w.season||"Season 1")+(w.discord?" · "+esc(w.discord):"")+'</small></button></div>';
-   return '<div class="winner-award-entry"><img src="'+esc(club?.logo||"")+'" alt=""><button type="button" disabled>'+esc(w.winner)+'<small style="display:block;color:#91a7cf;font-size:10px;margin-top:4px">'+esc(w.season||"Season 1")+'</small></button></div>';
-  }).join("")+'</div>';
- });
- document.querySelectorAll("[data-player]").forEach(b=>b.addEventListener("click",()=>{const p=findPlayer(b.dataset.player);if(p)openProfile(p);else alert("No se encontró a ese jugador en las plantillas públicas.")}));
+function clubByName(name){return data.clubs.find(c=>String(c.name).toLowerCase()===String(name).toLowerCase())}
+function winnersFor(name){return PALMARES[name]||[]}
+function playerCard(w,award){
+ const p=findPlayer(w.winner,w.discord);
+ const title=p?discordName(p):w.winner;
+ const user=p?robloxName(p):(w.discord||"");
+ return '<div class="award-card"><img class="award-icon" src="'+esc(award.logo)+'" alt=""><div class="award-info"><span class="award-label">'+esc(award.name)+'</span><button class="winner-click award-winner" type="button" data-player="'+esc(w.winner)+'" data-discord="'+esc(w.discord||"")+'">'+esc(title)+'</button><div class="award-subline"><img class="mini-avatar" data-avatar-for="'+esc(w.winner)+'" data-discord-for="'+esc(w.discord||"")+'" alt=""><span>'+esc(user||"Perfil de jugador")+'</span></div></div></div>';
 }
-function renderTopWinners(tab){
- const root=$("winnersContent");
- if(tab==="teams"){
-  const counts=new Map();
-  awardNames.slice(0,3).forEach(n=>(PALMARES[n]||[]).forEach(w=>counts.set(w.winner,(counts.get(w.winner)||0)+1)));
-  const rows=[...counts.entries()].sort((a,b)=>b[1]-a[1]);
-  root.innerHTML=rows.length?rows.map(([name,count])=>{const c=data.clubs.find(x=>x.name.toLowerCase()===name.toLowerCase());return '<div class="winner-team"><img src="'+esc(c?.logo||"")+'" alt=""><strong>'+esc(name)+'</strong><b class="winner-person-value">'+count+'</b></div>'}).join(""):'<div class="winners-empty">Los equipos aparecerán aquí cuando se registren los primeros campeones oficiales.</div>';
- }else{
-  const counts=new Map();
-  awardNames.slice(3).forEach(n=>(PALMARES[n]||[]).forEach(w=>counts.set(w.winner,(counts.get(w.winner)||0)+1)));
-  const rows=[...counts.entries()].sort((a,b)=>b[1]-a[1]);
-  root.innerHTML=rows.length?rows.map(([name,count])=>{const p=findPlayer(name);return '<button class="winner-person" type="button" data-top-player="'+esc(name)+'"><img class="winner-avatar" src="" alt=""><span class="winner-person-name">'+esc(name)+'<small class="winner-person-meta">Premios individuales</small></span><b class="winner-person-value">'+count+'</b></button>'}).join(""):'<div class="winners-empty">Los jugadores aparecerán aquí cuando se registren los primeros premios individuales oficiales.</div>';
-  root.querySelectorAll("[data-top-player]").forEach(b=>{const p=findPlayer(b.dataset.topPlayer);b.addEventListener("click",()=>p&&openProfile(p));if(p)avatarFor(p).then(url=>{if(url&&b.isConnected)b.querySelector("img").src=url})});
+function teamCard(w,award){
+ const c=clubByName(w.winner),members=c?data.players.filter(p=>String(p.clubId??p.club_id)===String(c.id)): [];
+ const avatars=members.map(p=>'<button class="team-player" type="button" data-player-id="'+esc(p.id||p.discord_id||discordName(p))+'" title="'+esc(discordName(p))+'"><img data-team-avatar="'+esc(p.id||p.discord_id||discordName(p))+'" alt="'+esc(discordName(p))+'"></button>').join("");
+ return '<div class="award-card"><img class="award-icon" src="'+esc(award.logo)+'" alt=""><div class="award-info"><span class="award-label">'+esc(award.name)+'</span><strong class="award-winner">'+esc(w.winner)+'</strong>'+(members.length?'<div class="team-players">'+avatars+'</div>':'<div class="award-subline"><span class="award-pending">'+esc(w.season||"Season 1")+'</span></div>')+'</div></div>';
+}
+function renderAwards(){
+ $("teamAwards").innerHTML=TEAM_AWARDS.map(a=>winnersFor(a.name).length?winnersFor(a.name).map(w=>teamCard(w,a)).join(""):'<div class="award-card"><img class="award-icon" src="'+a.logo+'" alt=""><div class="award-info"><span class="award-label">'+a.name+'</span><strong class="award-pending">Campeón pendiente</strong></div></div>').join("");
+ $("playerAwards").innerHTML=PLAYER_AWARDS.map(a=>winnersFor(a.name).length?winnersFor(a.name).map(w=>playerCard(w,a)).join(""):'<div class="award-card"><img class="award-icon" src="'+a.logo+'" alt=""><div class="award-info"><span class="award-label">'+a.name+'</span><strong class="award-pending">Ganador pendiente</strong></div></div>').join("");
+ document.querySelectorAll("[data-player]").forEach(b=>b.addEventListener("click",()=>{const p=findPlayer(b.dataset.player,b.dataset.discord);if(p)openProfile(p);else alert("No se encontró a este jugador en las Squadsheets públicas.")}));
+ document.querySelectorAll("[data-avatar-for]").forEach(async img=>{const p=findPlayer(img.dataset.avatarFor,img.dataset.discordFor);if(p){const url=await avatarFor(p);if(url&&img.isConnected)img.src=url}});
+ document.querySelectorAll("[data-player-id]").forEach(b=>b.addEventListener("click",()=>{const p=data.players.find(x=>String(x.id||x.discord_id||discordName(x))===b.dataset.playerId);if(p)openProfile(p)}));
+ document.querySelectorAll("[data-team-avatar]").forEach(async img=>{const p=data.players.find(x=>String(x.id||x.discord_id||discordName(x))===img.dataset.teamAvatar);if(p){const url=await avatarFor(p);if(url&&img.isConnected)img.src=url}});
+}
+let currentKind="players",currentCategory="all";
+const categories={players:[["gold","Balones de Oro"],["individual","Individuales"],["all","Totales"]],teams:[["league","Ligas Totales"],["cups","Copas Totales"],["international","Torneos Internacionales"],["all","Totales"]]};
+function categoryAwardNames(kind,cat){
+ if(kind==="players"){
+  if(cat==="gold")return ["Balón de Oro"];
+  if(cat==="individual")return PLAYER_AWARDS.map(a=>a.name);
+  return PLAYER_AWARDS.map(a=>a.name);
  }
+ if(cat==="league")return [];
+ if(cat==="cups")return TEAM_AWARDS.map(a=>a.name);
+ if(cat==="international")return [];
+ return TEAM_AWARDS.map(a=>a.name);
 }
-async function openProfile(p){
- const club=clubFor(p.clubId??p.club_id),name=discordName(p),current=club?.name||"Sin club";
- const goals=Number(p.goals??p.season1_goals??0)||0,assists=Number(p.assists??p.season1_assists??0)||0;
- const history=Array.isArray(p.clubHistory||p.club_history)?(p.clubHistory||p.club_history):[];
- const seasonClubIds=new Set(history.filter(h=>String(h.season||"Season 1").toLowerCase()==="season 1").map(h=>String(h.clubId??h.club_id)));
- if(p.clubId??p.club_id)seasonClubIds.add(String(p.clubId??p.club_id));
- const seasonClubBadges=[...seasonClubIds].map(id=>{const h=history.find(x=>String(x.clubId??x.club_id)===id),c=clubFor(id);return '<span class="profile-club-badge"><img src="'+esc(c?.logo||"")+'" alt="">'+esc(h?.clubName||h?.club_name||c?.name||"Club")+'</span>'}).join("");
- const historyRows=history.length?history.map(h=>{const c=clubFor(h.clubId??h.club_id);return '<tr><td>'+esc(h.season||"Season 1")+'</td><td><span class="profile-history-club"><img src="'+esc(c?.logo||"")+'" alt="">'+esc(h.clubName||h.club_name||c?.name||"Club")+'</span></td><td>'+(Number(h.goals)||0)+'</td><td>'+(Number(h.assists)||0)+'</td></tr>'}).join(""):'<tr><td colspan="4">Sin historial registrado</td></tr>';
- const did=p.discordId||p.discord_id||"",duser=p.discordUsername||p.discord_username||"",rid=p.robloxId||p.roblox_id||"",ruser=robloxName(p);
- const dlink=did?"https://discord.com/users/"+encodeURIComponent(did):"",rlink=rid?"https://www.roblox.com/users/"+encodeURIComponent(rid)+"/profile":"";
- $("profileContent").innerHTML='<button class="profile-close" id="closeProfile" aria-label="Cerrar">×</button><div class="profile-head"><img class="profile-avatar" id="profileAvatar" alt=""><div class="profile-identity"><h2>'+esc(name)+'</h2><div class="profile-role">'+esc(role(p))+'</div><div class="profile-clubline"><img src="'+esc(club?.logo||"")+'" alt=""><span>'+esc(current)+'</span></div></div></div><div class="profile-section"><div class="profile-current"><span class="profile-current-label">Club actual</span><span class="profile-club-badge"><img src="'+esc(club?.logo||"")+'" alt="">'+esc(current)+'</span></div></div><div class="profile-section"><div class="profile-section-title">ESTADÍSTICAS</div><div class="profile-stats"><div class="profile-stat"><strong>'+goals+'</strong><span>GOLES EN TOTAL</span></div><div class="profile-stat"><strong>'+Number(p.season1_goals||0)+'</strong><span>GOLES SEASON 1</span></div><div class="profile-stat"><strong>'+assists+'</strong><span>ASISTENCIAS EN TOTAL</span></div></div></div><div class="profile-section"><div class="profile-section-title">CLUBES ESTA TEMPORADA</div><div style="display:flex;flex-wrap:wrap;gap:7px">'+(seasonClubBadges||'<span class="profile-current-label">Sin clubes registrados</span>')+'</div></div><div class="profile-section"><div class="profile-section-title">TRAYECTORIA</div><table class="profile-history-table"><thead><tr><th>TEMPORADA</th><th>CLUB</th><th>G</th><th>A</th></tr></thead><tbody>'+historyRows+'</tbody></table></div><div class="profile-section"><div class="profile-section-title">DISCORD</div><div class="profile-account"><span class="profile-account-label">Apodo</span><span class="profile-account-value">'+safeLink(dlink,esc(name))+'</span><span class="profile-account-label">Usuario</span><span class="profile-account-value">'+esc(duser||name)+'</span></div></div><div class="profile-section" style="border-bottom:0"><div class="profile-section-title">ROBLOX</div><div class="profile-account"><span class="profile-account-label">Usuario</span><span class="profile-account-value">'+safeLink(rlink,esc(ruser||"—"))+'</span><span class="profile-account-label">ID</span><span class="profile-account-value">'+esc(rid||"—")+'</span></div></div>';
+function renderRanking(){
+ const names=categoryAwardNames(currentKind,currentCategory),counts=new Map();
+ names.forEach(n=>winnersFor(n).forEach(w=>{const key=w.winner;counts.set(key,(counts.get(key)||0)+1)}));
+ const rows=[...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ $("rankingCaption").textContent=categories[currentKind].find(x=>x[0]===currentCategory)?.[1]||"Totales";
+ if(!rows.length){$("rankingList").innerHTML='<div class="empty">Los ganadores aparecerán aquí cuando se registren los premios oficiales.</div>';return}
+ $("rankingList").innerHTML=rows.map(([name,count],i)=>{
+  if(currentKind==="teams"){const c=clubByName(name);return '<div class="rank-row"><span class="rank-number">'+(i+1)+'</span><img class="rank-avatar" src="'+esc(c?.logo||"")+'" alt=""><span class="rank-name">'+esc(name)+'</span><b class="rank-count">'+count+'</b></div>'}
+  const p=findPlayer(name),key=p?(p.id||p.discord_id||discordName(p)):"";
+  return '<button class="rank-row" type="button" data-rank-player="'+esc(key)+'"><span class="rank-number">'+(i+1)+'</span><img class="rank-avatar" data-rank-avatar="'+esc(key)+'" alt=""><span class="rank-name">'+esc(p?discordName(p):name)+'</span><b class="rank-count">'+count+'</b></button>';
+ }).join("");
+ $("rankingList").querySelectorAll("[data-rank-player]").forEach(b=>{const p=data.players.find(x=>String(x.id||x.discord_id||discordName(x))===b.dataset.rankPlayer);b.addEventListener("click",()=>p&&openProfile(p));if(p)avatarFor(p).then(url=>{const img=b.querySelector("img");if(url&&img?.isConnected)img.src=url})});
+}
+function renderTabs(){
+ $("categoryTabs").innerHTML=categories[currentKind].map(([key,label])=>'<button class="tab '+(currentCategory===key?"active":"")+'" data-category="'+key+'">'+label+'</button>').join("");
+ $("categoryTabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{currentCategory=b.dataset.category;renderTabs();renderRanking()}));
+}
+document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{currentKind=b.dataset.kind;currentCategory="all";document.querySelectorAll("[data-kind]").forEach(x=>x.classList.toggle("active",x===b));renderTabs();renderRanking()}));
+function openProfile(p){
+ const name=discordName(p),club=clubFor(p.clubId??p.club_id);
+ const individual=PLAYER_AWARDS.flatMap(a=>winnersFor(a.name).filter(w=>findPlayer(w.winner,w.discord)===p).map(w=>({name:a.name,logo:a.logo,season:w.season||"Season 1"})));
+ const collective=TEAM_AWARDS.flatMap(a=>winnersFor(a.name).filter(w=>club&&String(w.winner).toLowerCase()===String(club.name).toLowerCase()).map(w=>({name:a.name,logo:a.logo,season:w.season||"Season 1"})));
+ const total=individual.length+collective.length;
+ const indHtml=individual.length?individual.map(t=>'<div class="profile-title"><img src="'+esc(t.logo)+'" alt=""><div><strong>'+esc(t.name)+'</strong><span>'+esc(t.season)+'</span></div></div>').join(""):'<div class="empty">Todavía no tiene títulos individuales.</div>';
+ const teamHtml=collective.length?collective.map(t=>'<div class="profile-team-link"><img src="'+esc(t.logo)+'" alt=""><div><strong>'+esc(t.name)+'</strong><span style="display:block;margin-top:4px;color:#aab9d7;font-size:12px">'+esc(t.season)+'</span></div></div>').join(""):'<div class="empty">Todavía no tiene títulos colectivos registrados.</div>';
+ $("profileContent").innerHTML='<button class="profile-close" id="closeProfile" aria-label="Cerrar">×</button><div class="profile-head"><img class="profile-avatar" id="profileAvatar" alt=""><div><h2>'+esc(name)+'</h2><div class="profile-count">'+total+' '+(total===1?"título":"títulos")+'</div></div></div><div class="profile-body"><section class="profile-group"><h3>Títulos individuales · '+individual.length+'</h3>'+indHtml+'</section><section class="profile-group"><h3>Títulos colectivos · '+collective.length+'</h3>'+teamHtml+'</section></div>';
  $("profileModal").classList.add("open");$("profileModal").setAttribute("aria-hidden","false");$("closeProfile").onclick=closeProfile;
- const url=await avatarFor(p);if(url&&$("profileModal").classList.contains("open"))$("profileAvatar").src=url;
+ avatarFor(p).then(url=>{if(url&&$("profileModal").classList.contains("open"))$("profileAvatar").src=url});
 }
 function closeProfile(){$("profileModal").classList.remove("open");$("profileModal").setAttribute("aria-hidden","true")}
 $("profileModal").addEventListener("click",e=>{if(e.target===$("profileModal"))closeProfile()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProfile()});
-document.querySelectorAll(".winners-tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".winners-tabs button").forEach(x=>x.classList.toggle("active",x===b));renderTopWinners(b.dataset.tab)}));
 async function loadSquads(){
  try{
   const {data:result,error}=await supabase.functions.invoke("gtfl-panel",{body:{action:"public_squadsheets"}});
   if(error)throw error;
-  if(!result||!Array.isArray(result.clubs))throw new Error("No se pudieron cargar las plantillas.");
-  data.clubs=result.clubs;data.players=Array.isArray(result.players)?result.players:[];
-  renderAwardWinners();renderTopWinners("teams");
- }catch(error){console.error("Palmarés GTFL:",error);$("winnersContent").innerHTML='<div class="winners-empty">No se pudieron cargar los perfiles de jugadores. Los ganadores registrados seguirán apareciendo cuando se restablezca la conexión.</div>'}
+  if(!result||!Array.isArray(result.clubs)||!Array.isArray(result.players))throw new Error("La función pública no ha devuelto las plantillas completas.");
+  data.clubs=result.clubs;data.players=result.players;
+  renderAwards();renderTabs();renderRanking();
+ }catch(error){console.error("Palmarés GTFL:",error);renderAwards();renderTabs();renderRanking();$("rankingList").innerHTML='<div class="empty">No se pudieron cargar los datos de las plantillas públicas.</div>'}
 }
 loadSquads();
 </script>
