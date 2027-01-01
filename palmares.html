@@ -184,7 +184,7 @@ const PALMARES={
  "Guante de Oro":[{season:"Season 1",winner:"alexisan1"}],
  "Máximo Asistidor":[{season:"Season 1",winner:"alexisan1"}],
  "Mejor Defensa":[{season:"Season 1",winner:"alexisan1"}],
- "Mejor Manager":[{season:"Season 1",winner:"Hugoo"}],
+ "Mejor Manager":[{season:"Season 1",winner:"Hugoo",discord:"@Tortitasconfresa"}],
  "Premio Puskás":[{season:"Season 1",winner:"alexisan1"}]
 };
 // Formato de cada registro: {season:"Season 1", winner:"Nombre exacto"}
@@ -214,7 +214,7 @@ function renderAwardWinners(){
   body.querySelector(".winner-empty").outerHTML='<div class="winner-award-list">'+winners.map(w=>{
    const player=isIndividual?findPlayer(w.winner):null;
    const club=isIndividual?null:data.clubs.find(c=>String(c.name).toLowerCase()===String(w.winner).toLowerCase());
-   if(isIndividual)return '<div class="winner-award-entry"><img src="'+esc(card.querySelector(".award-logo").src)+'" alt=""><button type="button" data-player="'+esc(w.winner)+'">'+esc(w.winner)+'<small style="display:block;color:#91a7cf;font-size:10px;margin-top:4px">'+esc(w.season||"Season 1")+'</small></button></div>';
+   if(isIndividual)return '<div class="winner-award-entry"><img src="'+esc(card.querySelector(".award-logo").src)+'" alt=""><button type="button" data-player="'+esc(w.winner)+'">'+esc(w.winner)+'<small style="display:block;color:#91a7cf;font-size:10px;margin-top:4px">'+esc(w.season||"Season 1")+(w.discord?" · "+esc(w.discord):"")+'</small></button></div>';
    return '<div class="winner-award-entry"><img src="'+esc(club?.logo||"")+'" alt=""><button type="button" disabled>'+esc(w.winner)+'<small style="display:block;color:#91a7cf;font-size:10px;margin-top:4px">'+esc(w.season||"Season 1")+'</small></button></div>';
   }).join("")+'</div>';
  });
