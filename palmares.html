@@ -56,7 +56,7 @@ body{min-height:100vh;background:#07122e;color:#edf2ff;font-family:Arial,Helveti
 .tab{min-height:46px;padding:0 17px;border:1px solid #263d75;background:transparent;color:#d4def3;font-size:14px;font-weight:700;cursor:pointer}
 .tab.active{border-color:#78aaff;background:#172b59;color:#fff;box-shadow:inset 0 0 0 1px #78aaff}
 .category-tabs .tab{min-height:44px}
-.ranking-caption{margin:22px 0 13px;color:#aab9d7;font-size:14px}
+ .individual-awards{display:flex;align-items:center;flex-wrap:wrap;gap:7px 9px;margin:12px 0 8px;padding:2px 0}.individual-award{padding:3px 0;border:0;background:transparent;color:#aab9d7;font:700 13px Arial,Helvetica,sans-serif;cursor:pointer}.individual-award:hover,.individual-award.active{color:#78aaff;text-decoration:underline;text-underline-offset:5px}.award-dot{color:#536b9a;font-size:14px}.ranking-caption{margin:22px 0 13px;color:#aab9d7;font-size:14px}
 .ranking-list{border-top:1px solid #263d75}
 .rank-row{width:100%;min-height:70px;display:flex;align-items:center;gap:16px;padding:10px 5px;border:0;border-bottom:1px solid #263d75;background:transparent;color:#edf2ff;text-align:left;cursor:pointer}
 .rank-row:hover{background:rgba(120,170,255,.06)}
@@ -187,7 +187,7 @@ function renderAwards(){
  document.querySelectorAll("[data-player-id]").forEach(b=>b.addEventListener("click",()=>{const p=data.players.find(x=>String(x.id||x.discord_id||discordName(x))===b.dataset.playerId);if(p)openProfile(p)}));
  document.querySelectorAll("[data-team-avatar]").forEach(async img=>{const p=data.players.find(x=>String(x.id||x.discord_id||discordName(x))===img.dataset.teamAvatar);if(p){const url=await avatarFor(p);if(url&&img.isConnected)img.src=url}});
 }
-let currentKind="players",currentCategory="all";
+let currentKind="players",currentCategory="all",selectedIndividualAward="";
 const categories={players:[["gold","Balones de Oro"],["individual","Individuales"],["all","Totales"]],teams:[["league","Ligas Totales"],["cups","Copas Totales"],["international","Torneos Internacionales"],["all","Totales"]]};
 function norm(v){return String(v??"").trim().replace(/^@/,"").toLowerCase().replace(/[\\s._-]+/g,"")}
 function playerAliases(p){
@@ -200,7 +200,7 @@ function resolvePlayer(winner,discord){
 function categoryAwardNames(kind,cat){
  if(kind==="players"){
   if(cat==="gold")return ["Balón de Oro"];
-  if(cat==="individual")return PLAYER_AWARDS.map(a=>a.name);
+  if(cat==="individual")return selectedIndividualAward?[selectedIndividualAward]:PLAYER_AWARDS.map(a=>a.name);
   return PLAYER_AWARDS.map(a=>a.name);
  }
  if(cat==="league")return ["Copa GTFL"];
@@ -225,7 +225,7 @@ function renderRanking(){
   }
  }));
  const rows=[...counts.entries()].map(([key,v])=>({key,...v})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
- $("rankingCaption").textContent=categories[currentKind].find(x=>x[0]===currentCategory)?.[1]||"Totales";
+ $("rankingCaption").textContent=currentKind==="players"&&currentCategory==="individual"?(selectedIndividualAward||"Individuales"):(categories[currentKind].find(x=>x[0]===currentCategory)?.[1]||"Totales");
  if(!rows.length){$("rankingList").innerHTML='<div class="empty">Los ganadores aparecerán aquí cuando se registren los premios oficiales.</div>';return}
  $("rankingList").innerHTML=rows.map((r,i)=>{
   if(currentKind==="teams")return '<button class="rank-row" type="button" data-rank-club="'+esc(r.key)+'"><span class="rank-number">'+(i+1)+'</span><img class="rank-avatar" src="'+esc(r.club?.logo||"")+'" alt=""><span class="rank-name">'+esc(r.name)+'</span><b class="rank-count">'+r.count+'</b></button>';
@@ -242,10 +242,13 @@ function renderRanking(){
  });
 }
 function renderTabs(){
- $("categoryTabs").innerHTML=categories[currentKind].map(([key,label])=>'<button class="tab '+(currentCategory===key?"active":"")+'" data-category="'+key+'">'+label+'</button>').join("");
- $("categoryTabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{currentCategory=b.dataset.category;renderTabs();renderRanking()}));
+ const main=categories[currentKind].map(([key,label])=>'<button class="tab '+(currentCategory===key?"active":"")+'" data-category="'+key+'">'+label+'</button>').join("");
+ const individual=currentKind==="players"&&currentCategory==="individual"?'<div class="individual-awards">'+PLAYER_AWARDS.map((award,i)=>'<button type="button" class="individual-award '+(selectedIndividualAward===award.name?"active":"")+'" data-individual-award="'+esc(award.name)+'">'+esc(award.name)+'</button>'+(i<PLAYER_AWARDS.length-1?'<span class="award-dot">·</span>':'')).join("")+'</div>':"";
+ $("categoryTabs").innerHTML=main+individual;
+ $("categoryTabs").querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{currentCategory=b.dataset.category;selectedIndividualAward="";renderTabs();renderRanking()}));
+ $("categoryTabs").querySelectorAll("[data-individual-award]").forEach(b=>b.addEventListener("click",()=>{selectedIndividualAward=b.dataset.individualAward;renderTabs();renderRanking()}));
 }
-document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{currentKind=b.dataset.kind;currentCategory="all";document.querySelectorAll("[data-kind]").forEach(x=>x.classList.toggle("active",x===b));renderTabs();renderRanking()}));
+document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{currentKind=b.dataset.kind;currentCategory="all";selectedIndividualAward="";document.querySelectorAll("[data-kind]").forEach(x=>x.classList.toggle("active",x===b));renderTabs();renderRanking()}));
 function openProfile(p){
  const name=discordName(p),club=clubFor(p.clubId??p.club_id);
  const individual=PLAYER_AWARDS.flatMap(a=>winnersFor(a.name).filter(w=>findPlayer(w.winner,w.discord)===p).map(w=>({name:a.name,logo:a.logo,season:w.season||"Season 1"})));
